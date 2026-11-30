@@ -1,0 +1,39 @@
+/* ==========================================
+   SHARED PRACTICE DISCUSSION
+
+   Keep existing ReadingDiscussion.css styles.
+   This file controls the shared wrapper only.
+========================================== */
+
+.shared_practice_discussion {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+/* Keep the existing discussion layout responsive. */
+
+.shared_practice_discussion .reading_discussion {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Prevent long comment text from overflowing. */
+
+.shared_practice_discussion p {
+  overflow-wrap: anywhere;
+}
+
+.shared_practice_discussion textarea {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Keyboard accessibility */
+
+.shared_practice_discussion button:focus-visible {
+  outline: 2px solid var(--practice-primary, #7653e3);
+  outline-offset: 2px;
+}

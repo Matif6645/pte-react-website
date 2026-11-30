@@ -1,0 +1,574 @@
+/* ============================================================
+   READING DISCUSSION: TABS, SCORE PANELS AND TEACHER HELP
+   This CSS is local to ReadingDiscussion.jsx.
+============================================================ */
+
+/* ==========================================
+   1. DISCUSSION CONTAINER
+========================================== */
+.reading_discussion {
+  min-width: 0;
+  margin-top: 3px;
+  font-family: Urbanist, sans-serif;
+}
+
+/* ==========================================
+   2. TAB NAVIGATION AND BUTTONS
+========================================== */
+.reading_discussion_nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+  border-top: 1px solid #dcc8ff;
+  padding-top: 12px;
+}
+
+.reading_discussion_nav > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 20px;
+  border: 1px solid #ded0ff;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #6420ce;
+  font:
+    700 14px Urbanist,
+    sans-serif;
+  cursor: pointer;
+}
+
+/* The selected Discussion / Student Scores / My Score tab */
+.reading_discussion_nav > button[aria-selected="true"] {
+  color: #ffffff;
+  background: linear-gradient(100deg, #9b3af4, #6913db);
+  border-color: transparent;
+}
+
+.reading_discussion_nav > button:focus-visible,
+.reading_discussion_form button:focus-visible,
+.reading_discussion_form textarea:focus-visible {
+  outline: 3px solid rgba(109, 40, 217, 0.35);
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   3. ASK TEACHER BUTTON
+========================================== */
+.reading_discussion_nav .reading_ask_teacher {
+  margin-left: auto;
+  background: #e5d4ff;
+}
+
+.reading_discussion_nav .reading_ask_teacher:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   4. ACTIVE TAB CONTENT PANEL
+========================================== */
+.reading_discussion_panel {
+  margin-top: 11px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #e3d6ff;
+  border-radius: 15px;
+  min-height: 76px;
+  padding: 18px 22px;
+  box-shadow: 0 4px 14px rgba(102, 56, 181, 0.07);
+}
+
+.reading_discussion_panel p {
+  margin: 0;
+  color: #626077;
+  font-size: 14px;
+}
+
+/* ==========================================
+   5. STUDENT DISCUSSION POSTS
+========================================== */
+.reading_discussion_post + .reading_discussion_post {
+  border-top: 1px solid #eee6ff;
+  margin-top: 14px;
+  padding-top: 14px;
+}
+
+.reading_discussion_post p {
+  margin-top: 5px;
+  color: #2c2640;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* ==========================================
+   6. STUDENT SCORES AND MY SCORE
+========================================== */
+.reading_scores_list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.reading_scores_list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.reading_my_score {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.reading_my_score strong {
+  color: #7120e7;
+  font-size: 22px;
+}
+
+/* ==========================================
+   7. NEW COMMENT FORM (SUPABASE DISCUSSION)
+   Used by ReadingDiscussion.jsx when signed in.
+========================================== */
+.reading_discussion_form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.reading_discussion_form label {
+  color: #33234f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.reading_discussion_form textarea {
+  width: 100%;
+  min-height: 95px;
+  padding: 14px 16px;
+  box-sizing: border-box;
+  border: 1px solid #d9c9ff;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #2c2640;
+  font:
+    500 14px Urbanist,
+    sans-serif;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.reading_discussion_form textarea::placeholder {
+  color: #9186a8;
+}
+
+.reading_discussion_form button {
+  align-self: flex-end;
+  min-height: 42px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #6d28d9;
+  color: #ffffff;
+  font:
+    700 14px Urbanist,
+    sans-serif;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.reading_discussion_form button:hover:not(:disabled) {
+  background: #581cba;
+}
+
+.reading_discussion_form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   8. SMALL SCREEN LAYOUT
+========================================== */
+@media (max-width: 680px) {
+  .reading_discussion_nav {
+    gap: 8px;
+  }
+
+  .reading_discussion_nav > button {
+    padding: 0 12px;
+    flex: 1 1 auto;
+  }
+
+  .reading_discussion_nav .reading_ask_teacher {
+    margin-left: 0;
+  }
+
+  .reading_discussion_panel {
+    padding: 16px;
+  }
+
+  .reading_discussion_form button {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   9. COMMENT OWNERSHIP — EDIT AND DELETE
+   Only shown for comments authored by the signed-in student.
+========================================== */
+.reading_discussion_post_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.reading_discussion_post_actions,
+.reading_discussion_edit_buttons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.reading_discussion_post_actions button,
+.reading_discussion_edit_buttons button {
+  border: 1px solid #d9c9ff;
+  border-radius: 999px;
+  padding: 7px 12px;
+  background: #fff;
+  color: #6d28d9;
+  font:
+    700 13px Urbanist,
+    sans-serif;
+  cursor: pointer;
+}
+.reading_discussion_post_actions .reading_discussion_delete {
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+.reading_discussion_post_actions button:hover:not(:disabled),
+.reading_discussion_edit_buttons button:hover:not(:disabled) {
+  background: #f5f3ff;
+}
+.reading_discussion_post_actions button:disabled,
+.reading_discussion_edit_buttons button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.reading_discussion_edit_form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+.reading_discussion_edit_form label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #33234f;
+}
+.reading_discussion_edit_form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d9c9ff;
+  border-radius: 10px;
+  resize: vertical;
+  font:
+    500 14px Urbanist,
+    sans-serif;
+}
+.reading_discussion_edit_buttons {
+  justify-content: flex-end;
+}
+.reading_discussion_edit_buttons button[type="submit"] {
+  background: #6d28d9;
+  color: #fff;
+  border-color: #6d28d9;
+}
+@media (max-width: 680px) {
+  .reading_discussion_post_actions {
+    width: 100%;
+  }
+  .reading_discussion_edit_buttons {
+    flex-wrap: wrap;
+  }
+}
+
+/* ==========================================
+   10. MY SCORE - PERMANENT ATTEMPT HISTORY
+   Shows the question ID/title and every saved submission.
+========================================== */
+.reading_attempt_history {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.reading_attempt_heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.reading_attempt_heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.reading_attempt_heading strong {
+  color: #292044;
+  font-size: 16px;
+}
+.reading_attempt_heading span {
+  color: #736887;
+  font-size: 13px;
+}
+.reading_attempt_list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reading_attempt_list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e7d9ff;
+  border-radius: 12px;
+  background: #fbfaff;
+}
+.reading_attempt_list li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.reading_attempt_list li > div > strong {
+  color: #493374;
+  font-size: 14px;
+}
+.reading_attempt_list li > div > span {
+  color: #716881;
+  font-size: 12px;
+}
+.reading_attempt_score {
+  color: #6d28d9;
+  font-size: 19px;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   11. COMPACT DISCUSSION FOR ENHANCED READING PAGES
+   PURPOSE: Show comments and the post form sooner on screen.
+   Existing tabs, ownership, Edit/Delete and Supabase logic are unchanged.
+============================================================ */
+.practice_step1 .reading_discussion {
+  margin-top: 0;
+}
+.practice_step1 .reading_discussion_nav {
+  padding-top: 8px;
+}
+.practice_step1 .reading_discussion_nav > button {
+  min-height: 35px;
+  padding: 0 14px;
+  gap: 7px;
+  font-size: 12px;
+}
+.practice_step1 .reading_discussion_panel {
+  margin-top: 8px;
+  min-height: 0;
+  padding: 12px 14px;
+}
+.practice_step1 .reading_discussion_panel p {
+  font-size: 12px;
+}
+.practice_step1 .reading_discussion_post + .reading_discussion_post {
+  margin-top: 9px;
+  padding-top: 9px;
+}
+.practice_step1 .reading_discussion_form {
+  margin-top: 12px;
+  gap: 7px;
+}
+.practice_step1 .reading_discussion_form label {
+  font-size: 12px;
+}
+.practice_step1 .reading_discussion_form textarea {
+  min-height: 64px;
+  padding: 9px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.practice_step1 .reading_discussion_form button {
+  min-height: 36px;
+  padding: 7px 16px;
+  font-size: 12px;
+}
+.practice_step1 .reading_discussion_post_actions button,
+.practice_step1 .reading_discussion_edit_buttons button {
+  padding: 5px 9px;
+  font-size: 12px;
+}
+.practice_step1 .reading_attempt_history {
+  gap: 9px;
+}
+.practice_step1 .reading_attempt_list li {
+  padding: 9px 12px;
+}
+
+@media (max-width: 680px) {
+  .practice_step1 .reading_discussion_nav > button {
+    min-height: 40px;
+  }
+  .practice_step1 .reading_discussion_form textarea {
+    min-height: 80px;
+  }
+  .practice_step1 .reading_discussion_form button {
+    min-height: 40px;
+  }
+}
+
+/* ============================================================
+   12. DISCUSSION COMMENT IDENTITY
+   PURPOSE:
+   - Show a compact author avatar and the real posting timestamp
+   - Keep the existing purple/white tab styling and Edit/Delete controls
+   - Use names supplied by the component; do not fabricate profiles
+============================================================ */
+.reading_discussion_identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.reading_discussion_avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  background: #eee4ff;
+  color: #6d28d9;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.reading_discussion_author_meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.reading_discussion_author_meta strong {
+  color: #302044;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.reading_discussion_author_meta time {
+  color: #77708d;
+  font-size: 11px;
+}
+
+/* Comments align with the avatar and remain legible. */
+.reading_discussion_post > p,
+.reading_discussion_post > .reading_discussion_edit_form {
+  margin-top: 9px;
+}
+
+@media (max-width: 680px) {
+  .reading_discussion_identity {
+    gap: 8px;
+  }
+  .reading_discussion_avatar {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+}
+
+/* ============================================================
+   13. PREMIUM SCORE TAB ICON COLOURS
+   PURPOSE:
+   - Student Scores chart: royal blue
+   - My Score trophy: metallic gold
+   - Keep existing purple active-tab backgrounds and white labels
+   - Change icon colours only; preserve tab functionality
+============================================================ */
+
+/* STUDENT SCORES — BLUE ICON ON INACTIVE TAB */
+.reading_discussion_nav > button .fa-chart-column {
+  color: #2563eb;
+  font-size: 15px;
+}
+
+/* MY SCORE — GOLD TROPHY ON INACTIVE TAB */
+.reading_discussion_nav > button .fa-trophy {
+  color: #d4a017;
+  font-size: 16px;
+}
+
+/* SELECTED STUDENT SCORES — SOFT BLUE FOR PURPLE BACKGROUND */
+.reading_discussion_nav > button[aria-selected="true"] .fa-chart-column {
+  color: #bfdbfe;
+}
+
+/* SELECTED MY SCORE — BRIGHT GOLD FOR PURPLE BACKGROUND */
+.reading_discussion_nav > button[aria-selected="true"] .fa-trophy {
+  color: #facc15;
+}
+
+/* ============================================================
+   14. PREMIUM SCORE TAB — MATCHING TEXT AND ICON COLOURS
+   - Student Scores label and chart: royal blue
+   - My Score label and trophy: dark gold / metallic gold
+   - Selected tab keeps white text on the purple gradient
+   - Only changes tab colours; existing styles and logic remain
+============================================================ */
+
+/* STUDENT SCORES — BLUE LABEL ON INACTIVE TAB */
+.reading_discussion_nav
+  > button[role="tab"]:nth-of-type(2):not([aria-selected="true"]) {
+  color: #2563eb;
+}
+
+/* MY SCORE — DARK GOLD LABEL ON INACTIVE TAB */
+.reading_discussion_nav
+  > button[role="tab"]:nth-of-type(3):not([aria-selected="true"]) {
+  color: #a66b00;
+}
+
+/* SELECTED TABS — WHITE TEXT AGAINST PURPLE BACKGROUND */
+.reading_discussion_nav > button[role="tab"][aria-selected="true"] {
+  color: #ffffff;
+}
+
+/* ICON COLOURS — BLUE CHART / GOLD TROPHY */
+.reading_discussion_nav > button .fa-chart-column {
+  color: #2563eb;
+}
+
+.reading_discussion_nav > button .fa-trophy {
+  color: #d4a017;
+}
+
+/* SELECTED ICONS — BRIGHTER FOR GOOD CONTRAST */
+.reading_discussion_nav > button[aria-selected="true"] .fa-chart-column {
+  color: #bfdbfe;
+}
+
+.reading_discussion_nav > button[aria-selected="true"] .fa-trophy {
+  color: #facc15;
+}

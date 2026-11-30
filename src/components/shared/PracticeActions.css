@@ -1,0 +1,65 @@
+/* ==========================================
+   SHARED PRACTICE ACTIONS
+
+   Button colours and dimensions are inherited
+   from PracticeShared.css and PracticeTheme.css.
+========================================== */
+
+.shared_practice_actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.shared_practice_actions > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.shared_practice_actions > button i {
+  flex-shrink: 0;
+}
+
+/* DISABLED STATES */
+
+.shared_practice_actions > button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.shared_practice_actions > button:focus-visible {
+  outline: 2px solid var(--practice-primary, #7653e3);
+  outline-offset: 3px;
+}
+
+/* MOBILE */
+
+@media (max-width: 720px) {
+  .shared_practice_actions {
+    gap: 8px;
+  }
+
+  .shared_practice_actions > button {
+    min-height: 40px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .shared_practice_actions > button {
+    transition: none;
+  }
+}

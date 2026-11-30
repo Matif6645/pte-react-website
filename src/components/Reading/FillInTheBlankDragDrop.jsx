@@ -4,148 +4,12 @@ import PracticeShared from "../PracticeShared.jsx";
 import dragDropIcon from "../../assets/fillindragdrop.png";
 import "./FillInTheBlankDragDrop.css";
 
-const defaultQuestions = [
-  {
-    id: 1,
-    title: "FOREST",
-    difficulty: "Medium",
-    time: "02:42",
-    blanks: 3,
-    category: "SCIENCE & TECHNOLOGY",
-    segments: [
-      { type: "text", value: "The place had both mountains and a " },
-      { type: "blank" },
-      {
-        type: "text",
-        value: ". Every year, over 3.5 million ",
-      },
-      { type: "blank" },
-      {
-        type: "text",
-        value: " come to enjoy the scenery. There are also several miles of ",
-      },
-      { type: "blank" },
-      { type: "text", value: " that wind through the area." },
-    ],
-    wordBank: [
-      "visitors",
-      "forest",
-      "desert",
-      "kilometers",
-      "travelers",
-      "trails",
-    ],
-    correctAnswers: ["forest", "visitors", "trails"],
-  },
-  {
-    id: 2,
-    title: "ANCIENT TRADE",
-    difficulty: "Easy",
-    time: "02:00",
-    blanks: 3,
-    category: "HISTORY",
-    segments: [
-      { type: "text", value: "Early traders often travelled along major " },
-      { type: "blank" },
-      {
-        type: "text",
-        value:
-          " to exchange goods between cities. Salt and spices were valuable ",
-      },
-      { type: "blank" },
-      {
-        type: "text",
-        value: " in many markets. These networks helped ideas and culture ",
-      },
-      { type: "blank" },
-      { type: "text", value: " across different regions." },
-    ],
-    wordBank: ["spread", "roads", "weapons", "items", "rivers", "silence"],
-    correctAnswers: ["roads", "items", "spread"],
-  },
-  {
-    id: 3,
-    title: "PLANT GROWTH",
-    difficulty: "Medium",
-    time: "02:10",
-    blanks: 3,
-    category: "BIOLOGY",
-    segments: [
-      { type: "text", value: "Plants need sunlight, water and " },
-      { type: "blank" },
-      {
-        type: "text",
-        value:
-          " from the soil to grow. Roots absorb water and minerals from the ",
-      },
-      { type: "blank" },
-      {
-        type: "text",
-        value: ". Leaves use sunlight to produce food through ",
-      },
-      { type: "blank" },
-      { type: "text", value: "." },
-    ],
-    wordBank: [
-      "photosynthesis",
-      "nutrients",
-      "gravity",
-      "ground",
-      "noise",
-      "metal",
-    ],
-    correctAnswers: ["nutrients", "ground", "photosynthesis"],
-  },
-  {
-    id: 4,
-    title: "HOSPITAL CARE",
-    difficulty: "Hard",
-    time: "02:20",
-    blanks: 3,
-    category: "MEDICAL SCIENCE",
-    segments: [
-      {
-        type: "text",
-        value:
-          "Nurses monitor patients and give medicine according to the doctor's ",
-      },
-      { type: "blank" },
-      {
-        type: "text",
-        value: ". Clean equipment helps reduce the risk of ",
-      },
-      { type: "blank" },
-      {
-        type: "text",
-        value: ". Early treatment can improve a patient's chance of ",
-      },
-      { type: "blank" },
-      { type: "text", value: "." },
-    ],
-    wordBank: [
-      "infection",
-      "recovery",
-      "instructions",
-      "traffic",
-      "furniture",
-      "weather",
-    ],
-    correctAnswers: ["instructions", "infection", "recovery"],
-  },
-];
-
-const categories = [
-  "SCIENCE & TECHNOLOGY",
-  "HISTORY",
-  "BIOLOGY",
-  "MEDICAL SCIENCE",
-];
-
+// Categories and questions are loaded from the database, not demo data.
 function FillInTheBlankDragDrop({ onBack, initialCategory }) {
   const [selectedCategory, setSelectedCategory] = useState(
-    initialCategory && categories.includes(initialCategory)
-      ? initialCategory
-      : categories[0],
+    String(initialCategory || "")
+      .trim()
+      .toUpperCase(),
   );
   const [currentIndex, setCurrentIndex] = useState(0);
   const [search, setSearch] = useState("");
@@ -154,25 +18,65 @@ function FillInTheBlankDragDrop({ onBack, initialCategory }) {
   const [selectedWord, setSelectedWord] = useState(null);
   const [dragWord, setDragWord] = useState(null);
 
-  const [questions, setQuestions] = useState(defaultQuestions);
+  const [questions, setQuestions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
+  // Load only saved questions using the existing database helper.
   useEffect(() => {
     let cancelled = false;
-    getMergedQuestions("fill-blanks-drag", defaultQuestions).then((merged) => {
-      if (!cancelled) setQuestions(merged);
-    });
+    async function loadQuestions() {
+      try {
+        const merged = await getMergedQuestions("fill-blanks-drag", []);
+        if (!Array.isArray(merged)) throw new Error("Invalid question data");
+        if (!cancelled) {
+          setQuestions(
+            merged.map((q) => ({
+              ...q,
+              category:
+                String(q.category || "Uncategorized")
+                  .trim()
+                  .toUpperCase() || "UNCATEGORIZED",
+            })),
+          );
+        }
+      } catch (error) {
+        if (!cancelled)
+          setLoadError(error.message || "Unable to load questions.");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+    loadQuestions();
     return () => {
       cancelled = true;
     };
   }, []);
 
+  // Count actual questions and sort categories by highest question count.
   const categoryCounts = useMemo(() => {
-    const counts = {};
-    categories.forEach((cat) => {
-      counts[cat] = questions.filter((q) => q.category === cat).length;
+    const counts = Object.create(null);
+    questions.forEach((q) => {
+      counts[q.category] = (counts[q.category] || 0) + 1;
     });
     return counts;
   }, [questions]);
+
+  const categories = useMemo(
+    () =>
+      Object.keys(categoryCounts).sort(
+        (a, b) => categoryCounts[b] - categoryCounts[a] || a.localeCompare(b),
+      ),
+    [categoryCounts],
+  );
+
+  // Select the requested category if available; otherwise use the largest.
+  useEffect(() => {
+    if (!categories.includes(selectedCategory)) {
+      setSelectedCategory(categories[0] || "");
+      setCurrentIndex(0);
+    }
+  }, [categories, selectedCategory]);
 
   const filteredQuestions = useMemo(() => {
     const byCategory = questions.filter((q) => q.category === selectedCategory);
@@ -181,9 +85,13 @@ function FillInTheBlankDragDrop({ onBack, initialCategory }) {
 
     return byCategory.filter(
       (q) =>
-        q.title.toLowerCase().includes(term) ||
+        String(q.title || "")
+          .toLowerCase()
+          .includes(term) ||
         String(q.id).includes(term) ||
-        q.difficulty.toLowerCase().includes(term),
+        String(q.difficulty || "")
+          .toLowerCase()
+          .includes(term),
     );
   }, [questions, selectedCategory, search]);
 
@@ -316,7 +224,7 @@ function FillInTheBlankDragDrop({ onBack, initialCategory }) {
         setCurrentIndex(0);
       }}
       question={question}
-      questionNumber={safeIndex + 1}
+      questionNumber={total ? safeIndex + 1 : 0}
       totalQuestions={total}
       details={
         question
@@ -340,6 +248,9 @@ function FillInTheBlankDragDrop({ onBack, initialCategory }) {
       previousDisabled={safeIndex === 0 || total === 0}
       nextDisabled={safeIndex === total - 1 || total === 0}
     >
+      {loading && <p>Loading questions...</p>}
+      {loadError && <p role="alert">{loadError}</p>}
+      {!loading && !loadError && !question && <p>No questions found.</p>}
       {question && (
         <>
           <div className="drag_passage">

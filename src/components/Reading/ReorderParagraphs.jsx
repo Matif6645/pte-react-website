@@ -1,180 +1,36 @@
-import { useEffect, useMemo, useState } from "react";
-import { getMergedQuestions } from "../../admin/practiceQuestions.js";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { supabase } from "../../admin/supabaseClient";
 import PracticeShared from "../PracticeShared.jsx";
 import reorderIcon from "../../assets/reorder-icon.png";
 import "./ReorderParagraphs.css";
 
-const defaultQuestions = [
-  {
-    id: 1,
-    title: "CLIMATE AND WEATHER",
-    difficulty: "Easy",
-    time: "00:20",
-    paragraphs: 4,
-    category: "SCIENCE & TECHNOLOGY",
-    correctOrder: ["A", "B", "C", "D"],
-    paragraphsList: [
-      {
-        id: "A",
-        text: "Weather describes the short-term conditions of the atmosphere in a particular place.",
-      },
-      {
-        id: "B",
-        text: "These conditions include temperature, rainfall, wind and humidity on a given day.",
-      },
-      {
-        id: "C",
-        text: "Climate, by contrast, refers to the average weather patterns over many years.",
-      },
-      {
-        id: "D",
-        text: "Understanding both concepts helps scientists predict environmental changes more accurately.",
-      },
-    ],
-  },
-  {
-    id: 2,
-    title: "INTERNET COMMUNICATION",
-    difficulty: "Medium",
-    time: "00:22",
-    paragraphs: 4,
-    category: "SCIENCE & TECHNOLOGY",
-    correctOrder: ["A", "B", "C", "D"],
-    paragraphsList: [
-      {
-        id: "A",
-        text: "The internet has transformed the way people exchange information around the world.",
-      },
-      {
-        id: "B",
-        text: "Messages, images and videos can now be shared within seconds across long distances.",
-      },
-      {
-        id: "C",
-        text: "This speed has improved collaboration in education, business and scientific research.",
-      },
-      {
-        id: "D",
-        text: "However, users must also consider privacy and the reliability of online sources.",
-      },
-    ],
-  },
-  {
-    id: 3,
-    title: "ANCIENT TRADE ROUTES",
-    difficulty: "Medium",
-    time: "00:21",
-    paragraphs: 4,
-    category: "HISTORY",
-    correctOrder: ["A", "B", "C", "D"],
-    paragraphsList: [
-      {
-        id: "A",
-        text: "Ancient trade routes connected distant regions through networks of roads and sea paths.",
-      },
-      {
-        id: "B",
-        text: "Merchants transported silk, spices, metals and other valuable goods along these routes.",
-      },
-      {
-        id: "C",
-        text: "As goods moved, ideas, languages and technologies also spread between cultures.",
-      },
-      {
-        id: "D",
-        text: "These exchanges helped shape the development of early civilisations across continents.",
-      },
-    ],
-  },
-  {
-    id: 4,
-    title: "THE PRINTING PRESS",
-    difficulty: "Hard",
-    time: "00:24",
-    paragraphs: 4,
-    category: "HISTORY",
-    correctOrder: ["A", "B", "C", "D"],
-    paragraphsList: [
-      {
-        id: "A",
-        text: "Before the printing press, books were copied by hand and were expensive to produce.",
-      },
-      {
-        id: "B",
-        text: "The invention of movable type made it possible to print many copies quickly.",
-      },
-      {
-        id: "C",
-        text: "As a result, literacy increased and knowledge became more widely available.",
-      },
-      {
-        id: "D",
-        text: "This technological change had a lasting impact on education and public debate.",
-      },
-    ],
-  },
-  {
-    id: 5,
-    title: "PLANT GROWTH",
-    difficulty: "Easy",
-    time: "00:18",
-    paragraphs: 4,
-    category: "BIOLOGY",
-    correctOrder: ["A", "B", "C", "D"],
-    paragraphsList: [
-      {
-        id: "A",
-        text: "Plants need sunlight, water and nutrients from the soil to grow successfully.",
-      },
-      {
-        id: "B",
-        text: "Through photosynthesis, they convert light energy into chemical energy.",
-      },
-      {
-        id: "C",
-        text: "This energy supports growth in roots, stems, leaves and flowers.",
-      },
-      {
-        id: "D",
-        text: "Without these basic resources, most plants cannot survive for long.",
-      },
-    ],
-  },
-  {
-    id: 6,
-    title: "THE HUMAN HEART",
-    difficulty: "Medium",
-    time: "00:20",
-    paragraphs: 4,
-    category: "MEDICAL SCIENCE",
-    correctOrder: ["A", "B", "C", "D"],
-    paragraphsList: [
-      {
-        id: "A",
-        text: "The human heart is a muscular organ that pumps blood throughout the body.",
-      },
-      {
-        id: "B",
-        text: "Blood carries oxygen and nutrients to tissues and removes waste products.",
-      },
-      {
-        id: "C",
-        text: "A healthy heartbeat keeps this circulation continuous and efficient.",
-      },
-      {
-        id: "D",
-        text: "Regular exercise and a balanced diet help maintain long-term heart health.",
-      },
-    ],
-  },
+// Match the category names used in the admin question database.
+// Only categories containing questions are shown in this practice screen.
+const CATEGORY_NAMES = [
+  "SCIENCE",
+  "ENVIRONMENT",
+  "EDUCATION",
+  "BUSINESS",
+  "HEALTH",
+  "HISTORY",
+  "ARTS",
+  "SOCIETY",
+  "PSYCHOLOGY",
 ];
 
-const categories = [
-  "SCIENCE & TECHNOLOGY",
-  "HISTORY",
-  "BIOLOGY",
-  "MEDICAL SCIENCE",
-];
+// Support legacy question records without changing their stored values.
+function normalizeCategory(value) {
+  const name = String(value || "")
+    .trim()
+    .toUpperCase();
+  const aliases = {
+    "SCIENCE & TECHNOLOGY": "SCIENCE",
+    BIOLOGY: "SCIENCE",
+    "MEDICAL SCIENCE": "HEALTH",
+    MEDICAL: "HEALTH",
+  };
+  return aliases[name] || name || "SCIENCE";
+}
 
 function shuffleParagraphs(list) {
   const copy = [...list];
@@ -182,9 +38,9 @@ function shuffleParagraphs(list) {
     const j = Math.floor(Math.random() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
-  const ids = copy.map((p) => p.id).join("");
-  if (ids === "ABCD") {
-    return [copy[1], copy[0], copy[3], copy[2]];
+  // Avoid presenting the original sequence for any paragraph count.
+  if (copy.length > 1 && copy.every((p, i) => p.id === list[i].id)) {
+    [copy[0], copy[1]] = [copy[1], copy[0]];
   }
   return copy;
 }
@@ -193,11 +49,100 @@ function emptySlots(count) {
   return Array.from({ length: count }, () => null);
 }
 
+// Draw each selected paragraph's connection using its current on-screen position.
+// Measuring the SVG itself keeps the lines aligned at different page zoom levels.
+function ReorderConnections({ boardRef, answers, jumbled, isChecked }) {
+  const svgRef = useRef(null);
+  const [geometry, setGeometry] = useState({ width: 1, height: 1, lines: [] });
+
+  useLayoutEffect(() => {
+    const board = boardRef.current;
+    const svg = svgRef.current;
+    if (!board || !svg) return;
+
+    let frame = 0;
+    const sources = new Map(
+      Array.from(board.querySelectorAll("[data-paragraph-id]")).map(
+        (element) => [element.dataset.paragraphId, element],
+      ),
+    );
+    const slots = board.querySelectorAll(".answer_slots > .answer_slot");
+
+    function measure() {
+      const bounds = svg.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+
+      const lines = [];
+      answers.forEach((paragraph, index) => {
+        if (!paragraph) return;
+        const source = sources.get(String(paragraph.id));
+        const target = slots[index];
+        if (!source || !target) return;
+
+        const from = source.getBoundingClientRect();
+        const to = target.getBoundingClientRect();
+        // On narrow screens the columns stack; avoid lines crossing the text.
+        if (to.left <= from.right) return;
+
+        lines.push({
+          id: paragraph.id,
+          x1: from.right - bounds.left,
+          y1: from.top + from.height / 2 - bounds.top,
+          x2: to.left - bounds.left,
+          y2: to.top + to.height / 2 - bounds.top,
+        });
+      });
+
+      const next = { width: bounds.width, height: bounds.height, lines };
+      setGeometry((previous) =>
+        JSON.stringify(previous) === JSON.stringify(next) ? previous : next,
+      );
+    }
+
+    function scheduleMeasure() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
+    }
+
+    measure();
+    // Recalculate after cards grow, the viewport resizes, or answers move.
+    const observer = new ResizeObserver(scheduleMeasure);
+    observer.observe(board);
+    sources.forEach((element) => observer.observe(element));
+    slots.forEach((element) => observer.observe(element));
+    window.addEventListener("resize", scheduleMeasure);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", scheduleMeasure);
+    };
+  }, [boardRef, answers, jumbled, isChecked]);
+
+  return (
+    <svg
+      ref={svgRef}
+      className="reorder_connections"
+      viewBox={`0 0 ${geometry.width} ${geometry.height}`}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {geometry.lines.map(({ id, x1, y1, x2, y2 }) => (
+        <g key={id}>
+          <line x1={x1} y1={y1} x2={x2} y2={y2} />
+          <circle cx={x1} cy={y1} r="2.5" />
+          <circle cx={x2} cy={y2} r="2.5" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 function ReorderParagraphs({ onBack, initialCategory }) {
+  const boardRef = useRef(null);
   const [selectedCategory, setSelectedCategory] = useState(
-    initialCategory && categories.includes(initialCategory)
-      ? initialCategory
-      : categories[0],
+    normalizeCategory(initialCategory || "SCIENCE"),
   );
   const [currentIndex, setCurrentIndex] = useState(0);
   const [search, setSearch] = useState("");
@@ -207,30 +152,116 @@ function ReorderParagraphs({ onBack, initialCategory }) {
   const [dragParaId, setDragParaId] = useState(null);
   const [dragFrom, setDragFrom] = useState(null);
 
-  const [questions, setQuestions] = useState(defaultQuestions);
+  // Load only real database questions. No hardcoded fallback.
+  const [questions, setQuestions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
     let cancelled = false;
-    getMergedQuestions("reorder-paragraphs", defaultQuestions).then(
-      (merged) => {
-        if (!cancelled) setQuestions(merged);
-      },
-    );
+    async function loadQuestions() {
+      try {
+        const { data, error } = await supabase
+          .from("reorder_paragraphs")
+          .select("id, title, difficulty, category, time, payload")
+          .order("id", { ascending: true });
+        if (error) throw error;
+        // Convert the JSONB payload to the existing reorder board format.
+        const rows = (data || [])
+          .map((row) => {
+            const payload = row.payload || {};
+            // Preserve explicit answer order; never guess an answer for malformed data.
+            const rawParagraphs = payload.paragraphsList || payload.paragraphs;
+            const paragraphsList = Array.isArray(rawParagraphs)
+              ? rawParagraphs.map((p) => ({ ...p, id: String(p?.id ?? "") }))
+              : [];
+            const correctOrder = Array.isArray(payload.correctOrder)
+              ? payload.correctOrder.map(String)
+              : [];
+            if (
+              !Array.isArray(paragraphsList) ||
+              paragraphsList.length < 2 ||
+              !Array.isArray(correctOrder) ||
+              correctOrder.length !== paragraphsList.length ||
+              new Set(correctOrder).size !== correctOrder.length ||
+              new Set(paragraphsList.map((p) => p?.id)).size !==
+                paragraphsList.length ||
+              !paragraphsList.every(
+                (p) =>
+                  p &&
+                  p.id &&
+                  typeof p.text === "string" &&
+                  p.text.trim() &&
+                  correctOrder.includes(p.id),
+              )
+            ) {
+              console.warn(
+                `Skipping invalid paragraph payload for question ${row.id}`,
+              );
+              return null;
+            }
+            return {
+              ...row,
+              title: row.title || "Untitled question",
+              difficulty: row.difficulty || "Medium",
+              category: normalizeCategory(row.category),
+              paragraphs: paragraphsList.length,
+              paragraphsList,
+              correctOrder,
+            };
+          })
+          .filter(Boolean);
+        if (!cancelled) {
+          setQuestions(rows);
+          if (data?.length && !rows.length) {
+            setLoadError(
+              "Questions were found, but none have a valid paragraph answer key.",
+            );
+          }
+        }
+      } catch (error) {
+        if (!cancelled)
+          setLoadError(error.message || "Unable to load questions.");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+    loadQuestions();
     return () => {
       cancelled = true;
     };
   }, []);
 
+  // Derive category totals from loaded questions, including Supabase records.
   const categoryCounts = useMemo(() => {
     const counts = {};
-    categories.forEach((cat) => {
-      counts[cat] = questions.filter((q) => q.category === cat).length;
+    questions.forEach((q) => {
+      const category = normalizeCategory(q.category);
+      counts[category] = (counts[category] || 0) + 1;
     });
     return counts;
   }, [questions]);
 
+  const categories = useMemo(() => {
+    const ordered = CATEGORY_NAMES.filter((cat) => categoryCounts[cat] > 0);
+    const extras = Object.keys(categoryCounts).filter(
+      (cat) => !CATEGORY_NAMES.includes(cat),
+    );
+    return [...ordered, ...extras];
+  }, [categoryCounts]);
+
+  // If the initial category has no questions, show the first populated category.
+  useEffect(() => {
+    if (categories.length && !categories.includes(selectedCategory)) {
+      setSelectedCategory(categories[0]);
+      setCurrentIndex(0);
+    }
+  }, [categories, selectedCategory]);
+
   const filteredQuestions = useMemo(() => {
-    const byCategory = questions.filter((q) => q.category === selectedCategory);
+    const byCategory = questions.filter(
+      (q) => normalizeCategory(q.category) === selectedCategory,
+    );
     const term = search.trim().toLowerCase();
     if (!term) return byCategory;
 
@@ -253,7 +284,11 @@ function ReorderParagraphs({ onBack, initialCategory }) {
       if (prev[question.id]) return prev;
       return {
         ...prev,
-        [question.id]: shuffleParagraphs(question.paragraphsList),
+        [question.id]: shuffleParagraphs(
+          question.correctOrder.map((id) =>
+            question.paragraphsList.find((p) => p.id === id),
+          ),
+        ),
       };
     });
     setAnswersMap((prev) => {
@@ -285,7 +320,7 @@ function ReorderParagraphs({ onBack, initialCategory }) {
   }, [question, isChecked, answers]);
 
   function changeCategory(category) {
-    setSelectedCategory(category);
+    setSelectedCategory(normalizeCategory(category));
     setCurrentIndex(0);
     setSearch("");
   }
@@ -331,7 +366,11 @@ function ReorderParagraphs({ onBack, initialCategory }) {
     setCheckedMap((prev) => ({ ...prev, [question.id]: false }));
     setJumbledMap((prev) => ({
       ...prev,
-      [question.id]: shuffleParagraphs(question.paragraphsList),
+      [question.id]: shuffleParagraphs(
+        question.correctOrder.map((id) =>
+          question.paragraphsList.find((p) => p.id === id),
+        ),
+      ),
     }));
   }
 
@@ -390,12 +429,29 @@ function ReorderParagraphs({ onBack, initialCategory }) {
 
   return (
     <PracticeShared
+      // Use the updated shared Reading layout while retaining the reorder board.
+      readingEnhanced
+      studentScore={isChecked ? score : null}
+      discussionQuestionType="reorder-paragraphs"
+      studyGuideText="Identify the opening paragraph, then follow references, linking words and the logical sequence of ideas. Review the paragraph order before checking your answer."
       title="Reorder Paragraphs"
       description="Select the jumbled paragraphs on the left to place them in your answer. Use the arrows to change their order. You can also drag and drop."
       headingImage={reorderIcon}
       categories={categories}
       selectedCategory={selectedCategory}
       categoryCounts={categoryCounts}
+      filterQuestions={questions}
+      onSelectFilteredQuestion={(item) => {
+        if (!item) return;
+        const category = normalizeCategory(item.category);
+        const index = questions
+          .filter((q) => q.category === category)
+          .findIndex((q) => String(q.id) === String(item.id));
+        if (index < 0) return;
+        setSelectedCategory(category);
+        setSearch("");
+        setCurrentIndex(index);
+      }}
       onCategoryChange={changeCategory}
       search={search}
       onSearchChange={(value) => {
@@ -403,7 +459,7 @@ function ReorderParagraphs({ onBack, initialCategory }) {
         setCurrentIndex(0);
       }}
       question={question}
-      questionNumber={safeIndex + 1}
+      questionNumber={total ? safeIndex + 1 : 0}
       totalQuestions={total}
       details={
         question
@@ -413,23 +469,40 @@ function ReorderParagraphs({ onBack, initialCategory }) {
                 icon: "fa-solid fa-layer-group",
                 text: `${question.paragraphs} PARAGRAPHS`,
               },
-              { icon: "fa-solid fa-tag", text: question.category },
+              {
+                icon: "fa-solid fa-tag",
+                text: normalizeCategory(question.category),
+              },
             ]
           : []
       }
       onBack={onBack}
       onReset={handleReset}
       onCheck={handleCheck}
-      checkDisabled={isChecked || answers.some((s) => s === null)}
+      checkDisabled={!question || isChecked || answers.some((s) => s === null)}
       checkLabel={isChecked ? "Checked" : "Check Answer"}
       onPrevious={() => goToQuestion(safeIndex - 1)}
       onNext={() => goToQuestion(safeIndex + 1)}
       previousDisabled={safeIndex === 0 || total === 0}
       nextDisabled={safeIndex === total - 1 || total === 0}
     >
+      {loading && <p role="status">Loading questions...</p>}
+      {loadError && <p role="alert">{loadError}</p>}
+      {!loading && !loadError && !question && (
+        <p>
+          No questions found. Check the selected category or database access.
+        </p>
+      )}
       {question && (
         <>
-          <div className="reorder_board">
+          <div className="reorder_board" ref={boardRef}>
+            {/* Decorative lines follow the student's placements, not the solution. */}
+            <ReorderConnections
+              boardRef={boardRef}
+              answers={answers}
+              jumbled={jumbled}
+              isChecked={isChecked}
+            />
             <section className="reorder_column">
               <div className="reorder_column_header">
                 <i className="fa-solid fa-shuffle"></i>
@@ -442,6 +515,7 @@ function ReorderParagraphs({ onBack, initialCategory }) {
                   return (
                     <div
                       key={para.id}
+                      data-paragraph-id={para.id}
                       className={
                         used ? "jumble_card jumble_used" : "jumble_card"
                       }

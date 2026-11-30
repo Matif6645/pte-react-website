@@ -1,0 +1,473 @@
+/* ==========================================
+   LISTENING HOME — scoped to existing dashboard
+   Sky-blue theme; existing JSX and layout preserved.
+========================================== */
+.lp-page {
+  --lp-purple: #2196f3; /* Legacy variable name retained for compatibility */
+  --lp-dark: #192744;
+  --lp-blue: #2196f3;
+  --lp-button: #0866ce;
+  --lp-border: #aed7ff;
+  --lp-soft: #e7f3fc;
+  --lp-muted: #536783;
+  box-sizing: border-box;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 20px 24px 32px;
+  font-family: Urbanist, Arial, sans-serif;
+  color: var(--lp-dark);
+  background: #f4f8fc;
+  border-radius: 16px;
+  container-type: inline-size;
+}
+.lp-page *,
+.lp-page *::before,
+.lp-page *::after {
+  box-sizing: border-box;
+}
+.lp-page svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.lp-page button {
+  font: inherit;
+  cursor: pointer;
+}
+.lp-page button:focus-visible {
+  outline: 3px solid #75baff;
+  outline-offset: 3px;
+}
+.lp-page .lp-breadcrumb {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lp-muted);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.lp-page .lp-breadcrumb span {
+  font-size: 18px;
+  color: #2196f3;
+}
+
+/* Hero and original CSS/SVG illustration */
+.lp-page .lp-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #eff8ff 25%, #d4eaff 100%);
+  min-height: 155px;
+}
+.lp-page .lp-brand-icon {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  position: relative;
+  border-radius: 19px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: linear-gradient(145deg, #50b5ff, #0866ce);
+  box-shadow: 0 7px 18px #2196f333;
+}
+.lp-page .lp-brand-icon > svg {
+  width: 55px;
+  height: 55px;
+}
+.lp-page .lp-brand-icon span,
+.lp-page .lp-art-paper span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: -4px;
+  bottom: -3px;
+  background: linear-gradient(135deg, #ffc34f, #e88700);
+  color: white;
+  border: 3px solid #eff8ff;
+  border-radius: 50%;
+  width: 37px;
+  height: 37px;
+}
+.lp-page .lp-hero-copy {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+}
+.lp-page .lp-hero h1 {
+  font-size: clamp(22px, 2.6vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.7px;
+  margin: 0 0 7px;
+  font-weight: 800;
+  color: #142443;
+}
+.lp-page .lp-hero h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #0866ce;
+  font-size: clamp(19px, 2vw, 26px);
+  margin: 0 0 8px;
+  font-weight: 750;
+}
+.lp-page .lp-hero p {
+  font-size: 14px;
+  color: var(--lp-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+.lp-page .lp-hero-art {
+  position: relative;
+  width: 185px;
+  height: 110px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2196f3;
+}
+.lp-page .lp-hero-art > svg {
+  width: 105px;
+  height: 105px;
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 7px 3px #2196f333);
+}
+.lp-page .lp-art-paper {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 94px;
+  background: white;
+  border: 5px solid #75baff;
+  border-radius: 10px;
+  transform: rotate(10deg);
+  box-shadow: 5px 6px 0 #2196f3;
+}
+.lp-page .lp-art-paper > svg {
+  width: 48px;
+  height: 48px;
+}
+.lp-page .lp-art-paper span {
+  width: 34px;
+  height: 34px;
+}
+
+/* Summary statistics */
+.lp-page .lp-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 16px 0 20px;
+  padding: 16px 8px;
+  background: white;
+  border: 1px solid #d5e7fa;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #0866ce08;
+}
+.lp-page .lp-stat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 4px 10px;
+  min-width: 0;
+}
+.lp-page .lp-stat + .lp-stat {
+  border-left: 1px solid #d5e7fa;
+}
+.lp-page .lp-stat > svg {
+  color: var(--lp-blue);
+  width: 30px;
+  height: 30px;
+}
+.lp-page .lp-stat strong,
+.lp-page .lp-stat span {
+  display: block;
+}
+.lp-page .lp-stat strong {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.lp-page .lp-stat span {
+  font-size: 12px;
+  color: var(--lp-muted);
+  margin-top: 4px;
+}
+
+/* Filter buttons */
+.lp-page .lp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.lp-page .lp-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #d5e7fa;
+  background: white;
+  color: #24466d;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.lp-page .lp-tabs button svg {
+  width: 17px;
+  height: 17px;
+}
+.lp-page .lp-tabs button:hover {
+  background: #e7f3fc;
+}
+.lp-page .lp-tabs button.lp-active {
+  background: linear-gradient(120deg, #1685e9, #0866ce);
+  color: white;
+  border-color: transparent;
+}
+
+/* Question cards — pale blue gradient and decorative rounded corner */
+.lp-page .lp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.lp-page .lp-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  background: linear-gradient(145deg, #e7f3fc 0%, #fcfeff 100%);
+  border: 1px solid var(--lp-border);
+  border-radius: 16px;
+  padding: 15px;
+  box-shadow: 0 3px 9px #0866ce0b;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s,
+    border-color 0.18s;
+}
+/* Decorative shape stays behind the content and never intercepts clicks. */
+.lp-page .lp-card::before {
+  content: "";
+  position: absolute;
+  top: -44px;
+  right: -34px;
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  background: #dceef9;
+  pointer-events: none;
+  z-index: -1;
+}
+.lp-page .lp-card:hover {
+  transform: translateY(-2px);
+  border-color: #75baff;
+  box-shadow: 0 8px 18px #0866ce16;
+}
+.lp-page .lp-card-top {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-height: 82px;
+}
+.lp-page .lp-card-top > div:last-child {
+  min-width: 0;
+}
+/* Use the same blue for all eight icons, even if JSX sets per-card variables. */
+.lp-page .lp-question-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  flex-shrink: 0;
+  color: var(--lp-blue);
+  background: #fff;
+  border: 1px solid var(--lp-border);
+  box-shadow: 0 4px 12px #0866ce10;
+}
+.lp-page .lp-question-icon svg {
+  width: 34px;
+  height: 34px;
+}
+.lp-page .lp-card h3 {
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 800;
+  margin: 0 0 7px;
+  overflow-wrap: anywhere;
+}
+.lp-page .lp-short,
+.lp-page .lp-real {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 750;
+  padding: 3px 8px;
+  border-radius: 8px;
+  margin: 0 4px 3px 0;
+  white-space: nowrap;
+}
+.lp-page .lp-short {
+  background: #e0f0ff;
+  color: #0866ce;
+  border: 1px solid var(--lp-border);
+}
+.lp-page .lp-real {
+  background: #fce7ed;
+  color: #b42349;
+}
+.lp-page .lp-count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--lp-muted);
+}
+.lp-page .lp-count svg {
+  width: 16px;
+  height: 16px;
+  color: var(--lp-blue);
+}
+.lp-page .lp-count strong {
+  color: var(--lp-dark);
+  font-weight: 800;
+}
+.lp-page .lp-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+.lp-page .lp-track {
+  height: 7px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #dceaf8;
+}
+.lp-page .lp-track > div {
+  height: 100%;
+  background: var(--lp-blue);
+  border-radius: 12px;
+  transition: width 0.2s;
+}
+.lp-page .lp-practice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 12px;
+  color: white;
+  background: var(--lp-button);
+  font-weight: 750;
+  font-size: 13px;
+  box-shadow: 0 4px 12px #0866ce18;
+}
+.lp-page .lp-practice:hover:not(:disabled) {
+  background: #0754ad;
+}
+.lp-page .lp-practice:disabled,
+.lp-page .lp-tabs button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.lp-page .lp-practice svg {
+  width: 18px;
+  height: 18px;
+}
+.lp-page .lp-notice {
+  background: white;
+  border: 1px solid #d5e7fa;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 14px;
+  color: var(--lp-muted);
+}
+
+/* Responsive to content width, not only viewport width */
+@container (max-width: 1050px) {
+  .lp-page .lp-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (max-width: 760px) {
+  .lp-page .lp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lp-page .lp-hero-art {
+    display: none;
+  }
+  .lp-page .lp-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .lp-page .lp-stat:nth-child(3) {
+    border-left: 0;
+  }
+}
+@container (max-width: 450px) {
+  .lp-page .lp-grid {
+    grid-template-columns: 1fr;
+  }
+  .lp-page .lp-hero {
+    padding: 16px;
+    gap: 12px;
+  }
+  .lp-page .lp-brand-icon {
+    width: 55px;
+    height: 55px;
+  }
+  .lp-page .lp-brand-icon > svg {
+    width: 34px;
+    height: 34px;
+  }
+  .lp-page .lp-brand-icon span {
+    width: 26px;
+    height: 26px;
+  }
+  .lp-page .lp-brand-icon span svg {
+    width: 15px;
+    height: 15px;
+  }
+  .lp-page .lp-stat {
+    justify-content: flex-start;
+  }
+  .lp-page .lp-stat strong {
+    font-size: 19px;
+  }
+  .lp-page .lp-card-top {
+    min-height: 0;
+  }
+}
+@media (max-width: 600px) {
+  .lp-page {
+    padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-page * {
+    transition: none !important;
+  }
+  .lp-page .lp-card:hover {
+    transform: none;
+  }
+}

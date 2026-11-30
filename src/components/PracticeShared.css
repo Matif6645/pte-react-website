@@ -1,7 +1,8 @@
-/* ==========================================
-   PTE ACADEMY - GLOBAL PRACTICE CSS
-   Shared by all Reading question types
-========================================== */
+/* ======================================================
+   PTE ACADEMY | PracticeShared.css
+   Shared practice layout + optional Reading Step 1 styling
+   Existing timers, buttons, search and navigation supported
+   ====================================================== */
 
 /* ==========================================
    1. MAIN PRACTICE CONTAINERS
@@ -766,16 +767,6 @@
   border: 1px solid #dce7f5;
   box-shadow: 0 2px 8px rgba(38, 83, 145, 0.06);
 }
-/* Temporary test: Reorder page only */
-.reorder_practice_container {
-  background: #eaf5ff !important;
-}
-
-.reorder_practice_container .practice_back_btn {
-  background: #dff0ff !important;
-  color: #1754b8 !important;
-  border: none !important;
-}
 /* Mobile responsive */
 
 @media (max-width: 480px) {
@@ -806,4 +797,2779 @@
   .reading_practice_top:has(.practice_header_image) .category_search_container {
     margin-top: 8px;
   }
+}
+
+/* ======================================================
+   OPTIONAL READING ENHANCEMENT (.practice_step1)
+   Only activated when readingEnhanced={true}
+   ====================================================== */
+.practice_step1 .practice_step1_heading_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+}
+.practice_step1 .practice_title_block {
+  margin-bottom: 0;
+  flex: 1 1 420px;
+}
+.practice_step1 .practice_step1_heading_actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.practice_step1 .practice_step1_guide_btn,
+.practice_step1 .practice_step1_report_btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font:
+    700 14px "Urbanist",
+    sans-serif;
+  cursor: pointer;
+}
+.practice_step1 .practice_step1_guide_btn {
+  border: 0;
+  background: linear-gradient(135deg, #8b39f0, #6516d5);
+  color: white;
+}
+.practice_step1 .practice_step1_report_btn {
+  flex: 0 0 auto;
+  align-self: end;
+  border: 1.5px solid #8551f4;
+  background: white;
+  color: #6d28d9;
+}
+.practice_step1 .practice_step1_weights {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.practice_step1 .practice_step1_weight_label,
+.practice_step1 .practice_step1_weight_chip {
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: #e9ddff;
+  color: #362061;
+  font-size: 13px;
+  font-weight: 700;
+}
+.practice_step1 .practice_step1_weight_label {
+  background: #f2eeff;
+}
+.practice_step1 .practice_step1_guide {
+  border: 1px solid #dac7ff;
+  border-radius: 14px;
+  padding: 14px 18px;
+  background: white;
+  color: #38225c;
+}
+.practice_step1 .practice_step1_guide p {
+  margin: 6px 0 0;
+}
+.practice_step1 .category_search_container {
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+.practice_step1 .category_question_container,
+.practice_step1 .reading-right {
+  flex: 1 1 240px;
+  width: auto;
+}
+.practice_step1 .fill_blanks_search {
+  border: 1px solid #e7e1f8;
+  box-shadow: 0 2px 8px rgba(92, 62, 180, 0.08);
+}
+.practice_step1 .practice_step1_report_btn:hover {
+  background: #f5f0ff;
+}
+.practice_step1 .practice_step1_guide_btn:hover {
+  filter: brightness(0.96);
+}
+.practice_step1 .practice_step1_guide_btn:focus-visible,
+.practice_step1 .practice_step1_report_btn:focus-visible {
+  outline: 3px solid #baa1fa;
+  outline-offset: 3px;
+}
+@media (max-width: 720px) {
+  .practice_step1 .practice_step1_heading_row {
+    align-items: flex-start;
+  }
+  .practice_step1 .practice_step1_report_btn {
+    align-self: auto;
+  }
+}
+/* Preserve the original heading structure when enhanced mode is off. */
+.reading_practice_container:not(.practice_step1) .practice_step1_heading_row {
+  display: contents;
+}
+
+/* ======================================================
+   RESPONSIVE PRACTICE LAYOUT
+   ====================================================== */
+@media (max-width: 680px) {
+  .reading_practice_container,
+  .reorder_practice_container,
+  .multiple_choice_container,
+  .mcq_practice_container,
+  .drag_drop_container {
+    padding: 14px;
+    margin: 0;
+  }
+
+  .category_search_container {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .category_question_container,
+  .reading-right {
+    flex: none;
+    width: 100%;
+  }
+  .bottom_section_reading {
+    padding: 16px;
+  }
+  .practice_heading,
+  .fill_blanks_heading {
+    font-size: 23px;
+  }
+  .question_title {
+    flex-wrap: wrap;
+  }
+  .question_title h3 {
+    font-size: 19px;
+  }
+  .question_content {
+    box-sizing: border-box;
+  }
+  .question_nav {
+    flex-wrap: wrap;
+  }
+  .prev_btn,
+  .next_btn {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+}
+
+/* ==============================================================
+   READING ENHANCED DESIGN — FINAL MOCKUP
+   All selectors scoped to .practice_step1 so Listening/Writing
+   pages using PracticeShared remain visually unchanged.
+============================================================== */
+
+/* 1. Main layout & heading */
+.practice_step1 {
+  --practice-accent: #7118e8;
+  --practice-border: #e4d6ff;
+  --practice-shadow: 0 4px 14px rgba(102, 56, 181, 0.09);
+  gap: 13px;
+  padding: 20px 24px;
+  background: #f3f4f8; /* Soft cool grey background for enhanced Reading only. */
+  color: #171c36;
+}
+.practice_step1 .practice_title_block {
+  min-width: 0;
+}
+.practice_step1 .practice_step1_heading_row {
+  gap: 20px;
+}
+.practice_step1 .practice_step1_heading_actions {
+  flex-shrink: 0;
+}
+.practice_step1 .practice_step1_guide_btn {
+  white-space: nowrap;
+}
+.practice_step1 .practice_heading {
+  font-size: clamp(22px, 2vw, 28px);
+}
+.practice_step1 .practice_heading span {
+  font-weight: 500;
+}
+.practice_step1 .practice_title_image {
+  width: 74px;
+  height: 74px;
+  max-width: 74px;
+}
+.practice_step1 .category_search_container {
+  gap: 16px;
+}
+.practice_step1 .category_question_container,
+.practice_step1 .reading-right {
+  min-width: 0;
+}
+.practice_step1 .question_set_select,
+.practice_step1 .fill_blanks_search {
+  height: 44px;
+  border: 1px solid #d6c3ff;
+  box-shadow: var(--practice-shadow);
+}
+.practice_step1 .practice_step1_report_btn {
+  height: 44px;
+  white-space: nowrap;
+  margin-bottom: 0;
+}
+.practice_step1 .practice_step1_report_btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* 2. Progress card — separate from the white question card */
+.practice_step1 .practice_enhanced_progress {
+  padding: 15px 20px;
+  background: rgba(255, 255, 255, 0.83);
+  border: 1px solid var(--practice-border);
+  border-radius: 16px;
+  box-shadow: var(--practice-shadow);
+}
+.practice_step1 .practice_enhanced_progress .question_progress {
+  margin: 0;
+}
+.practice_step1 .question_progress_header {
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+
+/* 3. Question, answer content, and meta-data */
+.practice_step1 .bottom_section_reading {
+  flex: initial;
+  padding: 20px;
+  border-radius: 16px;
+  gap: 14px;
+}
+.practice_step1 .question_title h3 {
+  font-size: 22px;
+}
+.practice_step1 .question_details {
+  gap: 15px;
+}
+.practice_step1 .question_content {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 132px;
+  padding: 18px 20px;
+  background: #f7f8fd;
+  border-radius: 14px;
+}
+.practice_step1 .question_content p {
+  font-size: 17px;
+  line-height: 2.45;
+}
+
+/* 4. Action row, Translation and navigation */
+.practice_step1 .practice_action_row {
+  margin-top: 0;
+}
+.practice_step1 .practice_translate_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 19px;
+  border: 1.5px solid #c4b5fd;
+  border-radius: 999px;
+  background: #fff;
+  color: #6d28d9;
+  font:
+    700 14px Urbanist,
+    sans-serif;
+  cursor: pointer;
+}
+.practice_step1 .practice_translate_btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.practice_step1 .question_nav {
+  margin-top: 2px;
+  padding-top: 10px;
+}
+
+/* 5. Report Issue dialog */
+.practice_report_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(18, 12, 47, 0.55);
+}
+.practice_report_dialog {
+  width: min(100%, 460px);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  padding: 24px;
+  background: #fff;
+  box-shadow: 0 18px 60px rgba(18, 12, 47, 0.25);
+}
+.practice_report_dialog h3 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+.practice_report_dialog p {
+  margin: 0 0 18px;
+  color: #6b7280;
+}
+.practice_report_dialog form {
+  display: grid;
+  gap: 10px;
+}
+.practice_report_dialog label {
+  font-weight: 700;
+  font-size: 14px;
+}
+.practice_report_dialog select,
+.practice_report_dialog textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d7c7fd;
+  font: inherit;
+}
+.practice_report_actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 8px;
+}
+.practice_report_actions button {
+  border: 1px solid #c4b5fd;
+  border-radius: 999px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+.practice_report_actions button[type="submit"] {
+  background: #7118e8;
+  color: white;
+}
+.practice_report_error {
+  color: #b91c1c !important;
+}
+
+/* 6. Responsive Reading layout */
+@media (max-width: 1050px) {
+  .practice_step1 .practice_step1_heading_row {
+    align-items: flex-start;
+  }
+  .practice_step1 .practice_step1_heading_actions {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 720px) {
+  .practice_step1 {
+    padding: 12px;
+  }
+  .practice_step1 .practice_step1_heading_row {
+    flex-direction: column;
+  }
+  .practice_step1 .practice_step1_heading_actions {
+    width: 100%;
+  }
+  .practice_step1 .category_search_container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .practice_step1 .category_question_container,
+  .practice_step1 .reading-right {
+    flex: initial;
+    width: 100%;
+  }
+  .practice_step1 .practice_step1_report_btn {
+    align-self: flex-start;
+  }
+  .practice_step1 .question_content {
+    min-height: unset;
+  }
+}
+
+/* ==============================================================
+   READING BUTTON PALETTE AND SPACING — BALANCED MULTI-COLOUR
+   Applied only when readingEnhanced is enabled (.practice_step1).
+   Existing shared selectors, other practice types and JS logic
+   remain unchanged. Keep this block below the base styles.
+============================================================== */
+
+/* ==========================================
+   1. READING PAGE SPACING & HEADER ALIGNMENT
+========================================== */
+.practice_step1 {
+  gap: 14px;
+  padding: 18px 22px 22px;
+}
+
+.practice_step1 .reading_practice_top {
+  gap: 12px;
+}
+
+.practice_step1 .practice_back_btn {
+  margin-top: 0;
+  margin-bottom: 4px;
+}
+
+.practice_step1 .practice_step1_heading_row {
+  align-items: center;
+  gap: 22px;
+}
+
+.practice_step1 .practice_title_block {
+  flex: 1 1 440px;
+  gap: 16px;
+  margin-bottom: 0;
+}
+
+.practice_step1 .practice_step1_heading_actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.practice_step1 .practice_instruction {
+  line-height: 1.55;
+}
+
+/* ==========================================
+   2. CATEGORY FILTER, SEARCH & REPORT SPACING
+========================================== */
+.practice_step1 .category_search_container {
+  gap: 16px;
+  align-items: flex-end;
+  margin-top: 4px;
+}
+
+.practice_step1 .category_question_container,
+.practice_step1 .reading-right {
+  gap: 7px;
+}
+
+.practice_step1 .question_set_select,
+.practice_step1 .fill_blanks_search {
+  height: 46px;
+  border-radius: 999px;
+}
+
+.practice_step1 .fill_blanks_search:focus-within {
+  border-color: #7653e3;
+  box-shadow: 0 0 0 3px rgba(118, 83, 227, 0.14);
+}
+
+/* ==========================================
+   3. STUDY GUIDE — TEAL
+   Learning support action, visually distinct
+   from the primary Check Answer action.
+========================================== */
+.practice_step1 .practice_step1_guide_btn {
+  background: #0d9488;
+  color: #fff;
+  border: 1px solid #0d9488;
+  box-shadow: 0 4px 11px rgba(13, 148, 136, 0.18);
+}
+
+.practice_step1 .practice_step1_guide_btn:hover:not(:disabled) {
+  background: #0f766e;
+  border-color: #0f766e;
+  filter: none;
+}
+
+/* ==========================================
+   4. REPORT ISSUE — AMBER
+   Reporting is a secondary support action.
+========================================== */
+.practice_step1 .practice_step1_report_btn {
+  min-height: 46px;
+  background: #b45309;
+  color: #fff;
+  border: 1px solid #b45309;
+  box-shadow: 0 3px 10px rgba(180, 83, 9, 0.16);
+}
+
+.practice_step1 .practice_step1_report_btn:hover:not(:disabled) {
+  background: #92400e;
+  border-color: #92400e;
+}
+
+/* Keep nonfunctional report actions visibly disabled. */
+.practice_step1 .practice_step1_report_btn:disabled {
+  background: #faf1e7;
+  color: #925e30;
+  border-color: #e8caaa;
+  opacity: 0.7;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   5. PROGRESS AND QUESTION CARD SPACING
+========================================== */
+.practice_step1 .practice_enhanced_progress {
+  padding: 14px 18px;
+}
+
+.practice_step1 .question_progress_header {
+  margin-bottom: 8px;
+}
+
+.practice_step1 .bottom_section_reading {
+  padding: 20px 22px;
+  gap: 12px;
+}
+
+.practice_step1 .question_details {
+  gap: 14px;
+}
+
+.practice_step1 .question_content {
+  min-height: 0; /* Avoid unused vertical space on short passages. */
+  padding: 16px 20px;
+  border-radius: 13px;
+}
+
+.practice_step1 .question_content p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 2.15; /* Keeps inline dropdowns readable and compact. */
+}
+
+/* ==========================================
+   6. RESET — SOFT LAVENDER
+========================================== */
+.practice_step1 .practice_reset_btn {
+  background: #f1edff;
+  color: #5b21b6;
+  border-color: #c4b5fd;
+  box-shadow: none;
+}
+
+.practice_step1 .practice_reset_btn:hover:not(:disabled) {
+  background: #e8ddff;
+  border-color: #a78bfa;
+}
+
+/* ==========================================
+   7. CHECK ANSWER — PRIMARY PURPLE
+========================================== */
+.practice_step1 .check_btn {
+  background: #6d28d9;
+  color: #fff;
+  border-color: #6d28d9;
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.2);
+}
+
+.practice_step1 .check_btn:hover:not(:disabled) {
+  background: #5b21b6;
+}
+
+/* ==========================================
+   8. TRANSLATION — BLUE
+========================================== */
+.practice_step1 .practice_translate_btn {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+  box-shadow: 0 4px 11px rgba(37, 99, 235, 0.15);
+}
+
+.practice_step1 .practice_translate_btn:hover:not(:disabled) {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+/* Disabled until translation functionality is connected. */
+.practice_step1 .practice_translate_btn:disabled {
+  background: #eaf0ff;
+  color: #6175b8;
+  border-color: #bacbfc;
+  opacity: 0.7;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   9. NEXT QUESTION — MAGENTA
+   PREVIOUS QUESTION — NEUTRAL OUTLINE
+========================================== */
+.practice_step1 .next_btn {
+  background: #db2777;
+  color: #fff;
+  border-color: #db2777;
+  box-shadow: 0 5px 13px rgba(219, 39, 119, 0.18);
+}
+
+.practice_step1 .next_btn:hover:not(:disabled) {
+  background: #be185d;
+}
+
+.practice_step1 .prev_btn {
+  background: #fff;
+  color: #5b21b6;
+  border-color: #c4b5fd;
+}
+
+.practice_step1 .prev_btn:hover:not(:disabled) {
+  background: #f5f3ff;
+}
+
+/* Disabled buttons remain visibly inactive regardless of colour. */
+.practice_step1 .practice_reset_btn:disabled,
+.practice_step1 .check_btn:disabled,
+.practice_step1 .prev_btn:disabled,
+.practice_step1 .next_btn:disabled {
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   10. ACTION & NAVIGATION ROW ALIGNMENT
+========================================== */
+.practice_step1 .practice_action_row {
+  align-items: center;
+  gap: 10px;
+  margin-top: 1px;
+}
+
+.practice_step1 .question_nav {
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 2px;
+  padding-top: 10px;
+}
+
+/* Accessible keyboard focus for all enhanced Reading buttons. */
+.practice_step1 button:focus-visible {
+  outline: 3px solid rgba(109, 40, 217, 0.3);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   11. RESPONSIVE READING SPACING
+========================================== */
+@media (max-width: 1050px) {
+  .practice_step1 .practice_step1_heading_row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .practice_step1 .practice_step1_heading_actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .practice_step1 {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .practice_step1 .practice_step1_heading_row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .practice_step1 .practice_title_block {
+    flex: 0 1 auto;
+  }
+
+  .practice_step1 .category_search_container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .practice_step1 .practice_step1_report_btn {
+    align-self: flex-start;
+  }
+
+  .practice_step1 .bottom_section_reading {
+    padding: 16px;
+  }
+
+  .practice_step1 .question_content {
+    padding: 14px 15px;
+  }
+
+  .practice_step1 .question_content p {
+    font-size: 16px;
+    line-height: 2.1;
+  }
+}
+
+/* ============================================================
+   12. ENHANCED READING — CENTERED CONTENT AT DEFAULT ZOOM
+
+   PURPOSE:
+   - Reduce stretching on wide desktop screens
+   - Keep existing text, buttons, icons and dropdown sizes
+   - Give equal breathing room on the left and right
+   - Affect enhanced Reading pages only (.practice_step1)
+
+   NOTE: Do not apply zoom or transform: scale() here.
+   The width is limited without visually shrinking controls.
+============================================================ */
+.reading_practice_container.practice_step1 {
+  width: 100%;
+  max-width: 1180px;
+  min-width: 0;
+  margin: 5px auto 24px;
+  box-sizing: border-box;
+}
+
+/* Keep every enhanced Reading section inside the same width. */
+.reading_practice_container.practice_step1 .reading_practice_top,
+.reading_practice_container.practice_step1 .practice_enhanced_progress,
+.reading_practice_container.practice_step1 .bottom_section_reading,
+.reading_practice_container.practice_step1 .reading_discussion {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Smaller screens use the available space without side overflow. */
+@media (max-width: 900px) {
+  .reading_practice_container.practice_step1 {
+    max-width: 100%;
+    margin: 0 auto 24px;
+  }
+}
+
+/* ============================================================
+   13. COMPACT READING AT 100% BROWSER ZOOM
+   PURPOSE:
+   - Show more Reading content in one viewport
+   - Reduce padding, text and control size modestly (not CSS zoom)
+   - Retain the centered 1180px layout, colours and hover states
+   - Affect enhanced Reading pages only; no JSX logic changes
+============================================================ */
+
+/* A. Reduce space around major sections and within the page. */
+.reading_practice_container.practice_step1 {
+  gap: 10px;
+  padding: 12px 16px 16px;
+}
+.practice_step1 .reading_practice_top {
+  gap: 7px;
+}
+.practice_step1 .practice_back_btn {
+  height: 32px;
+  padding: 0 14px;
+  margin: 0 0 2px;
+  font-size: 12px;
+}
+.practice_step1 .practice_step1_heading_row {
+  gap: 12px;
+}
+.practice_step1 .practice_title_block {
+  gap: 12px;
+  flex-basis: 380px;
+}
+.practice_step1 .practice_title_image {
+  width: 58px;
+  height: 58px;
+  max-width: 58px;
+}
+.practice_step1 .reading_heading_row h2 {
+  font-size: 12px;
+}
+.practice_step1 .practice_heading {
+  font-size: 23px;
+}
+.practice_step1 .practice_instruction {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.practice_step1 .practice_step1_heading_actions {
+  gap: 8px;
+}
+.practice_step1 .practice_step1_guide_btn {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+.practice_step1 .practice_step1_weight_label,
+.practice_step1 .practice_step1_weight_chip {
+  padding: 7px 9px;
+  font-size: 11px;
+}
+.practice_step1 .practice_step1_guide {
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+/* B. Compact category, search, report controls while retaining click targets. */
+.practice_step1 .category_search_container {
+  gap: 12px;
+  margin-top: 2px;
+}
+.practice_step1 .category_question_container,
+.practice_step1 .reading-right {
+  gap: 5px;
+}
+.practice_step1 .category_title,
+.practice_step1 .search_title {
+  font-size: 12px;
+}
+.practice_step1 .question_set_select,
+.practice_step1 .fill_blanks_search {
+  height: 40px;
+  font-size: 12px;
+}
+.practice_step1 .fill_blanks_search input {
+  font-size: 12px;
+}
+.practice_step1 .practice_step1_report_btn {
+  min-height: 40px;
+  height: 40px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+/* C. Compact question progress and white question card. */
+.practice_step1 .practice_enhanced_progress {
+  padding: 10px 14px;
+}
+.practice_step1 .question_progress_header {
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+.practice_step1 .question_progress_track {
+  height: 7px;
+}
+.practice_step1 .bottom_section_reading {
+  padding: 14px 16px;
+  gap: 9px;
+}
+.practice_step1 .question_title {
+  gap: 9px;
+}
+.practice_step1 .question_title h3 {
+  font-size: 18px;
+}
+.practice_step1 .difficulty {
+  padding: 3px 8px;
+  font-size: 11px;
+}
+.practice_step1 .question_details {
+  gap: 12px;
+}
+.practice_step1 .question_detail span {
+  font-size: 11px;
+}
+.practice_step1 .question_content {
+  min-height: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+.practice_step1 .question_content p {
+  font-size: 15px;
+  line-height: 1.95;
+}
+/* Keep inline blanks readable; changes to select size stay Reading-only. */
+.practice_step1 .question_content select {
+  font-size: 13px;
+}
+
+/* D. Smaller action and navigation rows, without scaling the browser. */
+.practice_step1 .practice_action_row {
+  gap: 8px;
+  margin-top: 0;
+}
+.practice_step1 .practice_reset_btn,
+.practice_step1 .check_btn,
+.practice_step1 .practice_translate_btn {
+  min-height: 36px;
+  height: 36px;
+  min-width: 0;
+  padding: 0 14px;
+  font-size: 12px;
+}
+.practice_step1 .question_nav {
+  padding-top: 5px;
+  gap: 9px;
+  margin-top: 0;
+}
+.practice_step1 .prev_btn,
+.practice_step1 .next_btn {
+  min-width: 118px;
+  height: 37px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+
+/* E. Avoid overly small controls on narrow/mobile screens. */
+@media (max-width: 720px) {
+  .reading_practice_container.practice_step1 {
+    padding: 12px;
+  }
+  .practice_step1 .practice_heading {
+    font-size: 21px;
+  }
+  .practice_step1 .question_content p {
+    font-size: 15px;
+    line-height: 2;
+  }
+  .practice_step1 .question_set_select,
+  .practice_step1 .fill_blanks_search {
+    height: 44px;
+  }
+  .practice_step1 .practice_reset_btn,
+  .practice_step1 .check_btn,
+  .practice_step1 .practice_translate_btn,
+  .practice_step1 .prev_btn,
+  .practice_step1 .next_btn {
+    min-height: 40px;
+    height: auto;
+  }
+}
+
+/* ============================================================
+   14. EXTRA-COMPACT READING + NAVIGATION DIVIDER
+   - Keep the browser at 100% zoom and the page centred
+   - Fit more question content vertically without scaling the UI
+   - Separate answer actions from Previous / Next navigation
+   - Scoped to enhanced Reading pages; other skills unaffected
+============================================================ */
+
+/* A. Centred Reading page: retain the existing maximum width. */
+.reading_practice_container.practice_step1 {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto 20px;
+  padding: 12px 16px;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+/* B. Slightly smaller heading, icon and instruction text. */
+.practice_step1 .practice_heading {
+  font-size: 21px;
+}
+.practice_step1 .practice_title_image {
+  width: 58px;
+  height: 58px;
+  max-width: 58px;
+}
+.practice_step1 .practice_instruction {
+  font-size: 13px;
+}
+.practice_step1 .practice_title_block {
+  gap: 12px;
+}
+
+/* C. Category/search controls and progress card. */
+.practice_step1 .category_search_container {
+  gap: 12px;
+  margin-top: 2px;
+}
+.practice_step1 .question_set_select,
+.practice_step1 .fill_blanks_search {
+  height: 38px;
+  font-size: 13px;
+}
+.practice_step1 .practice_enhanced_progress {
+  padding: 10px 14px;
+}
+.practice_step1 .question_progress_header {
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+/* D. Compact question card and passage; dropdown logic stays unchanged. */
+.practice_step1 .bottom_section_reading {
+  padding: 12px 16px;
+  gap: 9px;
+}
+.practice_step1 .question_title h3 {
+  font-size: 17px;
+}
+.practice_step1 .question_content {
+  min-height: 0;
+  padding: 12px 16px;
+}
+.practice_step1 .question_content p {
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* E. More compact question action buttons. */
+.practice_step1 .practice_action_row {
+  gap: 8px;
+}
+.practice_step1 .practice_reset_btn,
+.practice_step1 .check_btn,
+.practice_step1 .practice_translate_btn {
+  min-height: 34px;
+  height: 34px;
+  min-width: 0;
+  padding: 0 14px;
+  font-size: 12px;
+}
+
+/* F. Lavender divider between the answer actions and navigation. */
+.practice_step1 .question_nav {
+  border-top: 1px solid #ded0ff;
+  margin-top: 4px;
+  padding-top: 12px;
+}
+.practice_step1 .prev_btn,
+.practice_step1 .next_btn {
+  height: 36px;
+  min-width: 120px;
+  padding: 0 15px;
+  font-size: 12px;
+}
+
+/* G. Preserve readable control sizes on smaller devices. */
+@media (max-width: 720px) {
+  .reading_practice_container.practice_step1 {
+    max-width: 100%;
+    padding: 12px;
+  }
+  .practice_step1 .question_content p {
+    font-size: 14px;
+    line-height: 2.1;
+  }
+  .practice_step1 .practice_reset_btn,
+  .practice_step1 .check_btn,
+  .practice_step1 .practice_translate_btn,
+  .practice_step1 .prev_btn,
+  .practice_step1 .next_btn {
+    min-height: 40px;
+    height: auto;
+  }
+}
+
+/* ============================================================
+   15. FINAL COMPACT READING + TWO QUESTION DIVIDERS
+   - Keep browser zoom at 100% and Reading centred
+   - Make headings, controls and passage slightly smaller
+   - Divider 1: between question details and passage
+   - Divider 2: between answer actions and Previous / Next
+   - Only enhanced Reading pages are affected
+============================================================ */
+
+/* A. Main Reading container — preserve the centred width. */
+.reading_practice_container.practice_step1 {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto 20px;
+  padding: 10px 14px;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+/* B. Slightly smaller page heading, illustration and description. */
+.practice_step1 .practice_heading {
+  font-size: 19px;
+}
+.practice_step1 .practice_title_image {
+  width: 52px;
+  height: 52px;
+  max-width: 52px;
+}
+.practice_step1 .practice_instruction {
+  font-size: 12px;
+}
+.practice_step1 .practice_title_block {
+  gap: 12px;
+}
+
+/* C. Compact category selector, question search and progress. */
+.practice_step1 .category_search_container {
+  gap: 12px;
+  margin-top: 2px;
+}
+.practice_step1 .question_set_select,
+.practice_step1 .fill_blanks_search {
+  height: 36px;
+  font-size: 12px;
+}
+.practice_step1 .practice_enhanced_progress {
+  padding: 9px 12px;
+}
+.practice_step1 .question_progress_header {
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
+/* D. Question card, title and first divider below the meta-data. */
+.practice_step1 .bottom_section_reading {
+  padding: 12px 14px;
+  gap: 8px;
+}
+.practice_step1 .question_title h3 {
+  font-size: 16px;
+}
+.practice_step1 .question_details {
+  border-bottom: 1px solid #ded0ff;
+  padding-bottom: 10px;
+  margin-bottom: 2px;
+}
+
+/* E. Passage stays readable and its dropdown answer behaviour is unchanged. */
+.practice_step1 .question_content {
+  min-height: 0;
+  padding: 10px 14px;
+}
+.practice_step1 .question_content p {
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+
+/* F. Compact answer buttons; retain the balanced button colours. */
+.practice_step1 .practice_action_row {
+  gap: 8px;
+}
+.practice_step1 .practice_reset_btn,
+.practice_step1 .check_btn,
+.practice_step1 .practice_translate_btn {
+  min-height: 32px;
+  height: 32px;
+  min-width: 0;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+/* G. Second divider above Previous / Next navigation. */
+.practice_step1 .question_nav {
+  border-top: 1px solid #ded0ff;
+  padding-top: 10px;
+  margin-top: 4px;
+}
+.practice_step1 .prev_btn,
+.practice_step1 .next_btn {
+  height: 34px;
+  min-width: 110px;
+  font-size: 12px;
+}
+
+/* H. Keep tap targets and passage text more comfortable on mobile. */
+@media (max-width: 720px) {
+  .reading_practice_container.practice_step1 {
+    max-width: 100%;
+    padding: 12px;
+  }
+  .practice_step1 .question_content p {
+    font-size: 14px;
+    line-height: 2;
+  }
+  .practice_step1 .practice_reset_btn,
+  .practice_step1 .check_btn,
+  .practice_step1 .practice_translate_btn,
+  .practice_step1 .prev_btn,
+  .practice_step1 .next_btn {
+    min-height: 40px;
+    height: auto;
+  }
+}
+
+/* ============================================================
+   READING PRACTICE — EXTRA COMPACT DESKTOP REFINEMENT
+   Purpose:
+   - Slightly reduce the overall Reading page footprint again
+   - Keep normal browser zoom and the centred 1180px layout
+   - Preserve both divider lines and the balanced button palette
+   - Leave mobile controls comfortable to tap
+   - Apply ONLY to enhanced Reading practice pages
+============================================================ */
+@media (min-width: 721px) {
+  /* 1. Slightly tighter section spacing. */
+  .reading_practice_container.practice_step1 {
+    padding: 8px 12px;
+    gap: 7px;
+  }
+  .practice_step1 .reading_practice_top {
+    gap: 8px;
+  }
+  .practice_step1 .practice_back_btn {
+    height: 32px;
+    margin-bottom: 2px;
+    font-size: 12px;
+  }
+
+  /* 2. Smaller heading, subtitle and title illustration. */
+  .practice_step1 .practice_heading {
+    font-size: 18px;
+  }
+  .practice_step1 .practice_title_image {
+    width: 48px;
+    height: 48px;
+    max-width: 48px;
+  }
+  .practice_step1 .practice_instruction {
+    font-size: 11.5px;
+  }
+  .practice_step1 .practice_title_block {
+    gap: 10px;
+  }
+
+  /* 3. More compact filters and progress card. */
+  .practice_step1 .category_search_container {
+    gap: 10px;
+    margin-top: 0;
+  }
+  .practice_step1 .question_set_select,
+  .practice_step1 .fill_blanks_search {
+    height: 34px;
+    font-size: 12px;
+  }
+  .practice_step1 .practice_enhanced_progress {
+    padding: 8px 12px;
+  }
+  .practice_step1 .question_progress_header {
+    margin-bottom: 5px;
+  }
+
+  /* 4. Compact question area. Keep the details/passage divider. */
+  .practice_step1 .bottom_section_reading {
+    padding: 10px 12px;
+    gap: 7px;
+  }
+  .practice_step1 .question_title h3 {
+    font-size: 15px;
+  }
+  .practice_step1 .question_details {
+    padding-bottom: 8px;
+    margin-bottom: 0;
+  }
+  .practice_step1 .question_content {
+    padding: 9px 12px;
+  }
+  .practice_step1 .question_content p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  /* 5. Compact actions. Keep the navigation divider. */
+  .practice_step1 .practice_reset_btn,
+  .practice_step1 .check_btn,
+  .practice_step1 .practice_translate_btn {
+    height: 30px;
+    min-height: 30px;
+    padding: 0 11px;
+    font-size: 11.5px;
+  }
+  .practice_step1 .question_nav {
+    padding-top: 8px;
+    margin-top: 2px;
+  }
+  .practice_step1 .prev_btn,
+  .practice_step1 .next_btn {
+    height: 32px;
+    min-width: 104px;
+    padding: 0 12px;
+    font-size: 11.5px;
+  }
+}
+
+/* ============================================================
+   READING PRACTICE — ONE MORE SMALL DESKTOP SIZE REDUCTION
+   Purpose:
+   - Fit slightly more of the question and discussion on screen
+   - Preserve 100% browser zoom and the centred 1180px layout
+   - Keep both lavender dividers and existing button colours
+   - Leave mobile text and touch targets unchanged
+   Only enhanced Reading pages (.practice_step1) are affected.
+============================================================ */
+@media (min-width: 721px) {
+  /* 1. Less empty space between the main Reading sections. */
+  .reading_practice_container.practice_step1 {
+    gap: 6px;
+    padding: 7px 11px;
+  }
+  .practice_step1 .reading_practice_top {
+    gap: 7px;
+  }
+  .practice_step1 .practice_back_btn {
+    height: 30px;
+    padding-inline: 14px;
+    font-size: 11.5px;
+    margin-bottom: 1px;
+  }
+
+  /* 2. Heading and icon: a small reduction, not a page zoom. */
+  .practice_step1 .practice_heading {
+    font-size: 17px;
+  }
+  .practice_step1 .practice_title_image {
+    width: 44px;
+    height: 44px;
+    max-width: 44px;
+  }
+  .practice_step1 .practice_title_block {
+    gap: 9px;
+  }
+  .practice_step1 .practice_instruction {
+    font-size: 11px;
+  }
+  .practice_step1 .reading_heading_row h2 {
+    font-size: 12px;
+  }
+
+  /* 3. Filters and progress remain easy to use. */
+  .practice_step1 .category_search_container {
+    gap: 9px;
+  }
+  .practice_step1 .question_set_select,
+  .practice_step1 .fill_blanks_search {
+    height: 32px;
+  }
+  .practice_step1 .practice_enhanced_progress {
+    padding: 7px 11px;
+  }
+  .practice_step1 .question_progress_header {
+    margin-bottom: 4px;
+  }
+  .practice_step1 .question_progress_track {
+    height: 7px;
+  }
+
+  /* 4. Compact question card; preserve the first divider. */
+  .practice_step1 .bottom_section_reading {
+    padding: 9px 11px;
+    gap: 6px;
+  }
+  .practice_step1 .question_title h3 {
+    font-size: 14.5px;
+  }
+  .practice_step1 .question_details {
+    padding-bottom: 7px;
+  }
+  .practice_step1 .question_content {
+    padding: 8px 11px;
+  }
+  .practice_step1 .question_content p {
+    font-size: 12.8px;
+    line-height: 1.75;
+  }
+
+  /* 5. Buttons are modestly smaller, with the original colours. */
+  .practice_step1 .practice_action_row {
+    gap: 7px;
+  }
+  .practice_step1 .practice_reset_btn,
+  .practice_step1 .check_btn,
+  .practice_step1 .practice_translate_btn {
+    height: 29px;
+    min-height: 29px;
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+
+  /* 6. Preserve the second divider above Previous / Next. */
+  .practice_step1 .question_nav {
+    border-top: 1px solid #ded0ff;
+    padding-top: 7px;
+    margin-top: 2px;
+  }
+  .practice_step1 .prev_btn,
+  .practice_step1 .next_btn {
+    height: 30px;
+    min-width: 100px;
+    padding-inline: 11px;
+    font-size: 11px;
+  }
+}
+
+/* ============================================================
+   READING PAGE — HEADING DIVIDER AND SECTION SPACING
+   Purpose:
+   - Add the requested lavender divider beneath the heading
+   - Leave breathing room above the filters and progress card
+   - Preserve compact font sizes, controls and both existing dividers
+   - Affect enhanced Reading pages only; no zoom or JSX changes
+============================================================ */
+
+/* 1. Full-width divider beneath the heading and Study Guide. */
+.reading_practice_container.practice_step1 .practice_step1_heading_row {
+  padding-bottom: 16px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ded0ff;
+}
+
+/* 2. Space between the heading and category/search controls. */
+.reading_practice_container.practice_step1 .reading_practice_top {
+  gap: 12px;
+}
+
+/* 3. Separate the filter row from the question progress card. */
+.reading_practice_container.practice_step1 .category_search_container {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+/* 4. A small amount of breathing room above the progress card. */
+.reading_practice_container.practice_step1 .practice_enhanced_progress {
+  margin-top: 4px;
+}
+
+/* 5. Narrow screens retain the divider with reduced spacing. */
+@media (max-width: 720px) {
+  .reading_practice_container.practice_step1 .practice_step1_heading_row {
+    padding-bottom: 12px;
+    margin-bottom: 6px;
+  }
+
+  .reading_practice_container.practice_step1 .category_search_container {
+    margin-bottom: 10px;
+  }
+}
+
+/* ============================================================
+   READING PAGE — FINAL NAVIGATION AND DISCUSSION SPACING
+   Purpose:
+   - Remove the divider above Previous / Next
+   - Add more breathing room before the Discussion section
+   - Preserve the heading and question-details divider lines
+   - Keep compact sizing, colours, responsive rules and JS untouched
+   - Apply only to enhanced Reading practice pages
+============================================================ */
+
+/* 1. Navigation buttons have no separating line above them. */
+.reading_practice_container.practice_step1 .question_nav {
+  border-top: 0;
+  padding-top: 4px;
+  margin-top: 6px;
+}
+
+/* 2. Add clear space between the question card and discussion tabs. */
+.reading_practice_container.practice_step1 .reading_discussion {
+  margin-top: 22px;
+}
+
+/* 3. Mobile devices need a smaller gap between sections. */
+@media (max-width: 720px) {
+  .reading_practice_container.practice_step1 .reading_discussion {
+    margin-top: 14px;
+  }
+}
+
+/* ============================================================
+   READING QUESTION PASSAGE — ACCESSIBLE TEXT AND DROPDOWNS
+   PURPOSE:
+   - Make only the question passage easier to read at 100% zoom
+   - Increase inline answer dropdown text and click area
+   - Preserve compact heading, search, progress and action buttons
+   - Keep the centred layout and existing divider/spacing styles
+   - Apply only when readingEnhanced is enabled (.practice_step1)
+============================================================ */
+
+/* 1. Readable passage font and line spacing. */
+.reading_practice_container.practice_step1 .question_content p {
+  font-size: 16px;
+  line-height: 2.3;
+  font-weight: 500;
+  color: #273047;
+}
+
+/* 2. Answer selections inside the passage only. */
+.reading_practice_container.practice_step1 .question_content .blank_dropdown {
+  min-width: 145px;
+  height: 42px;
+  padding: 0 14px;
+  font-family: "Urbanist", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #6d28d9;
+  background-color: #ffffff;
+  border: 1px solid #bda5ff;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+/* 3. Enough padding around passage text without changing other cards. */
+.reading_practice_container.practice_step1 .question_content {
+  padding: 16px 18px;
+}
+
+/* 4. Keep dropdown feedback and disabled behaviour from question CSS. */
+.reading_practice_container.practice_step1
+  .question_content
+  .blank_dropdown:disabled {
+  cursor: default;
+}
+
+/* 5. Narrow screens: readable text and more compact dropdowns. */
+@media (max-width: 720px) {
+  .reading_practice_container.practice_step1 .question_content p {
+    font-size: 16px;
+    line-height: 2.4;
+  }
+
+  .reading_practice_container.practice_step1 .question_content .blank_dropdown {
+    min-width: 110px;
+    height: 40px;
+    font-size: 14px;
+  }
+}
+
+/* ============================================================
+   READING HEADING — PURPLE ICON, LARGER GREY TEXT
+   PURPOSE:
+   - Preserve the original purple artwork (no grayscale filter)
+   - Make the Reading heading and icon slightly larger
+   - Use coordinated grey tones for the text
+   - Leave the passage, controls and other skills unchanged
+============================================================ */
+
+/* 1. Keep the original icon colours and make the icon more visible. */
+.reading_practice_container.practice_step1 .practice_title_image {
+  width: 68px;
+  height: 68px;
+  max-width: 68px;
+  object-fit: contain;
+  filter: none;
+}
+
+/* 2. Reading Practice label: purple to match the academy theme. */
+.reading_practice_container.practice_step1 .reading_heading_row h2 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #7653e3;
+}
+
+/* 3. Main title and question type: matching grey. */
+.reading_practice_container.practice_step1 .practice_heading {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #64748b;
+}
+
+.reading_practice_container.practice_step1 .practice_heading span {
+  font-weight: 600;
+  color: #64748b;
+}
+
+/* 4. Description: readable muted grey. */
+.reading_practice_container.practice_step1 .practice_instruction {
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* 5. Consistent alignment between heading icon and its text. */
+.reading_practice_container.practice_step1 .practice_title_block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* 6. Mobile: maintain readable text without overflowing. */
+@media (max-width: 720px) {
+  .reading_practice_container.practice_step1 .practice_title_image {
+    width: 56px;
+    height: 56px;
+    max-width: 56px;
+  }
+
+  .reading_practice_container.practice_step1 .practice_heading {
+    font-size: 21px;
+  }
+
+  .reading_practice_container.practice_step1 .practice_instruction {
+    font-size: 13px;
+  }
+}
+
+/* ============================================================
+   READING FILTERS — NARROW CATEGORY, WIDER QUESTION SEARCH
+   PURPOSE:
+   - Limit Category & Question Set to 380px on desktop
+   - Let Search Questions fill the available horizontal space
+   - Preserve label, button, font and search functionality
+   - Return both fields to full width on smaller screens
+   - Only affect enhanced Reading pages (.practice_step1)
+============================================================ */
+
+/* 1. Category occupies up to 380px instead of half the row. */
+.reading_practice_container.practice_step1 .category_question_container {
+  flex: 0 1 380px;
+  width: 100%;
+  max-width: 380px;
+  min-width: 0;
+}
+
+/* 2. Search expands into the space freed by the category selector. */
+.reading_practice_container.practice_step1 .reading-right {
+  flex: 1 1 300px;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+}
+
+/* 3. Keep the select inside its reduced-width container. */
+.reading_practice_container.practice_step1
+  .category_question_container
+  .question_set_select {
+  width: 100%;
+}
+
+/* 4. Stack filters for narrow screens without horizontal overflow. */
+@media (max-width: 720px) {
+  .reading_practice_container.practice_step1 .category_question_container,
+  .reading_practice_container.practice_step1 .reading-right {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* ============================================================
+   READING PRACTICE — FINISHING TOUCHES / READABILITY
+   PURPOSE:
+   - Improve spacing around inline answer dropdowns
+   - Make action and navigation buttons slightly easier to read
+   - Keep existing page width, purple label, grey title and dividers
+   - Do not change the Listening, Writing or Speaking layouts
+   - No CSS zoom or transform scaling
+============================================================ */
+
+/* 1. INLINE BLANKS: add space before/after each answer selector.
+   This prevents text and dropdown borders appearing crowded. */
+.reading_practice_container.practice_step1 .question_content .blank_wrap {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 6px;
+  margin: 2px 6px 4px;
+  max-width: 100%;
+}
+
+/* 2. Keep the currently readable passage (16px) and dropdowns (16px).
+   Do not shrink the text again to fit extra content. */
+.reading_practice_container.practice_step1 .question_content p {
+  font-size: 16px;
+  line-height: 2.3;
+}
+
+.reading_practice_container.practice_step1 .question_content .blank_dropdown {
+  vertical-align: middle;
+  font-size: 16px;
+  height: 42px;
+}
+
+.reading_practice_container.practice_step1
+  .question_content
+  .blank_dropdown:focus-visible {
+  outline: 2px solid #7653e3;
+  outline-offset: 2px;
+}
+
+/* 3. ACTION BUTTONS: small increase in type and click target.
+   All existing purple, magenta, blue and lavender colours remain. */
+.reading_practice_container.practice_step1 .practice_reset_btn,
+.reading_practice_container.practice_step1 .check_btn,
+.reading_practice_container.practice_step1 .practice_translate_btn {
+  font-size: 13px;
+  min-height: 36px;
+  height: 36px;
+  padding-inline: 15px;
+}
+
+/* 4. PREVIOUS / NEXT: match the readability of action buttons.
+   Keep the existing absence of a divider above navigation. */
+.reading_practice_container.practice_step1 .prev_btn,
+.reading_practice_container.practice_step1 .next_btn {
+  font-size: 13px;
+  min-height: 38px;
+  height: 38px;
+  padding-inline: 16px;
+}
+
+/* 5. MOBILE: keep accessible touch sizes and prevent overflow. */
+@media (max-width: 720px) {
+  .reading_practice_container.practice_step1 .question_content .blank_wrap {
+    margin: 2px 3px 4px;
+    gap: 4px;
+  }
+
+  .reading_practice_container.practice_step1 .question_content .blank_dropdown {
+    font-size: 14px;
+    min-width: 110px;
+    height: 40px;
+  }
+
+  .reading_practice_container.practice_step1 .practice_reset_btn,
+  .reading_practice_container.practice_step1 .check_btn,
+  .reading_practice_container.practice_step1 .practice_translate_btn,
+  .reading_practice_container.practice_step1 .prev_btn,
+  .reading_practice_container.practice_step1 .next_btn {
+    min-height: 40px;
+    height: auto;
+  }
+}
+
+/* ============================================================
+   READING QUESTION FILTER — COMPACT MODAL & LAYOUT
+   - Header: Question Filter replaces the Study Guide button
+   - Study Guide stays with the action buttons below the passage
+   - Remove Search Questions on enhanced Reading pages only
+   - Preserve all existing colours and other practice layouts
+============================================================ */
+
+/* 1. Heading action: visible Question Filter button. */
+.reading_practice_container.practice_step1 .practice_filter_open_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 17px;
+  border: 1px solid #7653e3;
+  border-radius: 12px;
+  background: #fff;
+  color: #6d28d9;
+  font:
+    700 13px "Urbanist",
+    sans-serif;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(109, 40, 217, 0.09);
+}
+.reading_practice_container.practice_step1 .practice_filter_open_btn:hover {
+  background: #ede9fe;
+}
+
+/* 2. Main category selector and Report Issue: remove empty search space. */
+.reading_practice_container.practice_step1 .category_search_container {
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.reading_practice_container.practice_step1 .category_question_container {
+  flex: 0 1 380px;
+  max-width: 380px;
+}
+
+/* 3. Study Guide: preserve existing teal palette after moving button. */
+.reading_practice_container.practice_step1
+  .practice_action_row
+  .practice_step1_guide_btn {
+  min-height: 36px;
+  height: 36px;
+  padding: 0 15px;
+  font-size: 13px;
+}
+
+/* 4. Modal backdrop stays inside the app without affecting other screens. */
+.practice_filter_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(25, 19, 52, 0.5);
+}
+.practice_filter_dialog {
+  width: min(760px, 100%);
+  max-height: min(85vh, 850px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  gap: 15px;
+  padding: 23px;
+  border: 1px solid #d9c8ff;
+  border-radius: 18px;
+  background: #fff;
+  color: #293044;
+  font:
+    500 14px "Urbanist",
+    sans-serif;
+  box-shadow: 0 20px 65px rgba(24, 14, 57, 0.22);
+}
+.practice_filter_header,
+.practice_filter_summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.practice_filter_header h3 {
+  margin: 0;
+  font-size: 23px;
+  color: #334155;
+}
+.practice_filter_header p {
+  margin: 4px 0 0;
+  color: #64748b;
+}
+.practice_filter_close {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #d8c7ff;
+  border-radius: 10px;
+  background: #f5f3ff;
+  color: #6d28d9;
+  cursor: pointer;
+}
+.practice_filter_controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.practice_filter_controls label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.practice_filter_controls select,
+.practice_filter_controls input {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid #d9c8ff;
+  border-radius: 11px;
+  background: white;
+  color: #334155;
+  font:
+    500 14px "Urbanist",
+    sans-serif;
+}
+.practice_filter_controls select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.practice_filter_controls select:focus-visible,
+.practice_filter_controls input:focus-visible,
+.practice_filter_result:focus-visible {
+  outline: 3px solid rgba(118, 83, 227, 0.25);
+  outline-offset: 2px;
+}
+.practice_filter_note {
+  color: #a16207;
+  margin: 0;
+  font-size: 12px;
+}
+.practice_filter_summary {
+  border-top: 1px solid #eee8ff;
+  padding-top: 12px;
+}
+.practice_filter_summary button {
+  border: none;
+  background: transparent;
+  color: #6d28d9;
+  font:
+    700 13px "Urbanist",
+    sans-serif;
+  cursor: pointer;
+}
+.practice_filter_results {
+  min-height: 60px;
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+.practice_filter_results > p {
+  color: #64748b;
+}
+.practice_filter_result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 11px 13px;
+  text-align: left;
+  border: 1px solid #ece6fc;
+  border-radius: 10px;
+  background: #f8f7fc;
+  color: #263146;
+  font: inherit;
+  cursor: pointer;
+}
+.practice_filter_result:hover,
+.practice_filter_result.is-current {
+  border-color: #b79afb;
+  background: #f1edff;
+}
+.practice_filter_result > span:first-child {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.practice_filter_result strong {
+  font-size: 13px;
+}
+.practice_filter_result small {
+  font-size: 12px;
+  color: #64748b;
+}
+.practice_filter_difficulty {
+  flex: 0 0 auto;
+  font-size: 11px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+.practice_filter_difficulty.easy {
+  color: #065f46;
+  background: #d1fae5;
+}
+.practice_filter_difficulty.medium {
+  color: #92400e;
+  background: #fef3c7;
+}
+.practice_filter_difficulty.hard {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+/* 5. Small screens: single-column filter and full-width category selector. */
+@media (max-width: 720px) {
+  .reading_practice_container.practice_step1 .category_question_container {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+  .reading_practice_container.practice_step1
+    .practice_action_row
+    .practice_step1_guide_btn {
+    min-height: 40px;
+    height: auto;
+  }
+  .practice_filter_overlay {
+    padding: 10px;
+  }
+  .practice_filter_dialog {
+    padding: 15px;
+    max-height: 94vh;
+  }
+  .practice_filter_controls {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   READING QUESTION FILTER PAGE — SOFT COOL GREY BACKGROUND
+   - Use #F3F4F8 across the complete enhanced Reading page
+   - Keep heading and category/filter sections transparent
+   - Preserve white question and progress cards
+   - Do not affect Listening, Writing, or other practice layouts
+============================================================ */
+.reading_practice_container.practice_step1 {
+  background: #f3f4f8;
+}
+
+.reading_practice_container.practice_step1 .reading_practice_top,
+.reading_practice_container.practice_step1 .practice_step1_heading_row,
+.reading_practice_container.practice_step1 .category_search_container {
+  background: transparent;
+}
+
+.reading_practice_container.practice_step1 .bottom_section_reading {
+  background: #ffffff;
+}
+
+/* ============================================================
+   READING PRACTICE — ACTION BUTTON VERTICAL SPACING
+   - Give the answer buttons a little more room below the passage
+   - Keep Reset, Check Answer, Translation, and Study Guide aligned
+   - Retain button sizes, colours, navigation, and existing dividers
+   - Apply only to enhanced Reading question pages
+============================================================ */
+
+/* Move the answer action row 12px below its normal position. */
+.reading_practice_container.practice_step1 .practice_action_row {
+  margin-top: 12px;
+}
+
+/* Maintain comfortable separation before Previous / Next. */
+.reading_practice_container.practice_step1 .question_nav {
+  margin-top: 8px;
+}
+
+/* Reduce the extra spacing on narrow devices. */
+@media (max-width: 720px) {
+  .reading_practice_container.practice_step1 .practice_action_row {
+    margin-top: 8px;
+  }
+}
+
+/* ============================================================
+   READING PAGE — FINAL FILTER / NAVIGATION REFINEMENTS
+   - Place Report Issue beside the category selector, not far right
+   - Add a soft lavender surface to Question Filter
+   - Show question position between Previous and Next buttons
+   - Scope changes to enhanced Reading practice only
+   - Preserve all other styles, comments and functionality
+============================================================ */
+
+/* 1. Keep the category selector and Report Issue together. */
+.reading_practice_container.practice_step1 .category_search_container {
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.reading_practice_container.practice_step1
+  .category_search_container
+  .practice_step1_report_btn {
+  margin-left: 0;
+  flex: 0 0 auto;
+}
+
+/* 2. A premium, understated lavender Question Filter button. */
+.reading_practice_container.practice_step1 .practice_filter_open_btn {
+  background: #f4eeff;
+  color: #6d28d9;
+  border-color: #c4b5fd;
+  box-shadow: 0 2px 8px rgba(109, 40, 217, 0.07);
+}
+
+.reading_practice_container.practice_step1 .practice_filter_open_btn:hover {
+  background: #eae0ff;
+  border-color: #a78bfa;
+}
+
+/* 3. Small navigation position label, between the two buttons. */
+.reading_practice_container.practice_step1 .practice_question_nav_position {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 8px;
+  text-align: center;
+  color: #64748b;
+  font-family: "Urbanist", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   READING PRACTICE - WHITE BACKGROUND
+========================================== */
+
+/* Main reading page */
+.reading_practice_container.practice_step1 {
+  background: #ffffff;
+}
+
+/* Outer reading page */
+.student-practice-content:has(.reading_practice_container.practice_step1) {
+  background-color: #ffffff;
+}
+
+/* 4. On mobile, make room for stacked filter controls and navigation. */
+@media (max-width: 720px) {
+  .reading_practice_container.practice_step1 .category_search_container {
+    justify-content: flex-start;
+    align-items: stretch;
+  }
+
+  .reading_practice_container.practice_step1
+    .category_search_container
+    .practice_step1_report_btn {
+    align-self: flex-start;
+  }
+
+  .reading_practice_container.practice_step1 .practice_question_nav_position {
+    flex: 1 1 100%;
+    order: -1;
+  }
+}
+
+/* ============================================================
+   CATEGORY SELECT — COMPACT LABELS AND OPTIONS
+   Applies to the reusable CategorySelect component only.
+   Keep existing practice controls and question content unchanged.
+============================================================ */
+.pte-category-select .pte-category-trigger {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.pte-category-select .pte-category-trigger-label {
+  min-width: 0;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.pte-category-select .pte-category-option {
+  padding: 9px 11px;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.pte-category-select .pte-category-option-name {
+  min-width: 0;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.pte-category-select .pte-category-option-name svg,
+.pte-category-select .pte-category-trigger-label svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.pte-category-select .category_count {
+  font-size: 11px;
+}
+
+/* ============================================================
+   READING HOME — CATEGORY SELECT + START PRACTICE ALIGNMENT
+   Align both controls to the same 48px height without affecting
+   the Reading question pages, timers, or discussion components.
+   ============================================================ */
+
+/* Support the existing action-row class names and any card row
+   containing both the shared selector and Start Practice button. */
+.card_action_row,
+.card_actions:has(.start_practice_btn),
+.reading_practice_card :has(> .pte-category-select):has(> .start_practice_btn),
+.practice_card :has(> .pte-category-select):has(> .start_practice_btn) {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Match the visual heights and remove inherited margins. */
+.card_action_row .pte-category-select,
+.card_actions .pte-category-select,
+.practice_card .pte-category-select,
+.reading_practice_card .pte-category-select {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.card_action_row .pte-category-trigger,
+.card_actions .pte-category-trigger,
+.practice_card .pte-category-trigger,
+.reading_practice_card .pte-category-trigger {
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  padding: 0 14px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+}
+
+.card_action_row .start_practice_btn,
+.card_actions .start_practice_btn,
+.practice_card .start_practice_btn,
+.reading_practice_card .start_practice_btn {
+  box-sizing: border-box;
+  height: 48px;
+  min-height: 48px;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 600px) {
+  .card_action_row,
+  .card_actions:has(.start_practice_btn),
+  .reading_practice_card
+    :has(> .pte-category-select):has(> .start_practice_btn),
+  .practice_card :has(> .pte-category-select):has(> .start_practice_btn) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .card_action_row .pte-category-select,
+  .card_actions .pte-category-select,
+  .card_action_row .start_practice_btn,
+  .card_actions .start_practice_btn {
+    width: 100%;
+    flex: none;
+  }
+}
+
+/* ============================================================
+   READING PRACTICE — QUIET BACK NAVIGATION
+   - Neutral slate-blue back button; Question Filter remains purple
+   - Scoped to enhanced Reading pages only
+   - No changes to practice logic, buttons, or mobile layout
+   ============================================================ */
+.reading_practice_container.practice_step1 .practice_back_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 14px;
+  margin: 0 0 4px;
+  border: 1px solid #cbd5e1;
+  border-radius: 11px;
+  background: #f1f5f9;
+  color: #334155;
+  font-family: "Urbanist", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: none;
+  transform: none;
+}
+
+.reading_practice_container.practice_step1 .practice_back_btn i {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.reading_practice_container.practice_step1 .practice_back_btn:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+  border-color: #94a3b8;
+  box-shadow: none;
+  transform: none;
+}
+
+.reading_practice_container.practice_step1 .practice_back_btn:active {
+  background: #cbd5e1;
+  transform: none;
+}
+
+.reading_practice_container.practice_step1 .practice_back_btn:focus-visible {
+  outline: 3px solid rgba(118, 83, 227, 0.35);
+  outline-offset: 2px;
+}
+
+/* Maintain comfortable touch targets on phones. */
+@media (max-width: 720px) {
+  .reading_practice_container.practice_step1 .practice_back_btn {
+    min-height: 42px;
+    height: 42px;
+    padding-inline: 15px;
+    font-size: 13px;
+  }
+}
+
+/* ============================================================
+   CATEGORY SELECT — FONT AWESOME ICON UPDATE
+   Add at the end of PracticeShared.css.
+   Supports the shared CategorySelect dropdown without changing
+   existing question layouts, filters, scores, or navigation.
+   ============================================================ */
+
+/* Dropdown trigger: align the selected icon and category label. */
+.pte-category-select .pte-category-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+}
+
+.pte-category-select .pte-category-trigger-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Each category option: icon, title and question count. */
+.pte-category-select .pte-category-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 8px 11px;
+}
+
+.pte-category-select .pte-category-option-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1 1 auto;
+  line-height: 1.35;
+}
+
+/* Icon containers are optional: style either wrapped or bare icons. */
+.pte-category-select .pte-category-icon,
+.pte-category-select .category_option_icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #f1ebff;
+  color: #7653e3;
+}
+
+.pte-category-select .pte-category-icon i,
+.pte-category-select .category_option_icon i,
+.pte-category-select .pte-category-option-name > i,
+.pte-category-select .pte-category-trigger-label > i {
+  flex-shrink: 0;
+  font-size: 15px;
+  line-height: 1;
+  color: #7653e3;
+  text-align: center;
+}
+
+.pte-category-select .pte-category-option-name > i,
+.pte-category-select .pte-category-trigger-label > i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: #f1ebff;
+}
+
+/* Keep existing SVG icons compatible with the same sizing. */
+.pte-category-select .pte-category-option-name svg,
+.pte-category-select .pte-category-trigger-label svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Question count stays aligned on the right. */
+.pte-category-select .category_count {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: #7653e3;
+}
+
+/* Hover and selected states, without changing option behavior. */
+.pte-category-select .pte-category-option:hover .pte-category-icon,
+.pte-category-select .pte-category-option:hover .category_option_icon,
+.pte-category-select .pte-category-option:hover .pte-category-option-name > i {
+  background: #e5d9ff;
+  color: #530783;
+}
+
+/* Narrow screens: keep category names readable. */
+@media (max-width: 600px) {
+  .pte-category-select .pte-category-option {
+    min-height: 44px;
+    gap: 8px;
+  }
+
+  .pte-category-select .pte-category-icon,
+  .pte-category-select .category_option_icon {
+    flex-basis: 28px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .pte-category-select .pte-category-option-name {
+    font-size: 12px;
+  }
+}
+/* =========================================
+   QUESTION TRANSITION - SOFT FADE EFFECT
+========================================= */
+
+/* =========================================
+   QUESTION NAVIGATION - SMOOTH FADE
+========================================= */
+
+.question_content.question_soft_fade {
+  animation: dropdownQuestionSoftFade 750ms ease-in-out both;
+  will-change: opacity, transform;
+}
+
+@keyframes dropdownQuestionSoftFade {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  50% {
+    opacity: 0.65;
+    transform: translateY(6px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .question_content.question_soft_fade {
+    animation: none;
+  }
+}
+/* ==========================================
+   SUBCATEGORY TAGS - HORIZONTAL SINGLE ROW
+   Add this block at the end of PracticeShared.css.
+========================================== */
+.practice_subcategory_scroll {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 0 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #d6c6fb transparent;
+}
+.practice_subcategory_tags {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  min-width: 100%;
+}
+.practice_subcategory_tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid #ded3fa;
+  border-radius: 10px;
+  background: #f6f2ff;
+  color: #530783;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+.practice_subcategory_tag:hover {
+  background: #eae1ff;
+}
+.practice_subcategory_tag.is-active {
+  background: #7653e3;
+  color: white;
+  border-color: #7653e3;
+}
+.practice_subcategory_tag:focus-visible {
+  outline: 3px solid #b9a2ff;
+  outline-offset: 2px;
+}
+.practice_subcategory_count {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(118, 83, 227, 0.12);
+  font-size: 12px;
+  font-weight: 750;
+}
+.practice_subcategory_tag.is-active .practice_subcategory_count {
+  background: rgba(255, 255, 255, 0.22);
+}
+/* ==========================================
+   SUBCATEGORY TAG ICONS — ENVIRONMENT
+   Retains the original single-row horizontal scrolling.
+========================================== */
+.practice_subcategory_tag > i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  min-width: 16px;
+  font-size: 13px;
+  line-height: 1;
+  color: currentColor;
+}
+
+.practice_subcategory_tag.is-active > i {
+  color: #ffffff;
+}
+
+/* ==========================================
+   FILLED SUBCATEGORY ICONS
+   Each icon uses its category colour
+========================================== */
+
+.practice_subcategory_tag i {
+  color: var(--tag-color);
+  font-size: 15px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Selected category: white filled icon */
+.practice_subcategory_tag.is-active i {
+  color: #ffffff;
+}
+
+/* Keep icon and category name aligned */
+.practice_subcategory_tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* ==========================================
+   FINAL FIX - UNIQUE CATEGORY COLOURS
+   Override existing purple chip styles
+========================================== */
+
+/* All - Brand Purple */
+.practice_subcategory_tags .practice_subcategory_tag:nth-child(1) {
+  --cat-color: #7653e3;
+  --cat-bg: #f2edff;
+  --cat-border: #d9ccff;
+}
+
+/* Climate - Sun Orange */
+.practice_subcategory_tags .practice_subcategory_tag:nth-child(2) {
+  --cat-color: #e67e22;
+  --cat-bg: #fff3e8;
+  --cat-border: #f7d5b7;
+}
+
+/* Conservation - Leaf Green */
+.practice_subcategory_tags .practice_subcategory_tag:nth-child(3) {
+  --cat-color: #278447;
+  --cat-bg: #eaf7ed;
+  --cat-border: #bde3c6;
+}
+
+/* Ecosystems - Forest Green */
+.practice_subcategory_tags .practice_subcategory_tag:nth-child(4) {
+  --cat-color: #176b46;
+  --cat-bg: #e7f4ec;
+  --cat-border: #b4dcc4;
+}
+
+/* Energy - Solar Gold */
+.practice_subcategory_tags .practice_subcategory_tag:nth-child(5) {
+  --cat-color: #c18a00;
+  --cat-bg: #fff9df;
+  --cat-border: #f3df8a;
+}
+
+/* Pollution - Smoke Grey */
+.practice_subcategory_tags .practice_subcategory_tag:nth-child(6) {
+  --cat-color: #64748b;
+  --cat-bg: #f1f5f9;
+  --cat-border: #cbd5e1;
+}
+
+/* Water - Ocean Blue */
+.practice_subcategory_tags .practice_subcategory_tag:nth-child(7) {
+  --cat-color: #0284c7;
+  --cat-bg: #eaf7ff;
+  --cat-border: #b6e2f9;
+}
+
+/* Wildlife - Earth Brown */
+.practice_subcategory_tags .practice_subcategory_tag:nth-child(8) {
+  --cat-color: #a16207;
+  --cat-bg: #fff4e5;
+  --cat-border: #f0d2a7;
+}
+
+/* Apply the category colour to each chip */
+.practice_subcategory_tags .practice_subcategory_tag:not(.is-active) {
+  color: var(--cat-color) !important;
+  background: var(--cat-bg) !important;
+  border-color: var(--cat-border) !important;
+}
+
+/* Force the filled icons to match the category */
+.practice_subcategory_tags .practice_subcategory_tag:not(.is-active) i,
+.practice_subcategory_tags .practice_subcategory_tag:not(.is-active) svg {
+  color: var(--cat-color) !important;
+  fill: currentColor;
+}
+
+/* Colour the question-count badge */
+.practice_subcategory_tags
+  .practice_subcategory_tag:not(.is-active)
+  .practice_subcategory_count {
+  color: var(--cat-color) !important;
+  background: var(--cat-border) !important;
+}
+
+/* Selected category uses a solid colour */
+.practice_subcategory_tags .practice_subcategory_tag.is-active {
+  color: #ffffff !important;
+  background: var(--cat-color) !important;
+  border-color: var(--cat-color) !important;
+}
+
+.practice_subcategory_tags .practice_subcategory_tag.is-active i,
+.practice_subcategory_tags .practice_subcategory_tag.is-active svg {
+  color: #ffffff !important;
+  fill: currentColor;
+}
+
+.practice_subcategory_tags
+  .practice_subcategory_tag.is-active
+  .practice_subcategory_count {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.22) !important;
+}
+
+/* ============================================================
+   READING PRACTICE — STABLE QUESTION AND BUTTON POSITIONS
+   - Same question body height for short and long passages.
+   - Scroll passage, answer choices and feedback independently.
+   - Preserve existing button colours, typography and navigation.
+   - No browser zoom, fixed viewport overlay or database changes.
+   - Other skills retain their natural-height layout.
+============================================================ */
+.reading_practice_container.practice_stable_reading {
+  --reading-question-height: clamp(260px, 48vh, 480px);
+}
+
+.reading_practice_container.practice_stable_reading .bottom_section_reading {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+/* Keep the content area the same height as questions change. */
+.reading_practice_container.practice_stable_reading .practice_question_scroll {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--reading-question-height);
+  min-height: var(--reading-question-height);
+  max-height: var(--reading-question-height);
+  flex: 0 0 auto;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c4b5fd transparent;
+  border-radius: 12px;
+}
+
+/* Short passages fill the reserved area without stretching text. */
+.reading_practice_container.practice_stable_reading
+  .practice_question_scroll
+  > .question_content {
+  box-sizing: border-box;
+  min-height: 100%;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+.reading_practice_container.practice_stable_reading
+  .practice_question_scroll:focus-visible {
+  outline: 2px solid #7653e3;
+  outline-offset: 2px;
+}
+
+/* Prevent unusually long titles from shifting the desktop buttons. */
+@media (min-width: 721px) {
+  .reading_practice_container.practice_stable_reading .question_title {
+    flex-wrap: nowrap;
+    min-height: 24px;
+  }
+  .reading_practice_container.practice_stable_reading .question_title h3 {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .reading_practice_container.practice_stable_reading
+    .question_title
+    .difficulty {
+    flex-shrink: 0;
+  }
+  .reading_practice_container.practice_stable_reading .question_details {
+    min-height: 24px;
+    box-sizing: border-box;
+  }
+}
+
+/* Both button rows are outside the scrollable question content. */
+.reading_practice_container.practice_stable_reading .practice_action_row,
+.reading_practice_container.practice_stable_reading .question_nav {
+  flex: 0 0 auto;
+}
+
+/* Avoid a width jump when Check Answer becomes Saving or Checked. */
+.reading_practice_container.practice_stable_reading .check_btn {
+  min-width: 140px;
+  white-space: nowrap;
+}
+
+/* Keep the Next button still even when hovered. */
+.reading_practice_container.practice_stable_reading
+  .next_btn:hover:not(:disabled) {
+  transform: none;
+}
+
+/* Stable viewport-relative height on smaller screens too. */
+@media (max-width: 720px) {
+  .reading_practice_container.practice_stable_reading {
+    --reading-question-height: clamp(240px, 48vh, 360px);
+  }
+  .reading_practice_container.practice_stable_reading .practice_action_row {
+    flex-wrap: wrap;
+  }
+}
+
+/* ============================================================
+   QUESTION NAVIGATION — SOFT FADE (800ms)
+   Fade the question body only; keep the scroll area, buttons,
+   answer state and navigation positions unchanged.
+   ============================================================ */
+.reading_practice_container
+  .practice_question_scroll.practice_question_soft_fade,
+.reading_practice_container
+  .practice_question_body.practice_question_soft_fade {
+  animation: pteSharedQuestionSoftFade 800ms ease-out both;
+}
+
+@keyframes pteSharedQuestionSoftFade {
+  0% {
+    opacity: 0.08;
+  }
+  35% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Respect the student's operating-system accessibility preference. */
+@media (prefers-reduced-motion: reduce) {
+  .reading_practice_container
+    .practice_question_scroll.practice_question_soft_fade,
+  .reading_practice_container
+    .practice_question_body.practice_question_soft_fade {
+    animation: none;
+  }
+}
+
+/* Universal natural-height question body for Listening, Writing and Speaking. */
+.practice_question_body {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
 }

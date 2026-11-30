@@ -1,153 +1,137 @@
 import { useEffect, useMemo, useState } from "react";
-import { getMergedQuestions } from "../../admin/practiceQuestions.js";
+import { supabase } from "../../admin/supabaseClient";
 import PracticeShared from "../PracticeShared.jsx";
 
 import singleAnswerIcon from "../../assets/multiplechoisesingleanswer.png";
 
 import "./MultipleChoiceSingleAnswer.css";
-const defaultQuestions = [
-  {
-    id: 1,
-    title: "ADOLESCENT BRAIN",
-    difficulty: "Medium",
-    time: "00:31",
-    category: "BIOLOGY",
-    passage: [
-      "It is a fairly well-known fact that teens are not as good as adults at looking ahead and assessing risks. As a result, they tend to make bad decisions that get them into trouble. Scientists have long believed that this is because the brains of teens are still developing. The teen brain is not yet fully wired, so signals sometimes get mixed up.",
-      "This helps explain why teens can be so clever, accomplished and responsible and reckless at the same time. Their brains are sharp, but the systems that control planning and self-control are still catching up.",
-    ],
-    questionText:
-      "According to the text, what is the reason teens can be so clever, accomplished and responsible and reckless at the same time in terms of brain activities?",
-    options: [
-      {
-        id: "A",
-        text: "Their brains are the same as adults' but with fewer miles on it.",
-      },
-      {
-        id: "B",
-        text: "Their brains are so small that they cannot deal with so much information.",
-      },
-      {
-        id: "C",
-        text: "Their brains are sharp, but planning and self-control systems are still developing.",
-      },
-      {
-        id: "D",
-        text: "Controlling their actions, CPG receives a simple signal from the brain to switch between different modes.",
-      },
-    ],
-    correctAnswer: "C",
-  },
-  {
-    id: 2,
-    title: "SOLAR POWER",
-    difficulty: "Easy",
-    time: "00:20",
-    category: "SCIENCE & TECHNOLOGY",
-    passage: [
-      "Solar power converts sunlight into electricity using panels made of special materials. When sunlight hits these panels, it creates an electric current that can power homes and businesses.",
-      "Many countries support solar energy because it reduces pollution and dependence on fossil fuels. However, solar systems work best in places with strong, regular sunlight.",
-    ],
-    questionText:
-      "What is the main advantage of solar power mentioned in the passage?",
-    options: [
-      {
-        id: "A",
-        text: "It works equally well in every climate without sunlight.",
-      },
-      {
-        id: "B",
-        text: "It can reduce pollution and reliance on fossil fuels.",
-      },
-      { id: "C", text: "It is only useful for powering cars." },
-      { id: "D", text: "It produces more pollution than coal." },
-    ],
-    correctAnswer: "B",
-  },
-  {
-    id: 3,
-    title: "THE PRINTING PRESS",
-    difficulty: "Medium",
-    time: "00:25",
-    category: "HISTORY",
-    passage: [
-      "The invention of the printing press in the fifteenth century changed how information spread. Books became cheaper and more widely available, so more people could learn to read.",
-      "This development supported education, science and the sharing of new ideas across Europe.",
-    ],
-    questionText:
-      "According to the passage, what was one important effect of the printing press?",
-    options: [
-      { id: "A", text: "Books became more expensive and rare." },
-      { id: "B", text: "Fewer people learned to read." },
-      {
-        id: "C",
-        text: "Information could spread more widely through cheaper books.",
-      },
-      { id: "D", text: "Science stopped developing in Europe." },
-    ],
-    correctAnswer: "C",
-  },
-  {
-    id: 4,
-    title: "VACCINATION",
-    difficulty: "Hard",
-    time: "00:28",
-    category: "MEDICAL SCIENCE",
-    passage: [
-      "Vaccines help the immune system recognise harmful germs before a real infection occurs. When a vaccinated person later meets that germ, the body can respond more quickly.",
-      "Public health programmes use vaccines to protect communities and reduce the spread of serious diseases.",
-    ],
-    questionText:
-      "What do vaccines help the body do, according to the passage?",
-    options: [
-      { id: "A", text: "Ignore all germs permanently." },
-      {
-        id: "B",
-        text: "Recognise harmful germs and respond more quickly later.",
-      },
-      { id: "C", text: "Replace the need for clean water and hygiene." },
-      { id: "D", text: "Stop the immune system from working." },
-    ],
-    correctAnswer: "B",
-  },
-];
+// Dedicated Reading table; supports migrated and admin-created questions.
+function normalizeCategory(value) {
+  return String(value || "SCIENCE")
+    .trim()
+    .toUpperCase();
+}
 
-const categories = [
-  "SCIENCE & TECHNOLOGY",
-  "HISTORY",
-  "BIOLOGY",
-  "MEDICAL SCIENCE",
-];
+function normalizeQuestion(row) {
+  const payload = row.payload || {};
+  const rawOptions =
+    Array.isArray(payload.options) && payload.options.length
+      ? payload.options
+      : [
+          row.option_a || payload.optionA,
+          row.option_b || payload.optionB,
+          row.option_c || payload.optionC,
+          row.option_d || payload.optionD,
+        ];
+  const options = rawOptions
+    .map((item, index) => ({
+      id: String.fromCharCode(65 + index),
+      text: String(
+        typeof item === "object" && item !== null
+          ? item.text || ""
+          : item || "",
+      ).trim(),
+    }))
+    .filter((option) => option.text);
+  const index = payload.correctIndex;
+  const key = String(payload.correctAnswer || "").trim();
+  const correct =
+    index !== null && index !== undefined && /^\d+$/.test(String(index))
+      ? options.find(
+          (option) => option.id === String.fromCharCode(65 + Number(index)),
+        )
+      : options.find((option) => option.id === key.toUpperCase()) ||
+        options.find((option) => option.text === key);
+  const passage = (
+    Array.isArray(payload.passage)
+      ? payload.passage
+      : String(payload.passage || "").split(/\n\s*\n/)
+  )
+    .map((part) => String(part).trim())
+    .filter(Boolean);
+  const questionText = String(
+    row.question_text || payload.questionText || payload.question || "",
+  ).trim();
+  if (!correct || options.length < 2 || !passage.length || !questionText) {
+    console.warn("Skipping invalid Single Answer question:", row.id, row.title);
+    return null;
+  }
+  return {
+    ...row,
+    category: normalizeCategory(row.category),
+    passage,
+    questionText,
+    options,
+    correctAnswer: correct.id,
+    explanation: payload.explanation,
+  };
+}
 
 function MultipleChoiceSingleAnswer({ onBack, initialCategory }) {
   const [selectedCategory, setSelectedCategory] = useState(
-    initialCategory && categories.includes(initialCategory)
-      ? initialCategory
-      : categories[0],
+    normalizeCategory(initialCategory || ""),
   );
   const [currentIndex, setCurrentIndex] = useState(0);
   const [search, setSearch] = useState("");
   const [selectedMap, setSelectedMap] = useState({});
   const [checkedMap, setCheckedMap] = useState({});
-  const [questions, setQuestions] = useState(defaultQuestions);
+  const [questions, setQuestions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
+  // Load database questions only; no hardcoded fallback.
   useEffect(() => {
     let cancelled = false;
-    getMergedQuestions("mcq-single", defaultQuestions).then((merged) => {
-      if (!cancelled) setQuestions(merged);
-    });
+    async function loadQuestions() {
+      setLoading(true);
+      setError("");
+      try {
+        const { data, error } = await supabase
+          .from("multiple_choice_single")
+          .select(
+            "id,type,title,difficulty,category,time,payload,question_text,option_a,option_b,option_c,option_d",
+          )
+          .order("id", { ascending: true });
+        if (error) throw error;
+        const loaded = (data || []).map(normalizeQuestion).filter(Boolean);
+        if (!cancelled) setQuestions(loaded);
+      } catch (err) {
+        if (!cancelled) setError(err.message || "Unable to load questions.");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+    loadQuestions();
     return () => {
       cancelled = true;
     };
   }, []);
 
+  // Build categories and counts from the imported questions.
   const categoryCounts = useMemo(() => {
     const counts = {};
-    categories.forEach((cat) => {
-      counts[cat] = questions.filter((q) => q.category === cat).length;
+    questions.forEach((q) => {
+      if (q.category) counts[q.category] = (counts[q.category] || 0) + 1;
     });
     return counts;
   }, [questions]);
+
+  const categories = useMemo(
+    () => Object.keys(categoryCounts).sort(),
+    [categoryCounts],
+  );
+
+  // Select a valid category after the asynchronous database load.
+  useEffect(() => {
+    if (categories.length && !categories.includes(selectedCategory)) {
+      const match = categories.find(
+        (cat) =>
+          cat.toLowerCase() === String(initialCategory || "").toLowerCase(),
+      );
+      setSelectedCategory(match || categories[0] || "");
+      setCurrentIndex(0);
+    }
+  }, [categories, selectedCategory, initialCategory]);
 
   const filteredQuestions = useMemo(() => {
     const byCategory = questions.filter((q) => q.category === selectedCategory);
@@ -156,9 +140,13 @@ function MultipleChoiceSingleAnswer({ onBack, initialCategory }) {
 
     return byCategory.filter(
       (q) =>
-        q.title.toLowerCase().includes(term) ||
+        String(q.title || "")
+          .toLowerCase()
+          .includes(term) ||
         String(q.id).includes(term) ||
-        q.difficulty.toLowerCase().includes(term),
+        String(q.difficulty || "")
+          .toLowerCase()
+          .includes(term),
     );
   }, [questions, selectedCategory, search]);
 
@@ -171,7 +159,7 @@ function MultipleChoiceSingleAnswer({ onBack, initialCategory }) {
   const isCorrect = question && selected === question.correctAnswer;
 
   function changeCategory(category) {
-    setSelectedCategory(category);
+    setSelectedCategory(normalizeCategory(category));
     setCurrentIndex(0);
     setSearch("");
   }
@@ -226,7 +214,7 @@ function MultipleChoiceSingleAnswer({ onBack, initialCategory }) {
         setCurrentIndex(0);
       }}
       question={question}
-      questionNumber={safeIndex + 1}
+      questionNumber={total ? safeIndex + 1 : 0}
       totalQuestions={total}
       details={
         question
@@ -247,6 +235,9 @@ function MultipleChoiceSingleAnswer({ onBack, initialCategory }) {
       previousDisabled={safeIndex === 0 || total === 0}
       nextDisabled={safeIndex === total - 1 || total === 0}
     >
+      {loading && <p role="status">Loading questions...</p>}
+      {error && <p role="alert">{error}</p>}
+      {!loading && !error && !question && <p>No questions found.</p>}
       {question && (
         <>
           <div className="mcq_passage">
@@ -278,11 +269,16 @@ function MultipleChoiceSingleAnswer({ onBack, initialCategory }) {
           </div>
 
           {isChecked && (
-            <p className="score_text">
-              {isCorrect
-                ? "Correct!"
-                : `Wrong. Correct answer: ${question.correctAnswer}`}
-            </p>
+            <>
+              <p className="score_text">
+                {isCorrect
+                  ? "Correct!"
+                  : `Wrong. Correct answer: ${question.correctAnswer}`}
+              </p>
+              {question.explanation && (
+                <p className="mcq_question_text">{question.explanation}</p>
+              )}
+            </>
           )}
         </>
       )}

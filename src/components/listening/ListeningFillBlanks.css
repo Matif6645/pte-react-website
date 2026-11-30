@@ -1,0 +1,177 @@
+/* ==========================================
+   LISTENING FILL IN THE BLANKS
+   Dedicated styles; shared layout remains unchanged.
+   ========================================== */
+
+/* Audio player: scoped to the player followed by the FIB passage. */
+.listening_audio_player:has(~ .lfb_passage) {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  margin: 0 0 20px;
+  background: #f8f6ff;
+  border: 1px solid #e5def8;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+.listening_audio_player:has(~ .lfb_passage) .listening_play_btn {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #530783, #7653e3);
+  color: #fff;
+  cursor: pointer;
+  font-size: 15px;
+}
+.listening_audio_player:has(~ .lfb_passage) .listening_play_btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.listening_audio_player:has(~ .lfb_passage) .listening_audio_track {
+  flex: 1;
+  min-width: 0;
+}
+.listening_audio_player:has(~ .lfb_passage) input[type="range"] {
+  width: 100%;
+  accent-color: #7653e3;
+  cursor: pointer;
+}
+.listening_audio_player:has(~ .lfb_passage) .listening_audio_time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #625b72;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Passage and inline missing-word inputs */
+.lfb_passage {
+  padding: 20px 22px;
+  background: #fff;
+  border: 1px solid #e6e1ee;
+  border-radius: 12px;
+  color: #292638;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 2.65;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+.lfb_text {
+  white-space: pre-wrap;
+}
+.lfb_blank_wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  vertical-align: middle;
+  gap: 5px;
+  margin: 2px 4px;
+  max-width: 100%;
+}
+.lfb_blank {
+  width: 128px;
+  max-width: 100%;
+  min-width: 0;
+  height: 34px;
+  padding: 5px 9px;
+  box-sizing: border-box;
+  border: 1px solid #c9bce9;
+  border-radius: 6px;
+  background: #faf8ff;
+  color: #292638;
+  font: inherit;
+  font-size: 14px;
+  line-height: normal;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.lfb_blank:focus {
+  outline: none;
+  border-color: #7653e3;
+  box-shadow: 0 0 0 3px #7653e326;
+  background: #fff;
+}
+
+/* Answer feedback */
+.lfb_blank.correct {
+  border-color: #23945c;
+  background: #ecfdf3;
+  color: #166534;
+}
+.lfb_blank.wrong {
+  border-color: #dc4444;
+  background: #fff1f2;
+  color: #b91c1c;
+}
+.lfb_blank:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.lfb_answer_hint {
+  color: #166534;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.lfb_passage ~ .score_text {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid #e5def8;
+  border-radius: 8px;
+  background: #f8f6ff;
+  color: #530783;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Responsive sizing without changing shared sidebar or header */
+@media (max-width: 600px) {
+  .lfb_passage {
+    padding: 14px;
+    font-size: 14px;
+  }
+  .lfb_blank {
+    width: 105px;
+  }
+  .listening_audio_player:has(~ .lfb_passage) {
+    padding: 12px;
+    gap: 10px;
+  }
+}
+/* ==========================================
+   MASTER LISTENING AI
+   SYNCHRONISED WORD HIGHLIGHTING
+   ========================================== */
+
+/* Highlight the word currently being spoken */
+.lfb_word_active {
+  background-color: #ffeb3b;
+  color: #292638;
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px #ffeb3b;
+}
+
+/* Highlight the missing-word input */
+.lfb_blank.lfb_blank_active {
+  background-color: #fff9c4;
+  border-color: #eab308;
+  box-shadow: 0 0 0 3px #facc1533;
+}
+
+/* Preserve answer feedback during playback */
+.lfb_blank.correct.lfb_blank_active {
+  background-color: #ecfdf3;
+  border-color: #23945c;
+}
+
+.lfb_blank.wrong.lfb_blank_active {
+  background-color: #fff1f2;
+  border-color: #dc4444;
+}

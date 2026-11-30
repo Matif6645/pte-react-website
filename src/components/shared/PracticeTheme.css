@@ -1,0 +1,56 @@
+/* CENTRAL PRACTICE THEMES — colour tokens only. */
+.pte-practice-master {
+  --practice-primary: #7653e3;
+  --practice-dark: #530783;
+  --practice-hover: #5b21b6;
+  --practice-light: #f1e8ff;
+  --practice-border: #d9c2ff;
+  --practice-track: #e9e0fa;
+  --practice-surface: #f7f5fc;
+  --practice-progress-end: #e83bc5;
+  --practice-shadow: rgba(118, 83, 227, 0.12);
+}
+
+.pte-practice-master[data-skill="listening"] {
+  --practice-primary: #2196f3;
+  --practice-dark: #0866ce;
+  --practice-hover: #0754ad;
+  --practice-light: #e5f3ff;
+  --practice-border: #aed7ff;
+  --practice-track: #dceaf8;
+  --practice-surface: #f4f8fc;
+  --practice-progress-end: #0866ce;
+  --practice-shadow: rgba(33, 150, 243, 0.12);
+}
+
+.pte-practice-master[data-skill="writing"] {
+  --practice-primary: #b66b08;
+  --practice-dark: #995400;
+  --practice-hover: #92400e;
+  --practice-light: #fff5e5;
+  --practice-border: #f6d4a1;
+  --practice-track: #fce8c7;
+  --practice-surface: #fffbf5;
+  --practice-progress-end: #d97706;
+  --practice-shadow: rgba(217, 119, 6, 0.12);
+}
+
+.pte-practice-master[data-skill="speaking"] {
+  --practice-primary: #059669;
+  --practice-dark: #087f5b;
+  --practice-hover: #065f46;
+  --practice-light: #e4f7ee;
+  --practice-border: #a8e2cb;
+  --practice-track: #d4efe3;
+  --practice-surface: #f3faf6;
+  --practice-progress-end: #087f5b;
+  --practice-shadow: rgba(5, 150, 105, 0.12);
+}
+
+.pte-practice-master[data-skill] {
+  --master-primary: var(--practice-primary);
+  --master-dark: var(--practice-dark);
+  --master-light: var(--practice-light);
+  --master-border: var(--practice-border);
+  --master-progress-end: var(--practice-progress-end);
+}

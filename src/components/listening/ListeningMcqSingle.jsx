@@ -1,255 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getMergedQuestions } from "../../admin/practiceQuestions";
+import { supabase } from "../../admin/supabaseClient";
 import PracticeShared from "../PracticeShared.jsx";
 
 import "../Reading/MultipleChoiceMultipleAnswer.css";
 import "../Reading/MultipleChoiceSingleAnswer.css";
 import "./ListeningMcqMultiple.css";
-
-const defaultQuestions = [
-  {
-    id: 1,
-    title: "SELF-RESCUE",
-    difficulty: "Easy",
-    time: "01:03",
-    category: "SCIENCE & TECHNOLOGY",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-    questionText: "What is the main idea of the recording?",
-    options: [
-      { id: "A", text: "Ocean currents only move warm water." },
-      { id: "B", text: "Ocean currents help move heat around the planet." },
-      { id: "C", text: "Oceans never change temperature." },
-      { id: "D", text: "Ships create most ocean currents." },
-    ],
-    correctAnswer: "B",
-  },
-  {
-    id: 2,
-    title: "ARTIFICIAL INTELLIGENCE",
-    difficulty: "Easy",
-    time: "00:55",
-    category: "SCIENCE & TECHNOLOGY",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
-    questionText: "What is the main topic of the recording?",
-    options: [
-      { id: "A", text: "The history of computers." },
-      { id: "B", text: "The cost of technology." },
-      { id: "C", text: "The applications of artificial intelligence." },
-      { id: "D", text: "The development of transportation." },
-    ],
-    correctAnswer: "C",
-  },
-  {
-    id: 3,
-    title: "RENEWABLE ENERGY",
-    difficulty: "Medium",
-    time: "01:05",
-    category: "SCIENCE & TECHNOLOGY",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
-    questionText: "What challenge does the speaker identify?",
-    options: [
-      { id: "A", text: "Renewable energy cannot produce electricity." },
-      { id: "B", text: "Energy production can depend on weather conditions." },
-      { id: "C", text: "Solar power requires fossil fuels." },
-      { id: "D", text: "Wind energy always produces the same output." },
-    ],
-    correctAnswer: "B",
-  },
-  {
-    id: 4,
-    title: "SPACE EXPLORATION",
-    difficulty: "Hard",
-    time: "01:12",
-    category: "SCIENCE & TECHNOLOGY",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-    questionText: "What is the speaker's main point?",
-    options: [
-      { id: "A", text: "Human space travel is always cheaper." },
-      { id: "B", text: "Robots have eliminated all space exploration risks." },
-      { id: "C", text: "Space missions no longer need communication systems." },
-      {
-        id: "D",
-        text: "Robotic exploration offers benefits but also limitations.",
-      },
-    ],
-    correctAnswer: "D",
-  },
-  {
-    id: 5,
-    title: "THE INDUSTRIAL REVOLUTION",
-    difficulty: "Easy",
-    time: "00:58",
-    category: "HISTORY",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
-    questionText: "What major change does the speaker describe?",
-    options: [
-      { id: "A", text: "The growth of factories and industrial towns." },
-      { id: "B", text: "The disappearance of international trade." },
-      { id: "C", text: "The decline of all manufacturing." },
-      { id: "D", text: "The replacement of cities with farms." },
-    ],
-    correctAnswer: "A",
-  },
-  {
-    id: 6,
-    title: "ANCIENT EGYPT",
-    difficulty: "Medium",
-    time: "01:02",
-    category: "HISTORY",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
-    questionText: "Why was the River Nile important?",
-    options: [
-      { id: "A", text: "It prevented the development of farming." },
-      { id: "B", text: "It eliminated the need for settlements." },
-      { id: "C", text: "It provided fertile land for agriculture." },
-      { id: "D", text: "It stopped people from travelling." },
-    ],
-    correctAnswer: "C",
-  },
-  {
-    id: 7,
-    title: "THE PRINTING PRESS",
-    difficulty: "Hard",
-    time: "01:10",
-    category: "HISTORY",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-    questionText: "What effect of printing technology is emphasised?",
-    options: [
-      { id: "A", text: "The complete disappearance of handwriting." },
-      { id: "B", text: "The wider circulation of knowledge and ideas." },
-      { id: "C", text: "The reduction of interest in education." },
-      { id: "D", text: "The end of communication between scholars." },
-    ],
-    correctAnswer: "B",
-  },
-  {
-    id: 8,
-    title: "PHOTOSYNTHESIS",
-    difficulty: "Easy",
-    time: "00:52",
-    category: "BIOLOGY",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
-    questionText: "What is the main purpose of photosynthesis for plants?",
-    options: [
-      { id: "A", text: "To absorb oxygen from animals." },
-      { id: "B", text: "To eliminate water from their tissues." },
-      { id: "C", text: "To prevent sunlight from reaching their leaves." },
-      { id: "D", text: "To produce sugars that support their growth." },
-    ],
-    correctAnswer: "D",
-  },
-  {
-    id: 9,
-    title: "BIODIVERSITY",
-    difficulty: "Medium",
-    time: "01:08",
-    category: "BIOLOGY",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
-    questionText: "Why is biodiversity important?",
-    options: [
-      { id: "A", text: "It supports ecosystem stability and resilience." },
-      { id: "B", text: "It prevents all environmental changes." },
-      { id: "C", text: "It guarantees that no species will become extinct." },
-      { id: "D", text: "It removes the need for conservation." },
-    ],
-    correctAnswer: "A",
-  },
-  {
-    id: 10,
-    title: "GENETIC INHERITANCE",
-    difficulty: "Hard",
-    time: "01:15",
-    category: "BIOLOGY",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-    questionText: "What does the speaker suggest about inherited traits?",
-    options: [
-      {
-        id: "A",
-        text: "All traits are determined exclusively by the environment.",
-      },
-      { id: "B", text: "Genes are never passed from parents to offspring." },
-      {
-        id: "C",
-        text: "Both genetic and environmental factors can influence traits.",
-      },
-      {
-        id: "D",
-        text: "Environmental conditions always change DNA sequences.",
-      },
-    ],
-    correctAnswer: "C",
-  },
-  {
-    id: 11,
-    title: "THE IMMUNE SYSTEM",
-    difficulty: "Easy",
-    time: "00:57",
-    category: "MEDICAL SCIENCE",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
-    questionText: "What is the primary function of the immune system?",
-    options: [
-      { id: "A", text: "To regulate the body's height." },
-      { id: "B", text: "To protect the body from harmful microorganisms." },
-      { id: "C", text: "To transport oxygen through blood vessels." },
-      { id: "D", text: "To control the movement of bones." },
-    ],
-    correctAnswer: "B",
-  },
-  {
-    id: 12,
-    title: "VACCINATION",
-    difficulty: "Medium",
-    time: "01:06",
-    category: "MEDICAL SCIENCE",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
-    questionText: "How do vaccines help protect people?",
-    options: [
-      { id: "A", text: "They replace the body's entire immune system." },
-      { id: "B", text: "They guarantee protection against every disease." },
-      {
-        id: "C",
-        text: "They prevent the body from producing immune responses.",
-      },
-      {
-        id: "D",
-        text: "They prepare the immune system to recognise pathogens.",
-      },
-    ],
-    correctAnswer: "D",
-  },
-  {
-    id: 13,
-    title: "ANTIBIOTIC RESISTANCE",
-    difficulty: "Hard",
-    time: "01:13",
-    category: "MEDICAL SCIENCE",
-    audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-    questionText: "What concern does the speaker highlight?",
-    options: [
-      {
-        id: "A",
-        text: "Antibiotic misuse can contribute to resistant infections.",
-      },
-      {
-        id: "B",
-        text: "Antibiotics are effective against every viral illness.",
-      },
-      { id: "C", text: "Bacteria cannot adapt to antibiotic treatment." },
-      {
-        id: "D",
-        text: "Antibiotic resistance makes all treatments unnecessary.",
-      },
-    ],
-    correctAnswer: "A",
-  },
-];
-
-const categories = [
-  "SCIENCE & TECHNOLOGY",
-  "HISTORY",
-  "BIOLOGY",
-  "MEDICAL SCIENCE",
-];
+import "./ListeningMcqSingle.css";
 
 function ListeningMcqSingle({
   onBack,
@@ -261,57 +18,114 @@ function ListeningMcqSingle({
 }) {
   const audioRef = useRef(null);
   const [selectedCategory, setSelectedCategory] = useState(
-    initialCategory && categories.includes(initialCategory)
-      ? initialCategory
-      : categories[0],
+    initialCategory || "",
   );
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedSubcategory, setSelectedSubcategory] = useState("All");
   const [search, setSearch] = useState("");
   const [selectedMap, setSelectedMap] = useState({});
   const [checkedMap, setCheckedMap] = useState({});
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [questions, setQuestions] = useState(
-    questionsProp?.length ? questionsProp : defaultQuestions,
+  const [audioSource, setAudioSource] = useState(null);
+  const [audioError, setAudioError] = useState("");
+  const [audioLoading, setAudioLoading] = useState(false);
+  const [speed, setSpeed] = useState(1);
+  const [transcriptQuestion, setTranscriptQuestion] = useState(null);
+  // Load real questions only; never fall back to demo questions.
+  const [questions, setQuestions] = useState(() =>
+    Array.isArray(questionsProp) ? questionsProp : [],
   );
+  const [loadError, setLoadError] = useState("");
+  const [loading, setLoading] = useState(!Array.isArray(questionsProp));
 
   useEffect(() => {
-    if (questionsProp?.length) {
+    setLoadError("");
+    if (Array.isArray(questionsProp)) {
       setQuestions(questionsProp);
+      setLoading(false);
       return;
     }
     let cancelled = false;
-    getMergedQuestions("listening-mcq-single", defaultQuestions).then(
-      (merged) => {
-        if (!cancelled) setQuestions(merged);
-      },
-    );
+    setLoading(true);
+    getMergedQuestions("listening-mcq-single", [])
+      .then((merged) => {
+        if (!cancelled) setQuestions(Array.isArray(merged) ? merged : []);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setQuestions([]);
+          setLoadError("Unable to load listening questions.");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
     return () => {
       cancelled = true;
     };
   }, [questionsProp]);
 
+  // Derive categories and counts from the loaded question bank.
+  const categories = useMemo(
+    () => [
+      "all",
+      ...new Set(
+        questions.map((q) => q.category).filter((cat) => cat && cat !== "all"),
+      ),
+    ],
+    [questions],
+  );
+
+  useEffect(() => {
+    setSelectedCategory((current) =>
+      categories.includes(current)
+        ? current
+        : categories.includes(initialCategory)
+          ? initialCategory
+          : "all",
+    );
+  }, [categories, initialCategory]);
+
   const categoryCounts = useMemo(() => {
     const counts = {};
     categories.forEach((cat) => {
-      counts[cat] = questions.filter((q) => q.category === cat).length;
+      counts[cat] =
+        cat === "all"
+          ? questions.length
+          : questions.filter((q) => q.category === cat).length;
     });
     return counts;
-  }, [questions]);
+  }, [questions, categories]);
 
   const filteredQuestions = useMemo(() => {
-    const byCategory = questions.filter((q) => q.category === selectedCategory);
+    const byCategory = questions.filter((q) => {
+      const categoryMatches =
+        selectedCategory === "all" || q.category === selectedCategory;
+      const subcategory = String(
+        q.subcategory || q.payload?.subcategory || "",
+      ).trim();
+      const subcategoryMatches =
+        !selectedSubcategory ||
+        selectedSubcategory.toLowerCase() === "all" ||
+        subcategory === selectedSubcategory;
+      return categoryMatches && subcategoryMatches;
+    });
     const term = search.trim().toLowerCase();
     if (!term) return byCategory;
 
     return byCategory.filter(
       (q) =>
-        q.title.toLowerCase().includes(term) ||
+        String(q.title || "")
+          .toLowerCase()
+          .includes(term) ||
         String(q.id).includes(term) ||
-        q.difficulty.toLowerCase().includes(term),
+        String(q.difficulty || "")
+          .toLowerCase()
+          .includes(term),
     );
-  }, [questions, selectedCategory, search]);
+  }, [questions, selectedCategory, selectedSubcategory, search]);
 
   const total = filteredQuestions.length;
   const safeIndex = total === 0 ? 0 : Math.min(currentIndex, total - 1);
@@ -320,16 +134,62 @@ function ListeningMcqSingle({
   const selected = question ? selectedMap[question.id] || "" : "";
   const isCorrect = question && selected === question.correctAnswer;
 
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
+  // Resolve a temporary URL only for the current question.
+  const audioPath = question?.audioPath || question?.payload?.audioPath || "";
+  const legacyUrl = question?.audioUrl || "";
+  const questionId = question?.id;
+  const sourceKey = JSON.stringify([questionId, audioPath, legacyUrl]);
+  const signedUrl = audioSource?.key === sourceKey ? audioSource.url : "";
+  const transcript =
+    question?.transcript ||
+    question?.payload?.transcript ||
+    (Array.isArray(question?.passage)
+      ? question.passage.join("\n")
+      : question?.passage) ||
+    "";
+  const showTranscript = transcriptQuestion === questionId;
 
-    audio.pause();
-    audio.currentTime = 0;
+  useEffect(() => {
+    let cancelled = false;
+    audioRef.current?.pause();
+    setAudioSource(null);
+    setAudioError("");
     setIsPlaying(false);
     setCurrentTime(0);
     setDuration(0);
-  }, [question?.id]);
+    setTranscriptQuestion(null);
+    setAudioLoading(Boolean(audioPath));
+    async function loadAudio() {
+      try {
+        let url = legacyUrl;
+        if (audioPath) {
+          const { data, error } = await supabase.storage
+            .from("pte-audio")
+            .createSignedUrl(audioPath, 3600);
+          if (error) throw error;
+          url = data?.signedUrl;
+        }
+        if (!cancelled) setAudioSource({ key: sourceKey, url: url || "" });
+      } catch (error) {
+        console.error("Listening audio:", error);
+        if (!cancelled)
+          setAudioError(
+            "Unable to load audio. Check storage permissions and sign in again.",
+          );
+      } finally {
+        if (!cancelled) setAudioLoading(false);
+      }
+    }
+    if (questionId != null) loadAudio();
+    return () => {
+      cancelled = true;
+    };
+  }, [questionId, audioPath, legacyUrl, sourceKey]);
+
+  // Playback speed changes locally, without another AI request.
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.playbackRate = speed;
+  }, [speed, signedUrl]);
 
   function formatAudioTime(seconds) {
     const safe = Number.isFinite(seconds)
@@ -342,8 +202,31 @@ function ListeningMcqSingle({
 
   function changeCategory(category) {
     setSelectedCategory(category);
+    setSelectedSubcategory("All");
     setCurrentIndex(0);
     setSearch("");
+  }
+
+  // Shared subcategory controls and direct question navigation.
+  function changeSubcategory(value) {
+    setSelectedSubcategory(value || "All");
+    setCurrentIndex(0);
+  }
+
+  function selectFilteredQuestion(item) {
+    const category = item.category || "all";
+    const nextQuestions =
+      category === "all"
+        ? questions
+        : questions.filter((q) => q.category === category);
+    const index = nextQuestions.findIndex(
+      (q) => String(q.id) === String(item.id),
+    );
+    if (index < 0) return;
+    setSelectedCategory(category);
+    setSelectedSubcategory("All");
+    setSearch("");
+    setCurrentIndex(index);
   }
 
   function goToQuestion(index) {
@@ -374,8 +257,13 @@ function ListeningMcqSingle({
     if (audio.paused) {
       try {
         await audio.play();
-        setIsPlaying(true);
-      } catch {
+        if (audioRef.current === audio) setIsPlaying(true);
+      } catch (error) {
+        if (audioRef.current !== audio) return;
+        console.error("Audio playback:", error);
+        setAudioError(
+          "Playback failed. Reopen the question to refresh its audio link.",
+        );
         setIsPlaying(false);
       }
       return;
@@ -400,8 +288,18 @@ function ListeningMcqSingle({
 
   return (
     <PracticeShared
+      masterLayout={true}
+      skill="listening"
+      stableContent={true}
+      headingImage={null}
       headingLabel="LISTENING PRACTICE"
-      backLabel="Back"
+      backLabel="All Listening Exercises"
+      discussionQuestionType="listening-mcq-single"
+      filterQuestions={questions}
+      onSelectFilteredQuestion={selectFilteredQuestion}
+      selectedSubcategory={selectedSubcategory}
+      onSubcategoryChange={changeSubcategory}
+      studyGuideText="Read the question before listening. Focus on the speaker’s main idea and supporting details, then eliminate options that are not supported by the recording."
       title={title}
       type={type}
       description={description}
@@ -437,83 +335,158 @@ function ListeningMcqSingle({
       previousDisabled={safeIndex === 0 || total === 0}
       nextDisabled={safeIndex === total - 1 || total === 0}
     >
-      {question && (
-        <>
-          <div className="listening_audio_player">
-            <audio
-              ref={audioRef}
-              src={question.audioUrl}
-              preload="metadata"
-              onLoadedMetadata={(e) =>
-                setDuration(e.currentTarget.duration || 0)
-              }
-              onTimeUpdate={(e) =>
-                setCurrentTime(e.currentTarget.currentTime || 0)
-              }
-              onEnded={() => setIsPlaying(false)}
-            />
-
-            <button
-              type="button"
-              className="listening_play_btn"
-              onClick={togglePlay}
-            >
-              <i
-                className={`fa-solid ${isPlaying ? "fa-pause" : "fa-play"}`}
-              ></i>
-            </button>
-
-            <div className="listening_audio_track">
-              <input
-                type="range"
-                min="0"
-                max={duration || 0}
-                step="0.1"
-                value={currentTime}
-                onChange={(e) => {
-                  const next = Number(e.target.value);
-                  if (audioRef.current) audioRef.current.currentTime = next;
-                  setCurrentTime(next);
+      <div className="listening_single_content">
+        {!question && (
+          <p role="status">
+            {loading
+              ? "Loading listening questions..."
+              : loadError || "No questions available."}
+          </p>
+        )}
+        {question && (
+          <>
+            <div className="listening_audio_player">
+              <audio
+                ref={audioRef}
+                key={sourceKey}
+                src={signedUrl || undefined}
+                preload="metadata"
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
+                onError={() => {
+                  if (signedUrl)
+                    setAudioError(
+                      "Audio could not be played. Reopen the question to retry.",
+                    );
                 }}
+                onLoadedMetadata={(e) =>
+                  setDuration(
+                    Number.isFinite(e.currentTarget.duration)
+                      ? e.currentTarget.duration
+                      : 0,
+                  )
+                }
+                onTimeUpdate={(e) =>
+                  setCurrentTime(e.currentTarget.currentTime || 0)
+                }
+                onEnded={() => setIsPlaying(false)}
               />
-              <div className="listening_audio_time">
-                <span>{formatAudioTime(currentTime)}</span>
-                <span>{formatAudioTime(duration)}</span>
+
+              <button
+                type="button"
+                className="listening_play_btn"
+                onClick={togglePlay}
+                disabled={!signedUrl || audioLoading}
+                aria-label={isPlaying ? "Pause audio" : "Play audio"}
+              >
+                <i
+                  className={`fa-solid ${isPlaying ? "fa-pause" : "fa-play"}`}
+                ></i>
+              </button>
+
+              <div className="listening_audio_track">
+                <input
+                  type="range"
+                  min="0"
+                  max={duration || 0}
+                  step="0.1"
+                  aria-label="Audio position"
+                  disabled={!duration}
+                  value={currentTime}
+                  onChange={(e) => {
+                    const next = Number(e.target.value);
+                    if (audioRef.current) audioRef.current.currentTime = next;
+                    setCurrentTime(next);
+                  }}
+                />
+                <div className="listening_audio_time">
+                  <span>{formatAudioTime(currentTime)}</span>
+                  <span>{formatAudioTime(duration)}</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <p className="mcq_question_text">{question.questionText}</p>
-
-          <div className="mcq_options_list">
-            {question.options.map((opt) => (
+            {audioLoading && <p role="status">Loading audio...</p>}
+            {audioError && (
+              <p role="alert" className="mcl_audio_error">
+                {audioError}
+              </p>
+            )}
+            {!audioLoading && !audioError && !signedUrl && (
+              <p role="status">Audio unavailable.</p>
+            )}
+            <div className="mcl_audio_controls">
+              <label className="mcl_speed_label">
+                Playback speed
+                <select
+                  value={speed}
+                  onChange={(e) => setSpeed(Number(e.target.value))}
+                >
+                  {[0.7, 0.85, 1, 1.25, 1.5].map((rate) => (
+                    <option key={rate} value={rate}>
+                      {rate === 1 ? "1.0x" : `${rate}x`}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <button
-                key={opt.id}
                 type="button"
-                className={optionClass(opt.id)}
-                onClick={() => selectOption(opt.id)}
-                disabled={isChecked}
+                className="mcl_transcript_btn"
+                aria-expanded={showTranscript}
+                disabled={!transcript}
+                onClick={() =>
+                  setTranscriptQuestion(showTranscript ? null : questionId)
+                }
               >
-                <span className="mcq_radio">
-                  {selected === opt.id ? (
-                    <span className="mcq_radio_dot"></span>
-                  ) : null}
-                </span>
-                <span className="mcq_option_label">{opt.id}.</span>
-                <span className="mcq_option_text">{opt.text}</span>
+                <i className="fa-regular fa-file-lines" aria-hidden="true" />
+                {showTranscript ? "Hide Transcript" : "View Transcript"}
               </button>
-            ))}
-          </div>
+            </div>
+            {showTranscript && (
+              <section className="mcl_transcript">
+                <h3>Audio Transcript</h3>
+                <p>{transcript}</p>
+              </section>
+            )}
 
-          {isChecked && (
-            <p className="score_text">
-              {isCorrect
-                ? `Correct! Answer: ${question.correctAnswer}`
-                : `Wrong. Correct answer: ${question.correctAnswer}`}
-            </p>
-          )}
-        </>
-      )}
+            <p className="mcq_question_text">{question.questionText}</p>
+
+            <div className="mcq_options_list">
+              {question.options.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={optionClass(opt.id)}
+                  onClick={() => selectOption(opt.id)}
+                  disabled={isChecked}
+                >
+                  <span className="mcq_radio">
+                    {selected === opt.id ? (
+                      <span className="mcq_radio_dot"></span>
+                    ) : null}
+                  </span>
+                  <span className="mcq_option_label">{opt.id}.</span>
+                  <span className="mcq_option_text">{opt.text}</span>
+                </button>
+              ))}
+            </div>
+
+            {isChecked && question.explanation && (
+              <section className="mcl_transcript">
+                <h3>Answer Explanation</h3>
+                <p>{question.explanation}</p>
+              </section>
+            )}
+            {isChecked && (
+              <p className="score_text">
+                {isCorrect
+                  ? `Correct! Answer: ${question.correctAnswer}`
+                  : `Wrong. Correct answer: ${question.correctAnswer}`}
+              </p>
+            )}
+          </>
+        )}
+      </div>
     </PracticeShared>
   );
 }

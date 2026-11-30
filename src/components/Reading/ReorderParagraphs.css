@@ -627,3 +627,166 @@
     transition: none;
   }
 }
+
+/* ==========================================
+   COMPACT REORDER BOARD
+   Scoped to the exercise so shared Reading pages keep their existing sizes.
+   Cards grow for longer text rather than clipping paragraphs.
+   ========================================== */
+.reorder_board {
+  position: relative;
+  gap: 36px;
+}
+
+/* Connections stay in the gutter and never intercept clicks or drag-and-drop. */
+.reorder_connections {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.reorder_connections line {
+  stroke: #7653e3;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-opacity: 0.65;
+  vector-effect: non-scaling-stroke;
+}
+
+.reorder_connections circle {
+  fill: #7653e3;
+}
+
+/* Single-column mobile layouts show the placements directly without connectors. */
+@media (max-width: 900px) {
+  .reorder_board {
+    gap: 20px;
+  }
+
+  .reorder_connections {
+    display: none;
+  }
+}
+
+.reorder_board .reorder_column {
+  gap: 12px;
+}
+
+/* Match both column headings; purple icons support the darker heading text. */
+.reorder_board .reorder_column_header {
+  gap: 8px;
+  font-size: 15px;
+  color: #7653e3;
+}
+
+.reorder_board .reorder_column_header h4 {
+  color: #25213b;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.reorder_board .jumbled_list,
+.reorder_board .answer_slots {
+  gap: 8px;
+}
+
+/* Put the add button beside the paragraph instead of above it. */
+.reorder_board .jumble_card {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 88px;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.reorder_board .jumble_card_top {
+  margin: 0;
+}
+
+.reorder_board .jumble_card .icon_btn {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  font-size: 14px;
+}
+
+.reorder_board .jumble_text {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Use the same compact baseline for empty and filled answer slots. */
+.reorder_board .answer_slot {
+  min-height: 88px;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.reorder_board .filled_slot {
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.reorder_board .filled_slot .slot_number {
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+}
+
+.reorder_board .empty_slot .slot_number {
+  top: 8px;
+  left: 10px;
+}
+
+.reorder_board .slot_placeholder {
+  margin: 0;
+  font-size: 13px;
+}
+
+.reorder_board .answer_card_top {
+  top: 8px;
+  right: 10px;
+}
+
+.reorder_board .answer_card .remove_btn {
+  width: 26px;
+  height: 26px;
+  font-size: 12px;
+}
+
+.reorder_board .answer_move_btns {
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.reorder_board .move_arrow_btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+/* Keep compact controls comfortable to tap on touch devices. */
+@media (pointer: coarse) {
+  .reorder_board .move_arrow_btn,
+  .reorder_board .answer_card .remove_btn,
+  .reorder_board .jumble_card .icon_btn {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .reorder_board .jumble_card {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+
+  .reorder_board .answer_card .jumble_text {
+    padding-right: 40px;
+  }
+}

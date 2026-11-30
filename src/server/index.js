@@ -10,6 +10,7 @@ import { READ_ALOUD_PROMPT, getReadAloudResult } from "./readAloudPrompt.js";
 import { SST_PROMPT, getSstResult } from "./sstPrompt.js";
 import { ESSAY_PROMPT, getEssayResult } from "./essayPrompt.js";
 import { registerSignupRoutes } from "./emailOtp.js";
+import { registerListeningRoutes } from "./listeningAI/listeningRoutes.js";
 
 /* =====================================
    LOAD .env (always from this folder)
@@ -26,11 +27,18 @@ app.use(express.json());
 
 /* =====================================
    SIGNUP EMAIL CODE ROUTES
-   /api/signup/send-code
-   /api/signup/verify
 ===================================== */
 
 registerSignupRoutes(app);
+
+/* =====================================
+   MASTER LISTENING AI ROUTES
+   /api/listening/status
+   /api/listening/question-types
+   /api/listening/test-evaluate
+===================================== */
+
+registerListeningRoutes(app);
 
 /* =====================================
    READ ALOUD AUDIO UPLOAD CONFIGURATION
@@ -48,7 +56,10 @@ const AUDIO_EXTENSIONS = {
 
 // "audio/webm;codecs=opus" -> "audio/webm"
 function getBaseAudioType(mimetype) {
-  return String(mimetype || "").split(";")[0].trim().toLowerCase();
+  return String(mimetype || "")
+    .split(";")[0]
+    .trim()
+    .toLowerCase();
 }
 
 const audioUpload = multer({
@@ -341,6 +352,8 @@ app.listen(3001, () => {
   }
 
   if (!process.env.EMAIL_USER || !process.env.EMAIL_APP_PASSWORD) {
-    console.warn("Warning: EMAIL_USER / EMAIL_APP_PASSWORD missing, signup codes will not send");
+    console.warn(
+      "Warning: EMAIL_USER / EMAIL_APP_PASSWORD missing, signup codes will not send",
+    );
   }
 });

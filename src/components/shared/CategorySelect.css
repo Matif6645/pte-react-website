@@ -1,0 +1,23 @@
+/* =========================================
+   SHARED CATEGORY DROPDOWN
+   Scoped classes avoid affecting existing cards.
+========================================= */
+.pte-category-select { position: relative; width: 100%; font-family: "Urbanist", sans-serif; }
+.pte-category-trigger { width: 100%; min-height: 60px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border: 1px solid #e0daff; border-radius: 14px; background: #f8f6ff; color: #25134d; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.pte-category-trigger:hover { border-color: #7653e3; background: #f4efff; }
+.pte-category-trigger:focus-visible, .pte-category-option:focus-visible { outline: 3px solid #b7a3ff; outline-offset: 2px; }
+.pte-category-trigger:disabled { opacity: .6; cursor: not-allowed; }
+.pte-category-trigger > svg { color: #7653e3; flex-shrink: 0; transition: transform .2s ease; }
+.pte-category-trigger > svg.is-rotated { transform: rotate(180deg); }
+.pte-category-trigger-label, .pte-category-option-name { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.pte-category-trigger-label svg, .pte-category-option-name svg { color: #7653e3; flex-shrink: 0; }
+.pte-category-trigger-label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pte-category-menu { position: absolute; z-index: 1000; top: calc(100% + 7px); left: 0; right: 0; padding: 8px; border: 1px solid #e0daff; border-radius: 14px; background: #fff; box-shadow: 0 12px 30px rgba(83,7,131,.14); }
+.pte-category-search { display: flex; align-items: center; gap: 9px; padding: 10px 12px; margin-bottom: 6px; border-radius: 9px; background: #f8f6ff; color: #7653e3; }
+.pte-category-search input { width: 100%; border: 0; outline: 0; background: transparent; color: #25134d; font: inherit; }
+.pte-category-options { max-height: 280px; overflow-y: auto; }
+.pte-category-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 12px; border: 0; border-radius: 9px; background: transparent; color: #25134d; text-align: left; font: inherit; font-weight: 600; cursor: pointer; }
+.pte-category-option:hover, .pte-category-option.is-selected { background: #f1ebff; }
+.pte-category-option-end { display: flex; align-items: center; gap: 8px; color: #7653e3; }
+.pte-category-empty { padding: 12px; text-align: center; color: #786c8e; }
+@media (max-width: 600px) { .pte-category-trigger { min-height: 54px; padding: 12px 14px; } }

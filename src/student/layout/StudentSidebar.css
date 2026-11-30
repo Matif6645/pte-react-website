@@ -1,23 +1,20 @@
-
 /* =========================================
    PTE ACADEMY - STUDENT SIDEBAR
+   Compact width: 220px
 ========================================= */
 
 .student-sidebar {
-  width: 250px;
+  width: 220px;
+  min-width: 220px;
+  flex: 0 0 220px;
   min-height: 100vh;
-  flex-shrink: 0;
 
   display: flex;
   flex-direction: column;
 
-  padding: 30px 18px;
+  padding: 26px 14px;
 
-  background: linear-gradient(
-    180deg,
-    #530783 0%,
-    #7653e3 100%
-  );
+  background: linear-gradient(180deg, #530783 0%, #7653e3 100%);
 
   color: #ffffff;
   font-family: "Urbanist", sans-serif;
@@ -29,11 +26,11 @@
 ========================================= */
 
 .student-logo {
-  margin: 0 0 32px;
-  padding: 0 10px;
+  margin: 0 0 28px;
+  padding: 0 8px;
 
   color: #ffffff;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.5px;
 }
@@ -49,10 +46,10 @@
 .student-account {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 
-  padding: 16px 12px;
-  margin-bottom: 28px;
+  padding: 14px 10px;
+  margin-bottom: 24px;
 
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -60,8 +57,8 @@
 }
 
 .student-avatar {
-  width: 43px;
-  height: 43px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
 
   display: flex;
@@ -72,7 +69,7 @@
   color: #ffffff;
 
   border-radius: 50%;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
 }
 
@@ -86,7 +83,6 @@
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;
-
   overflow-wrap: anywhere;
 }
 
@@ -112,7 +108,7 @@
   display: block;
   width: 100%;
 
-  padding: 15px 16px;
+  padding: 14px 13px;
 
   background: transparent;
   border: none;
@@ -125,6 +121,7 @@
   text-align: left;
 
   cursor: pointer;
+
   transition:
     background 0.2s ease,
     transform 0.2s ease;
@@ -152,7 +149,7 @@
 .student-logout {
   width: 100%;
   margin-top: auto;
-  padding: 14px 18px;
+  padding: 14px 16px;
 
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.38);
@@ -177,8 +174,10 @@
 
 @media (max-width: 1024px) {
   .student-sidebar {
-    width: 215px;
-    padding: 25px 12px;
+    width: 200px;
+    min-width: 200px;
+    flex-basis: 200px;
+    padding: 22px 12px;
   }
 
   .student-logo {
@@ -198,6 +197,8 @@
 @media (max-width: 600px) {
   .student-sidebar {
     width: 100%;
+    min-width: 0;
+    flex: 0 0 auto;
     min-height: auto;
     padding: 20px 16px;
   }

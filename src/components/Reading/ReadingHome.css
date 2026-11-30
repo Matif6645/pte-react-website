@@ -1,769 +1,640 @@
-/* ==========================================
-   PTE ACADEMY - READING HOME
-========================================== */
-
-.reading_home {
+/* ============================================================
+   PTE ACADEMY | ReadingHome.css
+   Listening-style home; existing Reading data and navigation retained.
+   All presentation rules are scoped to ReadingHome.
+============================================================ */
+.reading_home.reading_bank_home {
+  --reading-purple: #7653e3;
+  --reading-navy: #142443;
+  --reading-border: #e5dcef;
   width: 100%;
-  min-width: 0;
-  padding: 24px;
+  max-width: none;
+  margin: 0 auto;
+  padding: 20px 20px 28px;
   box-sizing: border-box;
-
-  background: #f6f3ff;
-  border-radius: 16px;
-
+  background: #f7f5fb;
+  color: var(--reading-navy);
   font-family: "Urbanist", sans-serif;
+  container-type: inline-size;
 }
-
-/* ==========================================
-   HERO SECTION - HEADING + CANVA IMAGE
-========================================== */
-
-.reading_home_hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 16px;
-
-  width: 100%;
-  margin-bottom: 18px;
-  padding: 8px 20px;
-
-  background: #f5f3ff;
-  border-radius: 16px;
+.reading_bank_home *,
+.reading_bank_home *::before,
+.reading_bank_home *::after {
   box-sizing: border-box;
 }
-
-/* LEFT SIDE - HEADING */
-
-.reading_home_hero_text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-
-  min-width: 0;
-  padding-top: 0;
-}
-
-/* READING PRACTICE LABEL */
-
-.reading_home_eyebrow {
-  margin: 0 0 6px;
-
-  color: #7653e3;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-}
-
-/* MAIN HEADING */
-
-.reading_home_title {
-  margin: 0 0 4px;
-
-  color: #192744;
-  font-size: clamp(26px, 2.6vw, 32px);
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-/* DESCRIPTION */
-
-.reading_home_subtitle {
-  margin: 0;
-
-  color: #68748a;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.4;
-}
-
-/* RIGHT SIDE - CANVA IMAGE */
-
-.reading_home_hero_image {
+/* 1. Breadcrumb and compact Listening-style hero */
+.reading_bank_home .reading_bank_breadcrumb {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-
-  min-width: 0;
-  overflow: hidden;
-}
-
-.reading_home_hero_image img {
-  display: block;
-
-  width: auto;
-  max-width: 100%;
-  height: 180px;
-
-  object-fit: contain;
-  object-position: top right;
-
-  border-radius: 10px;
-}
-
-/* ==========================================
-   PRACTICE CARDS - SHARED DESIGN (ALL 5 TYPES)
-========================================== */
-
-.practice_cards_grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 20px;
-  width: 100%;
-}
-
-.practice_card {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  min-width: 0;
-  padding: 20px;
-  background: #fff;
-  border: 1px solid #e5dbfc;
-  border-radius: 18px;
-  box-shadow: 0 4px 14px rgba(83, 7, 131, 0.04);
-  box-sizing: border-box;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
-}
-
-.practice_card:hover {
-  border-color: #b9a0f8;
-  box-shadow: 0 8px 22px rgba(83, 7, 131, 0.09);
-  transform: translateY(-2px);
-}
-
-/* Icon beside heading, description and difficulty badges */
-.practice_card_header {
-  display: grid;
-  grid-template-columns: 90px minmax(0, 1fr);
-  align-items: start;
-  gap: 14px;
-  min-height: 122px;
-}
-
-.practice_card_icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 90px;
-  height: 90px;
-  overflow: hidden;
-  border-radius: 14px;
-  flex-shrink: 0;
-}
-
-.practice_card_icon_image {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 14px;
-}
-
-.icon_purple {
-  background: #eee7ff;
-  color: #7653e3;
-}
-.icon_blue {
-  background: #e4f2ff;
-  color: #287db3;
-}
-.icon_green {
-  background: #e1f7f0;
-  color: #15977e;
-}
-.icon_orange {
-  background: #fff0e1;
-  color: #d18131;
-}
-.icon_pink {
-  background: #fbe7f2;
-  color: #a04486;
-}
-
-.practice_card_heading {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  min-width: 0;
-}
-
-.practice_card_title {
-  min-height: 0;
-  margin: 0;
-  color: #192744;
-  font-size: 17px;
-  font-weight: 800;
-  line-height: 1.3;
-}
-
-.practice_card_subtitle {
-  margin: 0;
-  color: #68748a;
+  gap: 12px;
+  margin: 0 0 16px;
   font-size: 13px;
-  font-weight: 400;
+  color: #635b7c;
+}
+.reading_bank_breadcrumb i {
+  color: #9874e7;
+  font-size: 11px;
+}
+.reading_bank_home .reading_bank_hero {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 158px;
+  padding: 24px;
+  margin-bottom: 16px;
+  border-radius: 20px;
+  background: linear-gradient(105deg, #f4efff, #e4d4fa);
+}
+.reading_bank_hero_badge {
+  flex: 0 0 88px;
+  height: 88px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #b575eb, #62208c);
+  color: white;
+  font-size: 46px;
+  box-shadow: 0 8px 18px #6426a21c;
+}
+.reading_bank_hero_badge span,
+.reading_bank_hero_art b {
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #f5a014;
+  color: white;
+  font-size: 15px;
+}
+.reading_bank_hero_copy {
+  flex: 1;
+  min-width: 0;
+}
+.reading_bank_hero_copy h2 {
+  font-size: clamp(25px, 2.6vw, 36px);
+  line-height: 1.15;
+  margin: 0 0 10px;
+  font-weight: 800;
+  color: #20113e;
+}
+/* QUESTIONS BANK — GOLDEN YELLOW TEXT ONLY */
+.reading_bank_hero_copy h2 .questions_bank_highlight {
+  color: #eab308;
+}
+
+.reading_bank_hero_copy h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  color: #6926ce;
+  font-weight: 800;
+  font-size: clamp(19px, 2vw, 27px);
+}
+.reading_bank_hero_copy h3 i {
+  font-size: 0.85em;
+}
+.reading_bank_hero_copy p {
+  margin: 0;
+  font-size: 14px;
+  color: #5e5574;
   line-height: 1.5;
 }
-
-.practice_card_difficulties {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  width: 100%;
-  margin-top: 4px;
-}
-
-.practice_difficulty_tag {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.practice_difficulty_tag.easy {
-  background: #d8f7e7;
-  color: #087443;
-}
-.practice_difficulty_tag.medium {
-  background: #ffead5;
-  color: #b54708;
-}
-.practice_difficulty_tag.hard {
-  background: #fbd4e5;
-  color: #a7194b;
-}
-
-/* Horizontal rule between header and statistics */
-.practice_card_divider {
-  width: 100%;
-  height: 1px;
-  margin: 0;
-  border: 0;
-  background: #e9e4f2;
-}
-
-.practice_card_stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  width: 100%;
-}
-
-.stat_item {
+.reading_bank_hero_art {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 12px;
-  min-width: 0;
-}
-
-.stat_item:first-child {
-  border-right: 1px solid #d9c9ff;
-}
-
-.stat_icon {
-  flex-shrink: 0;
+  padding: 5px 12px 5px 0;
   color: #7653e3;
-  font-size: 22px;
+  font-size: 72px;
+  flex-shrink: 0;
 }
-
-.stat_label {
-  margin: 0 0 3px;
-  color: #68748a;
-  font-size: 11px;
-  font-weight: 600;
+.reading_bank_hero_art > i {
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 5px 4px #7653e333);
 }
-
-.stat_value {
-  margin: 0;
-  color: #192744;
-  font-size: 22px;
+.reading_bank_hero_art > span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 102px;
+  transform: rotate(10deg);
+  background: white;
+  border: 5px solid #a879e9;
+  border-radius: 12px;
+  box-shadow: 5px 5px #7653e3;
+  font-size: 42px;
+}
+/* 2. Summary strip and question view tabs */
+.reading_bank_home .reading_bank_summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #fff;
+  border: 1px solid var(--reading-border);
+  border-radius: 16px;
+  padding: 16px 6px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px #32145b06;
+}
+.reading_bank_summary_item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 4px 10px;
+  min-height: 53px;
+}
+.reading_bank_summary_item + .reading_bank_summary_item {
+  border-left: 1px solid #e4d9f5;
+}
+.reading_bank_summary_item > i {
+  color: #7653e3;
+  font-size: 27px;
+}
+.reading_bank_summary_item strong {
+  display: block;
+  font-size: 25px;
+  line-height: 1.1;
   font-weight: 800;
 }
-
-.stat_right {
-  text-align: left;
+.reading_bank_summary_item span {
+  display: block;
+  margin-top: 5px;
+  color: #665c79;
+  font-size: 12px;
 }
-
-/* Category dropdown and Start Practice on the same row */
-.practice_card_actions {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 14px;
-  width: 100%;
-  margin-top: auto;
+.reading_bank_tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
 }
-
-.card_dropdown_wrap {
-  position: relative;
-  min-width: 0;
-  width: 100%;
-}
-
-.card_dropdown_trigger {
+.reading_bank_home .reading_bank_tab {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  min-height: 50px;
-  padding: 11px 15px;
-  background: #f8f6ff;
-  color: #34244f;
-  border: 1px solid #e5dbfc;
-  border-radius: 11px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease;
+  gap: 8px;
+  border: 1px solid var(--reading-border);
+  background: #fff;
+  color: #281744;
+  padding: 10px 16px;
+  min-height: 39px;
+  border-radius: 999px;
+  font:
+    700 13px "Urbanist",
+    sans-serif;
 }
-
-.card_dropdown_trigger span {
-  min-width: 0;
+.reading_bank_tab.active {
+  background: linear-gradient(105deg, #7653e3, #6514b8);
+  border-color: transparent;
+  color: white;
 }
-.card_dropdown_trigger i {
-  flex-shrink: 0;
-  color: #7653e3;
-  font-size: 14px;
-}
-.card_dropdown_trigger:hover:not(:disabled) {
-  background: #f0e9ff;
-  border-color: #b9a0f8;
-}
-.card_dropdown_trigger.open_trigger {
-  background: #eee7ff;
-  border-color: #a78bfa;
-}
-.card_dropdown_trigger:disabled {
-  opacity: 0.65;
+.reading_bank_tab:disabled {
   cursor: not-allowed;
+  opacity: 0.65;
 }
-
-.card_dropdown_panel {
+/* 3. White question cards — original live data and category controls */
+.reading_bank_home .practice_cards_grid {
   display: grid;
-  grid-template-rows: 0fr;
-  width: 100%;
-  padding: 0 12px;
-  margin-top: 0;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  background: #f8f6ff;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  box-sizing: border-box;
-  transition:
-    grid-template-rows 0.3s ease,
-    opacity 0.3s ease,
-    margin-top 0.3s ease,
-    padding 0.3s ease,
-    border-color 0.3s ease,
-    visibility 0.3s;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
 }
-
-.card_dropdown_panel.show {
-  grid-template-rows: 1fr;
-  margin-top: 8px;
-  padding: 12px;
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  border-color: #e5dbfc;
-}
-
-.question_categories_list {
+.reading_bank_home .practice_cards_grid .practice_card {
+  --card-panel: #eee5ff;
+  --card-dark: #7653e3;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  min-height: 0;
-  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: 16px;
+  gap: 12px;
+  border: 1px solid var(--reading-border);
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 4px 12px #32145b06;
+  overflow: visible;
 }
-
-.category_row {
+.reading_bank_home .practice_cards_grid .practice_card::before,
+.reading_bank_home .practice_cards_grid .practice_card::after {
+  display: none;
+}
+.reading_bank_home .practice_card.card_icon_blue {
+  --card-panel: #e0edff;
+  --card-dark: #2563eb;
+}
+.reading_bank_home .practice_card.card_icon_green {
+  --card-panel: #dcf5ea;
+  --card-dark: #059669;
+}
+.reading_bank_home .practice_card.card_icon_orange {
+  --card-panel: #fff0d5;
+  --card-dark: #c76b08;
+}
+.reading_bank_home .practice_card.card_icon_pink {
+  --card-panel: #fbe2f1;
+  --card-dark: #db2777;
+}
+.reading_bank_home .practice_card:focus-within {
+  z-index: 5;
+}
+.reading_bank_home .practice_card .practice_card_header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 77px;
+  margin: 0;
+}
+.reading_bank_home .practice_card .practice_card_icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  border-radius: 13px;
+  background: var(--card-panel);
+}
+.reading_bank_home .practice_card_icon_image {
+  display: block;
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.reading_bank_home .practice_card_heading {
+  flex: 1;
+  min-width: 0;
+}
+.reading_bank_home .practice_card .practice_card_title {
+  color: #142443;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.27;
+  margin: 0 0 8px;
+  padding: 0;
+}
+.reading_bank_home .reading_type_code {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--card-panel);
+  color: var(--card-dark);
+  font-weight: 800;
+  font-size: 10px;
+}
+.reading_bank_sr_only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+/* 4. Difficulty labels and live statistics */
+.reading_bank_home .practice_card .practice_card_difficulties {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px;
+  margin: 0;
+}
+.reading_bank_home .practice_difficulty_tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 999px;
+}
+.reading_bank_home .practice_difficulty_tag.easy {
+  background: #d8f7e8;
+  color: #078458;
+}
+.reading_bank_home .practice_difficulty_tag.medium {
+  background: #ffeadb;
+  color: #bc5a1d;
+}
+.reading_bank_home .practice_difficulty_tag.hard {
+  background: #fbdbe8;
+  color: #bb285c;
+}
+.reading_bank_home .practice_card_divider {
+  display: none;
+}
+.reading_bank_home .practice_card .practice_card_stats {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin: 2px 0 0;
+  padding: 0;
+  background: transparent;
+}
+.reading_bank_home .practice_card .stat_item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  border: 0;
+}
+.reading_bank_home .stat_item > div {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: baseline;
+  gap: 7px;
+}
+.reading_bank_home .practice_card .stat_icon {
+  color: #7653e3;
+  font-size: 16px;
+  width: 18px;
+  text-align: center;
+}
+.reading_bank_home .practice_card .stat_label {
+  color: #554d70;
+  font-size: 13px;
+  margin: 0;
+  font-weight: 500;
+}
+.reading_bank_home .practice_card .stat_value {
+  color: #142443;
+  font-size: 16px;
+  margin: 0;
+  font-weight: 800;
+}
+/* 5. Reusable CategorySelect and full-width gradient action */
+.reading_bank_home .practice_card .practice_card_actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 3px;
+}
+.reading_bank_home .card_dropdown_wrap {
+  position: relative;
+  min-width: 0;
+}
+.reading_bank_home .practice_card .card_dropdown_trigger {
+  width: 100%;
+  min-height: 42px;
+  background: #f8f5ff;
+  border: 1px solid #ded4ff;
+  border-radius: 10px;
+  font:
+    700 12px "Urbanist",
+    sans-serif;
+}
+.reading_bank_home .practice_card .card_dropdown_panel {
+  background: white;
+  border-color: #ded4ff;
+}
+.reading_bank_home .practice_card .start_practice_btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
   width: 100%;
-  padding: 9px 10px;
-  background: transparent;
+  min-height: 42px;
+  padding: 0 12px;
   border: 0;
-  border-radius: 8px;
-  color: #49516b;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 500;
-  text-align: left;
+  border-radius: 9px;
+  background: linear-gradient(105deg, #7653e3, #6514b8);
+  color: white;
+  font:
+    600 16px "Urbanist",
+    sans-serif;
   cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+  box-shadow: none;
 }
-
-.category_row:hover {
-  background: #ede4ff;
+.reading_bank_home .practice_card .start_practice_btn span {
+  font-size: 20px;
 }
-.category_row.active_category {
-  background: #e7daff;
-  color: #530783;
-  font-weight: 700;
+.reading_bank_home .practice_card .start_practice_btn:hover:not(:disabled) {
+  background: linear-gradient(105deg, #6743d4, #530783);
 }
-.category_count {
-  flex-shrink: 0;
-  color: #7653e3;
-  font-weight: 700;
-}
-.category_empty {
-  margin: 0;
-  color: #8790a2;
-  font-size: 12px;
-}
-
-.start_practice_btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  width: 100%;
-  min-height: 50px;
-  margin: 0;
-  padding: 11px 12px;
-  background: #7653e3;
-  border: 0;
-  border-radius: 999px;
-  color: #fff;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.start_practice_btn span {
-  font-size: 18px;
-}
-.start_practice_btn:hover:not(:disabled) {
-  background: #530783;
-  box-shadow: 0 5px 14px rgba(83, 7, 131, 0.18);
-}
-.start_practice_btn:active:not(:disabled) {
-  transform: scale(0.98);
-}
-.start_practice_btn:disabled {
-  background: #d8c8f5;
+.reading_bank_home .practice_card .start_practice_btn:disabled {
+  background: #e6dcf5;
+  color: #685482;
   cursor: not-allowed;
 }
-
-.card_dropdown_trigger:focus-visible,
-.category_row:focus-visible,
-.start_practice_btn:focus-visible {
+.reading_bank_home button:focus-visible {
   outline: 2px solid #7653e3;
   outline-offset: 3px;
 }
-
-/* COMPACT HERO HEADING SPACING */
-
-.reading_home_eyebrow {
-  margin-bottom: 6px;
+.reading_bank_home [role="status"],
+.reading_bank_home [role="alert"] {
+  margin: 0 0 12px;
+  color: #665c79;
+  font-size: 13px;
 }
-
-.reading_home_title {
-  margin-bottom: 4px;
-  line-height: 1.2;
-}
-
-.reading_home_subtitle {
-  margin-bottom: 0;
-  line-height: 1.4;
-}
-
-/* FOUR FEATURE GRID */
-
-.reading_home_features {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-
-  width: 100%;
-  margin-top: 15px;
-}
-
-/* FEATURE BOX */
-
-.reading_home_feature {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-
-  min-width: 0;
-  padding: 9px;
-
-  background: #f8f6ff;
-  border: 1px solid #e5dbfc;
-  border-radius: 12px;
-
-  box-sizing: border-box;
-}
-
-/* PURPLE ICON BACKGROUND */
-
-.reading_home_feature_icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  flex-shrink: 0;
-
-  width: 36px;
-  height: 36px;
-
-  background: #eee7ff;
-  border-radius: 10px;
-
-  color: #7653e3;
-  font-size: 17px;
-}
-
-/* FEATURE TEXT */
-
-.reading_home_feature_content {
-  min-width: 0;
-}
-
-.reading_home_feature_content h4 {
-  margin: 0 0 3px;
-
-  color: #192744;
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1.3;
-}
-
-.reading_home_feature_content p {
-  margin: 0;
-
-  color: #68748a;
-  font-size: 11px;
-  font-weight: 400;
-  line-height: 1.4;
-}
-/* Reading - Purple */
-.reading_home_feature:nth-child(1) i {
-  color: #7653e3;
-}
-
-/* Speed - Blue */
-.reading_home_feature:nth-child(2) i {
-  color: #2196f3;
-}
-
-/* Smart Learning - Orange */
-.reading_home_feature:nth-child(3) i {
-  color: #f59e0b;
-}
-
-/* Video Tutorials - Red */
-.reading_home_feature:nth-child(4) i {
-  color: #ff0000;
-}
-
-/* TABLET */
-
-@media (max-width: 768px) {
-  .reading_home_features {
-    margin-top: 12px;
+/* 6. Responsive sizing based on the available dashboard width */
+@container (max-width: 1080px) {
+  .reading_bank_home .practice_cards_grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
-
-/* SMALL MOBILE */
-
-@media (max-width: 480px) {
-  .reading_home_features {
-    grid-template-columns: 1fr;
+@container (max-width: 790px) {
+  .reading_bank_home .practice_cards_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .reading_home_feature {
-    padding: 10px;
+  .reading_bank_hero_art {
+    display: none;
   }
-}
-
-/* ==========================================
-   RESPONSIVE - SMALL DESKTOP
-========================================== */
-
-@media (max-width: 1000px) {
-  .reading_home {
-    padding: 18px;
+  .reading_bank_home .reading_bank_summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 0;
   }
-
-  .reading_home_hero {
-    gap: 18px;
-    padding: 12px 16px;
-  }
-
-  .reading_home_hero_image img {
-    height: 160px;
-  }
-
-  .practice_cards_grid {
-    gap: 14px;
-  }
-
-  .practice_card {
-    padding: 16px;
+  .reading_bank_summary_item:nth-child(3) {
+    border-left: 0;
   }
 }
-
-/* ==========================================
-   RESPONSIVE - TABLET
-========================================== */
-
-@media (max-width: 768px) {
-  .reading_home_hero {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 16px;
-  }
-
-  .reading_home_hero_text {
-    padding-top: 0;
-  }
-
-  .reading_home_hero_image {
-    justify-content: center;
-  }
-
-  .reading_home_hero_image img {
-    height: 170px;
-    max-width: 100%;
-    object-position: center;
-  }
-
-  .reading_home_title {
-    font-size: 27px;
-  }
-
-  .reading_home_subtitle {
-    font-size: 15px;
-  }
-}
-
-/* ==========================================
-   RESPONSIVE - MOBILE
-========================================== */
-
-@media (max-width: 700px) {
-  .practice_cards_grid {
-    grid-template-columns: 1fr;
-  }
-
-  .reading_home_title {
-    font-size: 25px;
-  }
-
-  .reading_home_subtitle {
-    font-size: 14px;
-  }
-}
-
-@media (max-width: 480px) {
-  .reading_home {
-    padding: 12px;
-  }
-
-  .reading_home_hero {
-    padding: 12px;
-    margin-bottom: 20px;
-  }
-
-  .reading_home_hero_image img {
-    height: 145px;
-  }
-
-  .practice_card {
-    padding: 16px;
-  }
-
-  .practice_card_title {
-    font-size: 16px;
-  }
-}
-
-/* ==========================================
-   REDUCED MOTION
-========================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .practice_card,
-  .card_dropdown_trigger,
-  .card_dropdown_panel,
-  .category_row,
-  .start_practice_btn {
-    transition: none;
-  }
-
-  .practice_card:hover,
-  .start_practice_btn:active {
-    transform: none;
-  }
-}
-
-/* Cards remain readable when the screen becomes narrower */
-@media (max-width: 1000px) {
-  .practice_card_header {
-    grid-template-columns: 76px minmax(0, 1fr);
-    gap: 12px;
-  }
-  .practice_card_icon {
-    width: 76px;
-    height: 76px;
-  }
-  .practice_card_actions {
-    gap: 9px;
-  }
-  .practice_card_title {
-    font-size: 16px;
-  }
-  .start_practice_btn {
-    font-size: 13px;
-  }
-}
-
-@media (max-width: 480px) {
-  .practice_card_header {
-    grid-template-columns: 68px minmax(0, 1fr);
-    min-height: 0;
-  }
-  .practice_card_icon {
-    width: 68px;
-    height: 68px;
-  }
-  .practice_card_actions {
+@container (max-width: 480px) {
+  .reading_bank_home .practice_cards_grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .practice_card_difficulties {
-    justify-content: flex-start;
+  .reading_bank_home .reading_bank_hero {
+    padding: 15px;
+    gap: 12px;
+    min-height: 0;
+  }
+  .reading_bank_hero_badge {
+    flex-basis: 48px;
+    height: 48px;
+    font-size: 26px;
+    border-radius: 12px;
+  }
+  .reading_bank_hero_badge span {
+    width: 23px;
+    height: 23px;
+    font-size: 10px;
+  }
+  .reading_bank_hero_copy h2 {
+    font-size: 23px;
+  }
+  .reading_bank_hero_copy h3 {
+    font-size: 18px;
+  }
+  .reading_bank_summary_item {
+    gap: 8px;
+  }
+  .reading_bank_summary_item > i {
+    font-size: 20px;
+  }
+  .reading_bank_summary_item strong {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reading_bank_home *,
+  .reading_bank_home *::before,
+  .reading_bank_home *::after {
+    transition: none;
+  }
+}
+
+/* 7. Lavender card theme — sampled from the Reading Practice reference.
+   Keep the existing grid, category dropdown and practice navigation. */
+.reading_bank_home .practice_cards_grid .practice_card {
+  background: linear-gradient(145deg, #f1e8ff 0%, #f9f5ff 55%, #fff 100%);
+  border: 1px solid #d9c2ff;
+  border-radius: 20px;
+  box-shadow: 0 5px 16px rgba(83, 7, 131, 0.07);
+  overflow: visible; /* Do not clip the category dropdown. */
+}
+/* Rounded decorative shape, clipped independently of the card contents. */
+.reading_bank_home .practice_cards_grid .practice_card::before {
+  display: block;
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 38%;
+  height: 112px;
+  border-radius: 0 19px 0 0;
+  background: rgba(118, 83, 227, 0.075);
+  clip-path: ellipse(100% 100% at 100% 0%);
+  pointer-events: none;
+  z-index: -1;
+}
+.reading_bank_home .practice_card .practice_card_icon {
+  background: #fff;
+  border: 1px solid #d9c2ff;
+  border-radius: 15px;
+  box-shadow: 0 5px 12px rgba(83, 7, 131, 0.08);
+}
+.reading_bank_home .practice_card .reading_type_code {
+  background: #f1e8ff;
+  color: #530783;
+  border: 1px solid #d9c2ff;
+  border-radius: 7px;
+}
+.reading_bank_home .practice_card .card_dropdown_trigger {
+  background: #f9f5ff;
+  border-color: #d9c2ff;
+  color: #530783;
+}
+.reading_bank_home .practice_card .start_practice_btn {
+  background: #530783;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 5px 12px rgba(83, 7, 131, 0.12);
+}
+.reading_bank_home .practice_card .start_practice_btn:hover:not(:disabled) {
+  background: #420568;
+}
+.reading_bank_home .practice_card .start_practice_btn:disabled {
+  background: #e6dcf5;
+  color: #685482;
+  box-shadow: none;
+}
+
+/* ============================================================
+   Reading feature strip — four compact cards below the hero.
+   Scoped to ReadingHome; existing practice cards remain unchanged.
+============================================================ */
+.reading_bank_home .reading_bank_features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 18px;
+}
+.reading_bank_home .reading_bank_feature {
+  --feature-accent: #7653e3;
+  --feature-bg: #f1e9fc;
+  --feature-border: #d9c2ff;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px 13px;
+  min-height: 108px;
+  border: 1px solid var(--feature-border);
+  border-left: 4px solid var(--feature-accent);
+  border-radius: 16px;
+  background: linear-gradient(120deg, var(--feature-bg), #fff 170%);
+}
+.reading_bank_home .reading_bank_feature:nth-child(2) {
+  --feature-accent: #2389ec;
+  --feature-bg: #eef4ff;
+  --feature-border: #c6d9fa;
+}
+.reading_bank_home .reading_bank_feature:nth-child(3) {
+  --feature-accent: #e69a14;
+  --feature-bg: #fff6e8;
+  --feature-border: #f1d9ae;
+}
+.reading_bank_home .reading_bank_feature:nth-child(4) {
+  --feature-accent: #e83e89;
+  --feature-bg: #fff0f6;
+  --feature-border: #f3c6df;
+}
+.reading_bank_home .reading_bank_feature_icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  color: var(--feature-accent);
+  border: 1px solid var(--feature-border);
+  border-radius: 13px;
+  font-size: 20px;
+  box-shadow: 0 4px 10px #5307830c;
+}
+.reading_bank_home .reading_bank_feature_copy {
+  min-width: 0;
+}
+.reading_bank_home .reading_bank_feature_copy h4 {
+  margin: 0 0 5px;
+  color: #142443;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 800;
+}
+.reading_bank_home .reading_bank_feature_copy p {
+  margin: 0;
+  color: #5e5574;
+  font-size: 12px;
+  line-height: 1.5;
+}
+@container (max-width: 950px) {
+  .reading_bank_home .reading_bank_features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 480px) {
+  .reading_bank_home .reading_bank_features {
+    grid-template-columns: 1fr;
   }
 }
