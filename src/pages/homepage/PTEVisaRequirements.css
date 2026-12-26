@@ -142,3 +142,281 @@
 @media (prefers-reduced-motion:reduce) {
   .pte-vr .pte-vr__official { transition:none; }
 }
+
+
+/* Integrated immigration section */
+
+.pte-vr__main-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 7px;
+  margin: 26px 0;
+  border-radius: 14px;
+  background: #eae3f7;
+}
+
+.pte-vr__main-tab {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 17px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #43217e;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.pte-vr__main-tab.is-active {
+  background: linear-gradient(
+    135deg,
+    #382076,
+    #6541bc
+  );
+  color: white;
+  box-shadow: 0 4px 12px rgba(67, 33, 126, .16);
+}
+
+.pte-vr__field-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 750;
+  color: #43217e;
+  margin-bottom: 14px;
+}
+
+.pte-vr__exam-selector {
+  margin-bottom: 22px;
+}
+
+.pte-vr__exam-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pte-vr__exam-button {
+  min-height: 52px;
+  padding: 12px;
+  border: 1px solid #ddd3ef;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .85);
+  color: #49238e;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.pte-vr__exam-button:hover {
+  background: #eee6ff;
+  transform: translateY(-2px);
+}
+
+.pte-vr__exam-button.is-active {
+  background: linear-gradient(
+    135deg,
+    #382076,
+    #7653e3
+  );
+  color: white;
+  border-color: transparent;
+}
+
+.pte-vr__exam-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 14px;
+}
+
+.pte-vr__exam-caption strong {
+  font-size: 19px;
+  color: #43217e;
+}
+
+.pte-vr__exam-caption span {
+  color: #71677f;
+  font-size: 13px;
+}
+
+.pte-vr__tab-content {
+  margin: 24px 0;
+}
+
+.pte-vr__visa-select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  margin-bottom: 22px;
+  border: 1px solid #dcd3ec;
+  border-radius: 12px;
+  background: white;
+  color: #43217e;
+  font: inherit;
+  font-weight: 600;
+}
+
+.pte-vr__detail-table {
+  overflow: hidden;
+  border: 1px solid #ded5eb;
+  border-radius: 14px;
+}
+
+.pte-vr__detail-heading {
+  padding: 20px;
+  background: linear-gradient(
+    135deg,
+    #382076,
+    #49238e
+  );
+  color: white;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.pte-vr__detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 19px 20px;
+  background: #fff;
+  border-bottom: 1px solid #e4ddef;
+}
+
+.pte-vr__detail-row:nth-child(even) {
+  background: #f0eafa;
+}
+
+.pte-vr__detail-row:last-child {
+  border-bottom: 0;
+}
+
+.pte-vr__detail-row strong {
+  color: #43217e;
+}
+
+.pte-vr__detail-row span {
+  color: #756b85;
+  font-size: 14px;
+}
+
+.pte-vr__news-heading {
+  color: #43217e;
+  margin-bottom: 20px;
+}
+
+.pte-vr__news-list {
+  display: grid;
+  gap: 12px;
+}
+
+.pte-vr__news-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid rgba(67, 33, 126, .08);
+  border-radius: 12px;
+}
+
+.pte-vr__news-row.pte-vr--superior {
+  background: #efe8fa;
+  color: #59269d;
+}
+
+.pte-vr__news-row.pte-vr--proficient {
+  background: #eaf8f1;
+  color: #14694b;
+}
+
+.pte-vr__news-row.pte-vr--competent {
+  background: #eaf1fc;
+  color: #155a9d;
+}
+
+.pte-vr__news-row.pte-vr--vocational {
+  background: #fcf6e6;
+  color: #926000;
+}
+
+.pte-vr__news-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .65);
+  font-size: 20px;
+}
+
+.pte-vr__news-row p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: #71677f;
+}
+
+.pte-vr__pending-note {
+  color: #71677f;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+
+.pte-vr__directory-link {
+  color: #43217e;
+  font-weight: 700;
+}
+
+.pte-vr__main-tab:focus-visible,
+.pte-vr__exam-button:focus-visible,
+.pte-vr__visa-select:focus-visible {
+  outline: 3px solid #b8a4ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .pte-vr__exam-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .pte-vr__main-tab {
+    flex-direction: column;
+    font-size: 12px;
+    padding: 13px 5px;
+  }
+
+  .pte-vr__exam-button {
+    font-size: 12px;
+  }
+
+  .pte-vr__detail-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pte-vr__exam-button,
+  .pte-vr__main-tab {
+    transition: none;
+  }
+
+  .pte-vr__exam-button:hover {
+    transform: none;
+  }
+}

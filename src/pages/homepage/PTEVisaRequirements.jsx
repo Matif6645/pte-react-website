@@ -1,3 +1,6 @@
+import { useState } from "react";
+import VisaRequirements from "../../components/immigration/VisaRequirements";
+import ImmigrationNews from "../../components/immigration/ImmigrationNews";
 import "./PTEVisaRequirements.css";
 
 // Official Department of Home Affairs requirements for PTE Academic tests
@@ -69,7 +72,44 @@ function Points({ level }) {
   return <span className="pte-vr__points">{level.points}</span>;
 }
 
-export default function PTEVisaRequirements({ officialUrl = ENGLISH_URL }) {
+const EXAMS = [
+  ["pte", "PTE Academic"],
+  ["ielts", "IELTS"],
+  ["toefl", "TOEFL iBT"],
+  ["oet", "OET"],
+  ["cambridge", "Cambridge C1 Advanced"],
+  ["celpip", "CELPIP General"],
+  ["languagecert", "LANGUAGECERT Academic"],
+  ["met", "Michigan English Test"],
+];
+
+const TABS = [
+  ["scores", "English Exams", "graduation-cap"],
+  ["visas", "Visa Requirements", "passport"],
+  ["news", "Immigration News", "newspaper"],
+];
+
+export default function PTEVisaRequirements({
+  officialUrl = ENGLISH_URL,
+}) {
+  const [activeTab, setActiveTab] = useState("scores");
+  const [selectedExam, setSelectedExam] = useState("pte");
+
+  const isPTE = selectedExam === "pte";
+
+  const examName = EXAMS.find(
+    ([id]) => id === selectedExam
+  )?.[1];
+
+  const displayLevels = isPTE
+    ? LEVELS
+    : LEVELS.map((level) => ({
+        ...level,
+        speaking: "—",
+        writing: "—",
+        reading: "—",
+        listening: "—",
+      }));
   return (
     <section
       className="pte-v3__section pte-v3__container pte-v3__visa-section pte-vr"
@@ -80,20 +120,95 @@ export default function PTEVisaRequirements({ officialUrl = ENGLISH_URL }) {
         <header className="pte-vr__header">
           <span className="pte-vr__brand-icon" aria-hidden="true"><Icon name="passport" /></span>
           <div className="pte-vr__intro">
-            <h2 id="pte-v3-visa-title">PTE Academic score requirements <span>for Australian visas</span></h2>
+            <h2 id="pte-v3-visa-title">English Language Requirements <span>for Australian visas</span></h2>
             <p>
-              Minimum scores for PTE Academic tests taken on or after 7 August 2025.
-              Earlier test results may be assessed under different requirements.
+              Compare English examination scores, visa requirements
+              and Australian immigration updates.
             </p>
           </div>
-          <div className="pte-vr__effective">
-            <Icon name="calendar-days" />
-            <div><span>Tests taken from</span><strong>7 August 2025</strong></div>
-          </div>
+          {activeTab === "scores" && (
+            <div className="pte-vr__effective">
+              <Icon name="calendar-days" />
+              <div>
+                <span>
+                  {isPTE ? "Tests taken from" : "Score information"}
+                </span>
+                <strong>
+                  {isPTE ? "7 August 2025" : "Pending verification"}
+                </strong>
+              </div>
+            </div>
+          )}
         </header>
 
+        <div
+          className="pte-vr__main-tabs"
+          role="group"
+          aria-label="Immigration information"
+        >
+          {TABS.map(([id, name, icon]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={activeTab === id}
+              className={`pte-vr__main-tab ${
+                activeTab === id ? "is-active" : ""
+              }`}
+              onClick={() => setActiveTab(id)}
+            >
+              <Icon name={icon} />
+              {name}
+            </button>
+          ))}
+        </div>
+
+        {activeTab === "visas" && <VisaRequirements />}
+
+        {activeTab === "news" && <ImmigrationNews />}
+
+        {activeTab === "scores" && (
+          <>
+            <div className="pte-vr__exam-selector">
+              <div className="pte-vr__field-label">
+                <Icon name="graduation-cap" />
+                Select your English examination
+              </div>
+
+              <div
+                className="pte-vr__exam-options"
+                role="group"
+                aria-label="English examination"
+              >
+                {EXAMS.map(([id, name]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-pressed={selectedExam === id}
+                    className={`pte-vr__exam-button ${
+                      selectedExam === id ? "is-active" : ""
+                    }`}
+                    onClick={() => setSelectedExam(id)}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div
+              className="pte-vr__exam-caption"
+              aria-live="polite"
+            >
+              <strong>{examName}</strong>
+              <span>
+                {isPTE
+                  ? "Component minimum scores"
+                  : "Awaiting verified scores"}
+              </span>
+            </div>
+
         <div className="pte-vr__desktop">
-          <table aria-label="PTE Academic component minimum scores and skilled migration English points">
+          <table aria-label={`${examName} component minimum scores and skilled migration English points`}>
             <thead>
               <tr>
                 <th rowSpan={2} scope="col">English level</th>
@@ -107,7 +222,7 @@ export default function PTEVisaRequirements({ officialUrl = ENGLISH_URL }) {
               </tr>
             </thead>
             <tbody>
-              {LEVELS.map((level) => (
+              {displayLevels.map((level) => (
                 <tr className={`pte-vr__row pte-vr--${level.id}`} key={level.id}>
                   <th scope="row"><LevelLink level={level} /></th>
                   {SKILLS.map((skill) => <td key={skill.key}>{level[skill.key]}</td>)}
@@ -119,7 +234,7 @@ export default function PTEVisaRequirements({ officialUrl = ENGLISH_URL }) {
         </div>
 
         <div className="pte-vr__mobile">
-          {LEVELS.map((level) => (
+          {displayLevels.map((level) => (
             <article key={level.id} className={`pte-vr__mobile-card pte-vr--${level.id}`}>
               <div className="pte-vr__mobile-top">
                 <LevelLink level={level} /><Points level={level} />
@@ -140,7 +255,11 @@ export default function PTEVisaRequirements({ officialUrl = ENGLISH_URL }) {
           <Icon name="circle-info" />
           <div>
             <strong>Important</strong>
-            <p>Meet the minimum in all four skills. Home Affairs does not specify an overall PTE minimum for these four English levels. Points apply only to eligible points-tested skilled visas; Vocational English is not a points-table category.</p>
+            <p>
+              {isPTE
+                ? "Meet the minimum in all four skills. Home Affairs does not specify an overall PTE minimum for these four English levels. Points apply only to eligible points-tested skilled visas; Vocational English is not a points-table category."
+                : "Scores for this examination are awaiting verification. A dash means the score has not been populated. Points relate to eligible points-tested skilled visas and are not confirmation of exam acceptance."}
+            </p>
             <p>Visa-specific requirements and test validity periods can differ.</p>
           </div>
           <div className="pte-vr__skill-icons" aria-hidden="true">
@@ -149,6 +268,9 @@ export default function PTEVisaRequirements({ officialUrl = ENGLISH_URL }) {
             ))}
           </div>
         </div>
+
+                  </>
+        )}
 
         <div className="pte-vr__source">
           <span className="pte-vr__source-icon"><Icon name="shield-halved" /></span>
