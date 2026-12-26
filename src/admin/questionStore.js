@@ -265,6 +265,11 @@ const TABLES = {
     columns: ["question_text", "audio_url", "transcript", "blanks"],
   },
 
+  // ==========================================
+  // HIGHLIGHT CORRECT SUMMARY
+  // Eight imported database questions.
+  // ==========================================
+
   "listening-hcs": {
     table: "listening_highlight_correct_summary",
     columns: ["question_text", "audio_url", ...OPT4, "correct_answer"],
@@ -304,18 +309,23 @@ const TABLES = {
 const FIELD_MAP = {
   passage: "passage",
   question_text: "questionText",
+
   option_a: "optionA",
   option_b: "optionB",
   option_c: "optionC",
   option_d: "optionD",
   option_e: "optionE",
   option_f: "optionF",
+
   correct_answer: "correctAnswer",
   correct_answers: "correctAnswers",
+
   audio_url: "audioUrl",
   image_url: "imageUrl",
+
   transcript: "transcript",
   sample_answer: "sampleAnswer",
+
   blanks: "blanks",
   incorrect_words: "incorrectWords",
 };
@@ -366,7 +376,7 @@ function handleError(error, label) {
 }
 
 // ============================================
-// NEW: PAGINATION HELPER
+// PAGINATION HELPER
 //
 // Supabase commonly returns a maximum of
 // 1,000 rows per request.
@@ -427,12 +437,15 @@ function fromDb(row, type) {
   const question = {
     passage: "",
     questionText: "",
+
     optionA: "",
     optionB: "",
     optionC: "",
     optionD: "",
     optionE: "",
+
     correctAnswer: type === "listening-wfd" ? "" : "A",
+
     correctAnswers: "",
     wordBank: "",
     paragraphs: "",
@@ -447,12 +460,19 @@ function fromDb(row, type) {
     // Common database fields.
 
     id: row.id,
+
     type,
+
     title: row.title || "",
+
     difficulty: row.difficulty || "Easy",
+
     category: row.category || "SCIENCE",
+
     time: row.time || "00:20",
+
     createdAt: row.created_at,
+
     updatedAt: row.updated_at,
   };
 
@@ -488,10 +508,15 @@ function toDb(question) {
 
   const row = {
     type: question.type,
+
     title: question.title || "",
+
     difficulty: question.difficulty || "Easy",
+
     category: question.category || "SCIENCE",
+
     time: question.time || "00:20",
+
     payload,
   };
 
@@ -523,6 +548,26 @@ export async function getReadingStatistics() {
   const { data, error } = await supabase.rpc("reading_category_statistics");
 
   handleError(error, "Reading statistics");
+
+  return data || [];
+}
+
+// ============================================
+// FAST LISTENING HOME STATISTICS
+//
+// Retrieves category names and question counts
+// from all eight Listening tables.
+//
+// Requires the listening_category_statistics
+// function to be installed in Supabase.
+//
+// Added as a reusable helper for Listening.
+// ============================================
+
+export async function getListeningStatistics() {
+  const { data, error } = await supabase.rpc("listening_category_statistics");
+
+  handleError(error, "Listening statistics");
 
   return data || [];
 }

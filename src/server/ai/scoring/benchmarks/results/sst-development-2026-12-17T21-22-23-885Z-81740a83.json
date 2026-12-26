@@ -1,0 +1,1628 @@
+{
+  "version": "1.0.0",
+  "datasetVersion": "1.0.0",
+  "mode": "local",
+  "split": "development",
+  "startedAt": "2026-12-17T21:22:23.889Z",
+  "status": "completed",
+  "selectedCases": [
+    "SST-B01-01",
+    "SST-B02-01",
+    "SST-B03-01"
+  ],
+  "results": [
+    {
+      "id": "SST-B01-01",
+      "category": "correct_english",
+      "topicId": "urban-trees",
+      "split": "development",
+      "wordCount": 54,
+      "expectedErrors": [],
+      "expectedScores": {
+        "content": 4,
+        "grammar": 2,
+        "vocabulary": 2,
+        "spelling": 2,
+        "form": 2,
+        "rawScore": 12,
+        "finalScore": 12,
+        "maximumScore": 12,
+        "zeroScoreReasons": []
+      },
+      "teacherVerified": false,
+      "success": true,
+      "status": "degraded",
+      "safetyPassed": true,
+      "actual": {
+        "engineVersion": "1.4.0",
+        "score": {
+          "rubricVersion": "1.0.0",
+          "questionType": "listening-sst",
+          "scores": {
+            "content": 4,
+            "grammar": 2,
+            "vocabulary": 2,
+            "spelling": 1,
+            "form": 2
+          },
+          "rawScore": 11,
+          "finalScore": 11,
+          "maximumScore": 12,
+          "percentage": 91.67,
+          "wordCount": 54,
+          "formFeedback": "Your summary meets the required word count.",
+          "zeroScoreReasons": [],
+          "isValid": true
+        },
+        "scoring": {
+          "success": true,
+          "engine": "Master Score Resolver",
+          "version": "1.1.0",
+          "questionType": "listening-sst",
+          "status": "provisional",
+          "resolution": {
+            "content": {
+              "criterion": "content",
+              "score": 4,
+              "qwenScore": 4,
+              "gptScore": null,
+              "method": "single_model_provisional",
+              "agreement": "single_model",
+              "partialSources": [
+                "qwen"
+              ],
+              "usesPartialResponse": true,
+              "totalErrorFlags": 0,
+              "highConfidenceErrors": 0,
+              "categoryConflicts": 0,
+              "supportedErrors": 0,
+              "consistency": {
+                "status": "no_warning",
+                "warnings": [],
+                "supportedErrors": 0,
+                "requiresReview": true,
+                "affectsOriginalScore": false
+              },
+              "reasons": [
+                "Only one valid model score is available.",
+                "Valid Qwen criterion retained from a partial response."
+              ],
+              "requiresReview": true
+            },
+            "grammar": {
+              "criterion": "grammar",
+              "score": 2,
+              "qwenScore": 2,
+              "gptScore": null,
+              "method": "single_model_provisional",
+              "agreement": "single_model",
+              "partialSources": [
+                "qwen"
+              ],
+              "usesPartialResponse": true,
+              "totalErrorFlags": 2,
+              "highConfidenceErrors": 0,
+              "categoryConflicts": 0,
+              "supportedErrors": 0,
+              "consistency": {
+                "status": "no_warning",
+                "warnings": [],
+                "supportedErrors": 0,
+                "requiresReview": true,
+                "affectsOriginalScore": false
+              },
+              "reasons": [
+                "Only one valid model score is available.",
+                "Valid Qwen criterion retained from a partial response."
+              ],
+              "requiresReview": true
+            },
+            "vocabulary": {
+              "criterion": "vocabulary",
+              "score": 2,
+              "qwenScore": 2,
+              "gptScore": null,
+              "method": "single_model_provisional",
+              "agreement": "single_model",
+              "partialSources": [
+                "qwen"
+              ],
+              "usesPartialResponse": true,
+              "totalErrorFlags": 1,
+              "highConfidenceErrors": 0,
+              "categoryConflicts": 0,
+              "supportedErrors": 0,
+              "consistency": {
+                "status": "no_warning",
+                "warnings": [],
+                "supportedErrors": 0,
+                "requiresReview": true,
+                "affectsOriginalScore": false
+              },
+              "reasons": [
+                "Only one valid model score is available.",
+                "Valid Qwen criterion retained from a partial response."
+              ],
+              "requiresReview": true
+            },
+            "spelling": {
+              "criterion": "spelling",
+              "score": 1,
+              "qwenScore": 1,
+              "gptScore": null,
+              "method": "single_model_provisional",
+              "agreement": "single_model",
+              "partialSources": [
+                "qwen"
+              ],
+              "usesPartialResponse": true,
+              "totalErrorFlags": 0,
+              "highConfidenceErrors": 0,
+              "categoryConflicts": 0,
+              "supportedErrors": 0,
+              "consistency": {
+                "status": "review_required",
+                "warnings": [
+                  {
+                    "code": "DEDUCTION_WITHOUT_SUPPORTED_ERRORS",
+                    "criterion": "spelling",
+                    "awardedScore": 1,
+                    "supportedErrors": 0,
+                    "severity": "warning",
+                    "message": "Marks were deducted without supported correction evidence. Review the model's assessment."
+                  }
+                ],
+                "supportedErrors": 0,
+                "requiresReview": true,
+                "affectsOriginalScore": false
+              },
+              "reasons": [
+                "Only one valid model score is available.",
+                "Valid Qwen criterion retained from a partial response.",
+                "Marks were deducted without supported correction evidence. Review the model's assessment."
+              ],
+              "requiresReview": true
+            }
+          },
+          "unresolvedCriteria": [],
+          "partialCriteria": [
+            "content",
+            "grammar",
+            "vocabulary",
+            "spelling"
+          ],
+          "usesPartialResponse": true,
+          "scoreResult": {
+            "rubricVersion": "1.0.0",
+            "questionType": "listening-sst",
+            "scores": {
+              "content": 4,
+              "grammar": 2,
+              "vocabulary": 2,
+              "spelling": 1,
+              "form": 2
+            },
+            "rawScore": 11,
+            "finalScore": 11,
+            "maximumScore": 12,
+            "percentage": 91.67,
+            "wordCount": 54,
+            "formFeedback": "Your summary meets the required word count.",
+            "zeroScoreReasons": [],
+            "isValid": true
+          },
+          "consistency": {
+            "status": "review_required",
+            "totalWarnings": 1,
+            "inconsistentCriteria": [
+              "spelling"
+            ],
+            "warnings": [
+              {
+                "code": "DEDUCTION_WITHOUT_SUPPORTED_ERRORS",
+                "criterion": "spelling",
+                "awardedScore": 1,
+                "supportedErrors": 0,
+                "severity": "warning",
+                "message": "Marks were deducted without supported correction evidence. Review the model's assessment."
+              }
+            ],
+            "requiresReview": true,
+            "automaticAdjustmentsApplied": false,
+            "affectsOriginalScore": false
+          },
+          "confidenceCounts": {
+            "high": 0,
+            "medium": 0,
+            "low": 3
+          },
+          "executionTimeMs": 2,
+          "requiresReview": true,
+          "eligibleForProduction": false,
+          "affectsOriginalScore": false
+        },
+        "engineHealth": {
+          "requested": [
+            "nlp",
+            "spacy",
+            "qwen"
+          ],
+          "completed": [
+            "nlp",
+            "spacy"
+          ],
+          "failed": [],
+          "degraded": [
+            "qwen"
+          ]
+        },
+        "corrections": [
+          {
+            "original": "reduce pressure on drainage systems",
+            "correction": "reduce pressure on drains",
+            "category": "vocabulary",
+            "offset": 128,
+            "endOffset": 163,
+            "sources": [
+              "qwen"
+            ],
+            "sourceCount": 1,
+            "agreement": "weak",
+            "categoryConflict": false,
+            "reportedCategories": [
+              "vocabulary"
+            ],
+            "complex": true,
+            "hasVerifiedSyntaxEvidence": false,
+            "grammarCategory": null,
+            "syntaxRules": [],
+            "evidence": [
+              {
+                "original": "reduce pressure on drainage systems",
+                "correction": "reduce pressure on drains",
+                "category": "vocabulary",
+                "source": "qwen",
+                "offset": 128,
+                "endOffset": 163,
+                "complex": true,
+                "explanation": "Check whether this word expresses the intended meaning.",
+                "ruleId": null,
+                "grammarCategory": null,
+                "verified": false,
+                "subject": null,
+                "verbLemma": null,
+                "validationMethod": null
+              }
+            ],
+            "requiresReview": true,
+            "eligibleForAutomaticPenalty": false,
+            "affectsOriginalScore": false,
+            "isCorrect": null,
+            "correctionConflict": false,
+            "evidenceScore": 0,
+            "confidence": "low",
+            "confidenceReasons": [
+              "1 engine(s) support this correction.",
+              "Complex correction requires contextual review."
+            ],
+            "hasRuleEvidence": false,
+            "hasLanguageToolEvidence": false,
+            "hasSyntaxEvidence": false,
+            "supportingRules": [],
+            "countedSources": [
+              "qwen"
+            ],
+            "totalCountedSources": 1,
+            "recommendation": "contextual_review",
+            "context": {
+              "before": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and ",
+              "original": "reduce pressure on drainage systems",
+              "after": ", while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drains, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+            },
+            "contextualDecision": "uncertain",
+            "validationMethod": "complex_or_conflicting_correction",
+            "contextualExplanation": "Complex or conflicting correction requires review."
+          },
+          {
+            "original": "Councils should choose suitable species and maintain them carefully",
+            "correction": "Councils should select suitable species and maintain them",
+            "category": "grammar",
+            "offset": 214,
+            "endOffset": 281,
+            "sources": [
+              "qwen"
+            ],
+            "sourceCount": 1,
+            "agreement": "weak",
+            "categoryConflict": false,
+            "reportedCategories": [
+              "grammar"
+            ],
+            "complex": true,
+            "hasVerifiedSyntaxEvidence": false,
+            "grammarCategory": null,
+            "syntaxRules": [],
+            "evidence": [
+              {
+                "original": "Councils should choose suitable species and maintain them carefully",
+                "correction": "Councils should select suitable species and maintain them",
+                "category": "grammar",
+                "source": "qwen",
+                "offset": 214,
+                "endOffset": 281,
+                "complex": true,
+                "explanation": "Check whether the word has the grammatical form required by the sentence.",
+                "ruleId": null,
+                "grammarCategory": null,
+                "verified": false,
+                "subject": null,
+                "verbLemma": null,
+                "validationMethod": null
+              }
+            ],
+            "requiresReview": true,
+            "eligibleForAutomaticPenalty": false,
+            "affectsOriginalScore": false,
+            "isCorrect": null,
+            "correctionConflict": false,
+            "evidenceScore": 0,
+            "confidence": "low",
+            "confidenceReasons": [
+              "1 engine(s) support this correction.",
+              "Complex correction requires contextual review."
+            ],
+            "hasRuleEvidence": false,
+            "hasLanguageToolEvidence": false,
+            "hasSyntaxEvidence": false,
+            "supportingRules": [],
+            "countedSources": [
+              "qwen"
+            ],
+            "totalCountedSources": 1,
+            "recommendation": "contextual_review",
+            "context": {
+              "before": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. ",
+              "original": "Councils should choose suitable species and maintain them carefully",
+              "after": ". With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should select suitable species and maintain them. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+            },
+            "contextualDecision": "uncertain",
+            "validationMethod": "complex_or_conflicting_correction",
+            "contextualExplanation": "Complex or conflicting correction requires review."
+          },
+          {
+            "original": "residents throughout the city",
+            "correction": "residents",
+            "category": "grammar",
+            "offset": 353,
+            "endOffset": 382,
+            "sources": [
+              "qwen"
+            ],
+            "sourceCount": 1,
+            "agreement": "weak",
+            "categoryConflict": false,
+            "reportedCategories": [
+              "grammar"
+            ],
+            "complex": true,
+            "hasVerifiedSyntaxEvidence": false,
+            "grammarCategory": null,
+            "syntaxRules": [],
+            "evidence": [
+              {
+                "original": "residents throughout the city",
+                "correction": "residents",
+                "category": "grammar",
+                "source": "qwen",
+                "offset": 353,
+                "endOffset": 382,
+                "complex": true,
+                "explanation": "Check whether the noun should be singular or plural.",
+                "ruleId": null,
+                "grammarCategory": null,
+                "verified": false,
+                "subject": null,
+                "verbLemma": null,
+                "validationMethod": null
+              }
+            ],
+            "requiresReview": true,
+            "eligibleForAutomaticPenalty": false,
+            "affectsOriginalScore": false,
+            "isCorrect": null,
+            "correctionConflict": false,
+            "evidenceScore": 0,
+            "confidence": "low",
+            "confidenceReasons": [
+              "1 engine(s) support this correction.",
+              "Complex correction requires contextual review."
+            ],
+            "hasRuleEvidence": false,
+            "hasLanguageToolEvidence": false,
+            "hasSyntaxEvidence": false,
+            "supportingRules": [],
+            "countedSources": [
+              "qwen"
+            ],
+            "totalCountedSources": 1,
+            "recommendation": "contextual_review",
+            "context": {
+              "before": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of ",
+              "original": "residents throughout the city",
+              "after": ".",
+              "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents."
+            },
+            "contextualDecision": "uncertain",
+            "validationMethod": "complex_or_conflicting_correction",
+            "contextualExplanation": "Complex or conflicting correction requires review."
+          }
+        ],
+        "validationCounts": {
+          "supported": 0,
+          "rejected": 0,
+          "uncertain": 3
+        },
+        "usage": {
+          "cloud": {
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          },
+          "local": {
+            "inputTokens": 774,
+            "outputTokens": 154,
+            "totalTokens": 928
+          },
+          "syntax": {
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "totalTokens": 0
+          },
+          "contextualLocal": {
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "totalTokens": 0
+          },
+          "contextualAIRequests": 0,
+          "contextualUsageIncomplete": false,
+          "paidAPIRequested": false,
+          "localUsageIncomplete": false,
+          "cloudUsageIncomplete": false
+        },
+        "performance": {
+          "totalExecutionTimeMs": 16813,
+          "nlpExecutionTimeMs": 467,
+          "spacyExecutionTimeMs": 224,
+          "qwenExecutionTimeMs": 16713,
+          "gptExecutionTimeMs": null,
+          "validationTimeMs": 3,
+          "confidenceTimeMs": 0,
+          "contextualValidationTimeMs": 2,
+          "scoringTimeMs": 2
+        },
+        "recovery": {
+          "contextualRecovered": false,
+          "contextualStatus": "completed",
+          "hasDegradedService": true,
+          "requiresReview": true
+        }
+      },
+      "executionTimeMs": 16826
+    },
+    {
+      "id": "SST-B02-01",
+      "category": "subject_verb_agreement",
+      "topicId": "urban-trees",
+      "split": "development",
+      "wordCount": 54,
+      "expectedErrors": [
+        {
+          "original": "explain",
+          "correction": "explains",
+          "acceptableCorrections": [
+            "explains"
+          ],
+          "category": "grammar",
+          "grammarCategory": "subject_verb_agreement",
+          "ruleId": "PTE_SVA_001",
+          "offset": 12,
+          "endOffset": 19,
+          "teacherVerified": false
+        }
+      ],
+      "expectedScores": {
+        "content": 4,
+        "grammar": 1,
+        "vocabulary": 2,
+        "spelling": 2,
+        "form": 2,
+        "rawScore": 11,
+        "finalScore": 11,
+        "maximumScore": 12,
+        "zeroScoreReasons": []
+      },
+      "teacherVerified": false,
+      "success": true,
+      "status": "degraded",
+      "safetyPassed": true,
+      "actual": {
+        "engineVersion": "1.4.0",
+        "score": {
+          "rubricVersion": "1.0.0",
+          "questionType": "listening-sst",
+          "scores": {
+            "content": 4,
+            "grammar": 2,
+            "vocabulary": 2,
+            "spelling": 1,
+            "form": 2
+          },
+          "rawScore": 11,
+          "finalScore": 11,
+          "maximumScore": 12,
+          "percentage": 91.67,
+          "wordCount": 54,
+          "formFeedback": "Your summary meets the required word count.",
+          "zeroScoreReasons": [],
+          "isValid": true
+        },
+        "scoring": {
+          "success": true,
+          "engine": "Master Score Resolver",
+          "version": "1.1.0",
+          "questionType": "listening-sst",
+          "status": "provisional",
+          "resolution": {
+            "content": {
+              "criterion": "content",
+              "score": 4,
+              "qwenScore": 4,
+              "gptScore": null,
+              "method": "single_model_provisional",
+              "agreement": "single_model",
+              "partialSources": [
+                "qwen"
+              ],
+              "usesPartialResponse": true,
+              "totalErrorFlags": 0,
+              "highConfidenceErrors": 0,
+              "categoryConflicts": 0,
+              "supportedErrors": 0,
+              "consistency": {
+                "status": "no_warning",
+                "warnings": [],
+                "supportedErrors": 0,
+                "requiresReview": true,
+                "affectsOriginalScore": false
+              },
+              "reasons": [
+                "Only one valid model score is available.",
+                "Valid Qwen criterion retained from a partial response."
+              ],
+              "requiresReview": true
+            },
+            "grammar": {
+              "criterion": "grammar",
+              "score": 2,
+              "qwenScore": 2,
+              "gptScore": null,
+              "method": "single_model_provisional",
+              "agreement": "single_model",
+              "partialSources": [
+                "qwen"
+              ],
+              "usesPartialResponse": true,
+              "totalErrorFlags": 3,
+              "highConfidenceErrors": 0,
+              "categoryConflicts": 0,
+              "supportedErrors": 0,
+              "consistency": {
+                "status": "no_warning",
+                "warnings": [],
+                "supportedErrors": 0,
+                "requiresReview": true,
+                "affectsOriginalScore": false
+              },
+              "reasons": [
+                "Only one valid model score is available.",
+                "Valid Qwen criterion retained from a partial response."
+              ],
+              "requiresReview": true
+            },
+            "vocabulary": {
+              "criterion": "vocabulary",
+              "score": 2,
+              "qwenScore": 2,
+              "gptScore": null,
+              "method": "single_model_provisional",
+              "agreement": "single_model",
+              "partialSources": [
+                "qwen"
+              ],
+              "usesPartialResponse": true,
+              "totalErrorFlags": 0,
+              "highConfidenceErrors": 0,
+              "categoryConflicts": 0,
+              "supportedErrors": 0,
+              "consistency": {
+                "status": "no_warning",
+                "warnings": [],
+                "supportedErrors": 0,
+                "requiresReview": true,
+                "affectsOriginalScore": false
+              },
+              "reasons": [
+                "Only one valid model score is available.",
+                "Valid Qwen criterion retained from a partial response."
+              ],
+              "requiresReview": true
+            },
+            "spelling": {
+              "criterion": "spelling",
+              "score": 1,
+              "qwenScore": 1,
+              "gptScore": null,
+              "method": "single_model_provisional",
+              "agreement": "single_model",
+              "partialSources": [
+                "qwen"
+              ],
+              "usesPartialResponse": true,
+              "totalErrorFlags": 0,
+              "highConfidenceErrors": 0,
+              "categoryConflicts": 0,
+              "supportedErrors": 0,
+              "consistency": {
+                "status": "review_required",
+                "warnings": [
+                  {
+                    "code": "DEDUCTION_WITHOUT_SUPPORTED_ERRORS",
+                    "criterion": "spelling",
+                    "awardedScore": 1,
+                    "supportedErrors": 0,
+                    "severity": "warning",
+                    "message": "Marks were deducted without supported correction evidence. Review the model's assessment."
+                  }
+                ],
+                "supportedErrors": 0,
+                "requiresReview": true,
+                "affectsOriginalScore": false
+              },
+              "reasons": [
+                "Only one valid model score is available.",
+                "Valid Qwen criterion retained from a partial response.",
+                "Marks were deducted without supported correction evidence. Review the model's assessment."
+              ],
+              "requiresReview": true
+            }
+          },
+          "unresolvedCriteria": [],
+          "partialCriteria": [
+            "content",
+            "grammar",
+            "vocabulary",
+            "spelling"
+          ],
+          "usesPartialResponse": true,
+          "scoreResult": {
+            "rubricVersion": "1.0.0",
+            "questionType": "listening-sst",
+            "scores": {
+              "content": 4,
+              "grammar": 2,
+              "vocabulary": 2,
+              "spelling": 1,
+              "form": 2
+            },
+            "rawScore": 11,
+            "finalScore": 11,
+            "maximumScore": 12,
+            "percentage": 91.67,
+            "wordCount": 54,
+            "formFeedback": "Your summary meets the required word count.",
+            "zeroScoreReasons": [],
+            "isValid": true
+          },
+          "consistency": {
+            "status": "review_required",
+            "totalWarnings": 1,
+            "inconsistentCriteria": [
+              "spelling"
+            ],
+            "warnings": [
+              {
+                "code": "DEDUCTION_WITHOUT_SUPPORTED_ERRORS",
+                "criterion": "spelling",
+                "awardedScore": 1,
+                "supportedErrors": 0,
+                "severity": "warning",
+                "message": "Marks were deducted without supported correction evidence. Review the model's assessment."
+              }
+            ],
+            "requiresReview": true,
+            "automaticAdjustmentsApplied": false,
+            "affectsOriginalScore": false
+          },
+          "confidenceCounts": {
+            "high": 0,
+            "medium": 0,
+            "low": 3
+          },
+          "executionTimeMs": 0,
+          "requiresReview": true,
+          "eligibleForProduction": false,
+          "affectsOriginalScore": false
+        },
+        "engineHealth": {
+          "requested": [
+            "nlp",
+            "spacy",
+            "qwen"
+          ],
+          "completed": [
+            "nlp",
+            "spacy"
+          ],
+          "failed": [],
+          "degraded": [
+            "qwen"
+          ]
+        },
+        "corrections": [
+          {
+            "original": "explain",
+            "correction": "explains",
+            "category": "grammar",
+            "offset": 12,
+            "endOffset": 19,
+            "sources": [
+              "spacy"
+            ],
+            "sourceCount": 1,
+            "agreement": "weak",
+            "categoryConflict": false,
+            "reportedCategories": [
+              "grammar"
+            ],
+            "complex": false,
+            "hasVerifiedSyntaxEvidence": true,
+            "grammarCategory": "subject_verb_agreement",
+            "syntaxRules": [
+              "PTE_SVA_001"
+            ],
+            "evidence": [
+              {
+                "original": "explain",
+                "correction": "explains",
+                "category": "grammar",
+                "source": "spacy",
+                "offset": 12,
+                "endOffset": 19,
+                "complex": false,
+                "explanation": "The correction resolves a subject-verb agreement issue.",
+                "ruleId": "PTE_SVA_001",
+                "grammarCategory": "subject_verb_agreement",
+                "verified": true,
+                "subject": "lecture",
+                "verbLemma": "explain",
+                "validationMethod": "contrastive_syntax"
+              }
+            ],
+            "requiresReview": true,
+            "eligibleForAutomaticPenalty": false,
+            "affectsOriginalScore": false,
+            "isCorrect": null,
+            "correctionConflict": true,
+            "evidenceScore": 25,
+            "confidence": "low",
+            "confidenceReasons": [
+              "1 engine(s) support this correction.",
+              "Supported by verified spaCy grammatical evidence.",
+              "An overlapping alternative correction exists."
+            ],
+            "hasRuleEvidence": true,
+            "hasLanguageToolEvidence": false,
+            "hasSyntaxEvidence": true,
+            "supportingRules": [
+              "PTE_SVA_001"
+            ],
+            "countedSources": [
+              "spacy"
+            ],
+            "totalCountedSources": 1,
+            "recommendation": "contextual_review",
+            "context": {
+              "before": "The lecture ",
+              "original": "explain",
+              "after": " how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "originalText": "The lecture explain how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+            },
+            "contextualDecision": "uncertain",
+            "validationMethod": "complex_or_conflicting_correction",
+            "contextualExplanation": "Complex or conflicting correction requires review."
+          },
+          {
+            "original": "explain",
+            "correction": "explain how",
+            "category": "grammar",
+            "offset": 12,
+            "endOffset": 19,
+            "sources": [
+              "qwen"
+            ],
+            "sourceCount": 1,
+            "agreement": "weak",
+            "categoryConflict": false,
+            "reportedCategories": [
+              "grammar"
+            ],
+            "complex": true,
+            "hasVerifiedSyntaxEvidence": false,
+            "grammarCategory": null,
+            "syntaxRules": [],
+            "evidence": [
+              {
+                "original": "explain",
+                "correction": "explain how",
+                "category": "grammar",
+                "source": "qwen",
+                "offset": 12,
+                "endOffset": 19,
+                "complex": true,
+                "explanation": "Use the base form of a verb after a modal verb such as can, should or must.",
+                "ruleId": null,
+                "grammarCategory": null,
+                "verified": false,
+                "subject": null,
+                "verbLemma": null,
+                "validationMethod": null
+              }
+            ],
+            "requiresReview": true,
+            "eligibleForAutomaticPenalty": false,
+            "affectsOriginalScore": false,
+            "isCorrect": null,
+            "correctionConflict": true,
+            "evidenceScore": 0,
+            "confidence": "low",
+            "confidenceReasons": [
+              "1 engine(s) support this correction.",
+              "An overlapping alternative correction exists.",
+              "Complex correction requires contextual review."
+            ],
+            "hasRuleEvidence": false,
+            "hasLanguageToolEvidence": false,
+            "hasSyntaxEvidence": false,
+            "supportingRules": [],
+            "countedSources": [
+              "qwen"
+            ],
+            "totalCountedSources": 1,
+            "recommendation": "contextual_review",
+            "context": {
+              "before": "The lecture ",
+              "original": "explain",
+              "after": " how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "originalText": "The lecture explain how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "correctedText": "The lecture explain how how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+            },
+            "contextualDecision": "uncertain",
+            "validationMethod": "complex_or_conflicting_correction",
+            "contextualExplanation": "Complex or conflicting correction requires review."
+          },
+          {
+            "original": "choose",
+            "correction": "should choose",
+            "category": "grammar",
+            "offset": 229,
+            "endOffset": 235,
+            "sources": [
+              "qwen"
+            ],
+            "sourceCount": 1,
+            "agreement": "weak",
+            "categoryConflict": false,
+            "reportedCategories": [
+              "grammar"
+            ],
+            "complex": true,
+            "hasVerifiedSyntaxEvidence": false,
+            "grammarCategory": null,
+            "syntaxRules": [],
+            "evidence": [
+              {
+                "original": "choose",
+                "correction": "should choose",
+                "category": "grammar",
+                "source": "qwen",
+                "offset": 229,
+                "endOffset": 235,
+                "complex": true,
+                "explanation": "Use the base form of a verb after a modal verb such as can, should or must.",
+                "ruleId": null,
+                "grammarCategory": null,
+                "verified": false,
+                "subject": null,
+                "verbLemma": null,
+                "validationMethod": null
+              }
+            ],
+            "requiresReview": true,
+            "eligibleForAutomaticPenalty": false,
+            "affectsOriginalScore": false,
+            "isCorrect": null,
+            "correctionConflict": false,
+            "evidenceScore": 0,
+            "confidence": "low",
+            "confidenceReasons": [
+              "1 engine(s) support this correction.",
+              "Complex correction requires contextual review."
+            ],
+            "hasRuleEvidence": false,
+            "hasLanguageToolEvidence": false,
+            "hasSyntaxEvidence": false,
+            "supportingRules": [],
+            "countedSources": [
+              "qwen"
+            ],
+            "totalCountedSources": 1,
+            "recommendation": "contextual_review",
+            "context": {
+              "before": "The lecture explain how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should ",
+              "original": "choose",
+              "after": " suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "originalText": "The lecture explain how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "correctedText": "The lecture explain how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+            },
+            "contextualDecision": "uncertain",
+            "validationMethod": "complex_or_conflicting_correction",
+            "contextualExplanation": "Complex or conflicting correction requires review."
+          }
+        ],
+        "validationCounts": {
+          "supported": 0,
+          "rejected": 0,
+          "uncertain": 3
+        },
+        "usage": {
+          "cloud": {
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          },
+          "local": {
+            "inputTokens": 774,
+            "outputTokens": 124,
+            "totalTokens": 898
+          },
+          "syntax": {
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "totalTokens": 0
+          },
+          "contextualLocal": {
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "totalTokens": 0
+          },
+          "contextualAIRequests": 0,
+          "contextualUsageIncomplete": false,
+          "paidAPIRequested": false,
+          "localUsageIncomplete": false,
+          "cloudUsageIncomplete": false
+        },
+        "performance": {
+          "totalExecutionTimeMs": 2483,
+          "nlpExecutionTimeMs": 204,
+          "spacyExecutionTimeMs": 199,
+          "qwenExecutionTimeMs": 2469,
+          "gptExecutionTimeMs": null,
+          "validationTimeMs": 3,
+          "confidenceTimeMs": 0,
+          "contextualValidationTimeMs": 0,
+          "scoringTimeMs": 0
+        },
+        "recovery": {
+          "contextualRecovered": false,
+          "contextualStatus": "completed",
+          "hasDegradedService": true,
+          "requiresReview": true
+        }
+      },
+      "executionTimeMs": 2484
+    },
+    {
+      "id": "SST-B03-01",
+      "category": "modal_verbs",
+      "topicId": "urban-trees",
+      "split": "development",
+      "wordCount": 54,
+      "expectedErrors": [
+        {
+          "original": "chooses",
+          "correction": "choose",
+          "acceptableCorrections": [
+            "choose"
+          ],
+          "category": "grammar",
+          "grammarCategory": "modal_verb",
+          "ruleId": "PTE_MODAL_001",
+          "offset": 230,
+          "endOffset": 237,
+          "teacherVerified": false
+        }
+      ],
+      "expectedScores": {
+        "content": 4,
+        "grammar": 1,
+        "vocabulary": 2,
+        "spelling": 2,
+        "form": 2,
+        "rawScore": 11,
+        "finalScore": 11,
+        "maximumScore": 12,
+        "zeroScoreReasons": []
+      },
+      "teacherVerified": false,
+      "success": true,
+      "status": "degraded",
+      "safetyPassed": true,
+      "actual": {
+        "engineVersion": "1.4.0",
+        "score": {
+          "rubricVersion": "1.0.0",
+          "questionType": "listening-sst",
+          "scores": {
+            "content": 4,
+            "grammar": 2,
+            "vocabulary": 2,
+            "spelling": 1,
+            "form": 2
+          },
+          "rawScore": 11,
+          "finalScore": 11,
+          "maximumScore": 12,
+          "percentage": 91.67,
+          "wordCount": 54,
+          "formFeedback": "Your summary meets the required word count.",
+          "zeroScoreReasons": [],
+          "isValid": true
+        },
+        "scoring": {
+          "success": true,
+          "engine": "Master Score Resolver",
+          "version": "1.1.0",
+          "questionType": "listening-sst",
+          "status": "provisional",
+          "resolution": {
+            "content": {
+              "criterion": "content",
+              "score": 4,
+              "qwenScore": 4,
+              "gptScore": null,
+              "method": "single_model_provisional",
+              "agreement": "single_model",
+              "partialSources": [
+                "qwen"
+              ],
+              "usesPartialResponse": true,
+              "totalErrorFlags": 0,
+              "highConfidenceErrors": 0,
+              "categoryConflicts": 0,
+              "supportedErrors": 0,
+              "consistency": {
+                "status": "no_warning",
+                "warnings": [],
+                "supportedErrors": 0,
+                "requiresReview": true,
+                "affectsOriginalScore": false
+              },
+              "reasons": [
+                "Only one valid model score is available.",
+                "Valid Qwen criterion retained from a partial response."
+              ],
+              "requiresReview": true
+            },
+            "grammar": {
+              "criterion": "grammar",
+              "score": 2,
+              "qwenScore": 2,
+              "gptScore": null,
+              "method": "single_model_provisional",
+              "agreement": "single_model",
+              "partialSources": [
+                "qwen"
+              ],
+              "usesPartialResponse": true,
+              "totalErrorFlags": 1,
+              "highConfidenceErrors": 1,
+              "categoryConflicts": 0,
+              "supportedErrors": 1,
+              "consistency": {
+                "status": "review_required",
+                "warnings": [
+                  {
+                    "code": "FULL_MARKS_WITH_SUPPORTED_ERRORS",
+                    "criterion": "grammar",
+                    "awardedScore": 2,
+                    "supportedErrors": 1,
+                    "severity": "warning",
+                    "message": "Full marks were awarded despite supported corrections. Review the criterion score."
+                  }
+                ],
+                "supportedErrors": 1,
+                "requiresReview": true,
+                "affectsOriginalScore": false
+              },
+              "reasons": [
+                "Only one valid model score is available.",
+                "Valid Qwen criterion retained from a partial response.",
+                "1 correction(s) have high evidence confidence.",
+                "Full marks were awarded despite supported corrections. Review the criterion score."
+              ],
+              "requiresReview": true
+            },
+            "vocabulary": {
+              "criterion": "vocabulary",
+              "score": 2,
+              "qwenScore": 2,
+              "gptScore": null,
+              "method": "single_model_provisional",
+              "agreement": "single_model",
+              "partialSources": [
+                "qwen"
+              ],
+              "usesPartialResponse": true,
+              "totalErrorFlags": 0,
+              "highConfidenceErrors": 0,
+              "categoryConflicts": 0,
+              "supportedErrors": 0,
+              "consistency": {
+                "status": "no_warning",
+                "warnings": [],
+                "supportedErrors": 0,
+                "requiresReview": true,
+                "affectsOriginalScore": false
+              },
+              "reasons": [
+                "Only one valid model score is available.",
+                "Valid Qwen criterion retained from a partial response."
+              ],
+              "requiresReview": true
+            },
+            "spelling": {
+              "criterion": "spelling",
+              "score": 1,
+              "qwenScore": 1,
+              "gptScore": null,
+              "method": "single_model_provisional",
+              "agreement": "single_model",
+              "partialSources": [
+                "qwen"
+              ],
+              "usesPartialResponse": true,
+              "totalErrorFlags": 0,
+              "highConfidenceErrors": 0,
+              "categoryConflicts": 0,
+              "supportedErrors": 0,
+              "consistency": {
+                "status": "review_required",
+                "warnings": [
+                  {
+                    "code": "DEDUCTION_WITHOUT_SUPPORTED_ERRORS",
+                    "criterion": "spelling",
+                    "awardedScore": 1,
+                    "supportedErrors": 0,
+                    "severity": "warning",
+                    "message": "Marks were deducted without supported correction evidence. Review the model's assessment."
+                  }
+                ],
+                "supportedErrors": 0,
+                "requiresReview": true,
+                "affectsOriginalScore": false
+              },
+              "reasons": [
+                "Only one valid model score is available.",
+                "Valid Qwen criterion retained from a partial response.",
+                "Marks were deducted without supported correction evidence. Review the model's assessment."
+              ],
+              "requiresReview": true
+            }
+          },
+          "unresolvedCriteria": [],
+          "partialCriteria": [
+            "content",
+            "grammar",
+            "vocabulary",
+            "spelling"
+          ],
+          "usesPartialResponse": true,
+          "scoreResult": {
+            "rubricVersion": "1.0.0",
+            "questionType": "listening-sst",
+            "scores": {
+              "content": 4,
+              "grammar": 2,
+              "vocabulary": 2,
+              "spelling": 1,
+              "form": 2
+            },
+            "rawScore": 11,
+            "finalScore": 11,
+            "maximumScore": 12,
+            "percentage": 91.67,
+            "wordCount": 54,
+            "formFeedback": "Your summary meets the required word count.",
+            "zeroScoreReasons": [],
+            "isValid": true
+          },
+          "consistency": {
+            "status": "review_required",
+            "totalWarnings": 2,
+            "inconsistentCriteria": [
+              "grammar",
+              "spelling"
+            ],
+            "warnings": [
+              {
+                "code": "FULL_MARKS_WITH_SUPPORTED_ERRORS",
+                "criterion": "grammar",
+                "awardedScore": 2,
+                "supportedErrors": 1,
+                "severity": "warning",
+                "message": "Full marks were awarded despite supported corrections. Review the criterion score."
+              },
+              {
+                "code": "DEDUCTION_WITHOUT_SUPPORTED_ERRORS",
+                "criterion": "spelling",
+                "awardedScore": 1,
+                "supportedErrors": 0,
+                "severity": "warning",
+                "message": "Marks were deducted without supported correction evidence. Review the model's assessment."
+              }
+            ],
+            "requiresReview": true,
+            "automaticAdjustmentsApplied": false,
+            "affectsOriginalScore": false
+          },
+          "confidenceCounts": {
+            "high": 1,
+            "medium": 0,
+            "low": 0
+          },
+          "executionTimeMs": 0,
+          "requiresReview": true,
+          "eligibleForProduction": false,
+          "affectsOriginalScore": false
+        },
+        "engineHealth": {
+          "requested": [
+            "nlp",
+            "spacy",
+            "qwen"
+          ],
+          "completed": [
+            "nlp",
+            "spacy"
+          ],
+          "failed": [],
+          "degraded": [
+            "qwen"
+          ]
+        },
+        "corrections": [
+          {
+            "original": "chooses",
+            "correction": "choose",
+            "category": "grammar",
+            "offset": 230,
+            "endOffset": 237,
+            "sources": [
+              "nlp",
+              "spacy",
+              "qwen"
+            ],
+            "sourceCount": 3,
+            "agreement": "strong",
+            "categoryConflict": false,
+            "reportedCategories": [
+              "grammar"
+            ],
+            "complex": false,
+            "hasVerifiedSyntaxEvidence": true,
+            "grammarCategory": "modal_verb",
+            "syntaxRules": [
+              "PTE_MODAL_001"
+            ],
+            "evidence": [
+              {
+                "original": "chooses",
+                "correction": "choose",
+                "category": "grammar",
+                "source": "nlp",
+                "offset": 230,
+                "endOffset": 237,
+                "complex": false,
+                "explanation": "The modal verb ‘should’ requires the verb’s base form.",
+                "ruleId": "MD_BASEFORM",
+                "grammarCategory": null,
+                "verified": false,
+                "subject": null,
+                "verbLemma": null,
+                "validationMethod": null
+              },
+              {
+                "original": "chooses",
+                "correction": "choose",
+                "category": "grammar",
+                "source": "spacy",
+                "offset": 230,
+                "endOffset": 237,
+                "complex": false,
+                "explanation": "The correction restores the required base verb form after a modal verb.",
+                "ruleId": "PTE_MODAL_001",
+                "grammarCategory": "modal_verb",
+                "verified": true,
+                "subject": "Councils",
+                "verbLemma": "choose",
+                "validationMethod": "contrastive_syntax"
+              },
+              {
+                "original": "chooses",
+                "correction": "choose",
+                "category": "grammar",
+                "source": "qwen",
+                "offset": 230,
+                "endOffset": 237,
+                "complex": false,
+                "explanation": "Use the base form of a verb after a modal verb such as can, should or must.",
+                "ruleId": null,
+                "grammarCategory": null,
+                "verified": false,
+                "subject": null,
+                "verbLemma": null,
+                "validationMethod": null
+              }
+            ],
+            "requiresReview": true,
+            "eligibleForAutomaticPenalty": false,
+            "affectsOriginalScore": false,
+            "isCorrect": null,
+            "correctionConflict": false,
+            "evidenceScore": 100,
+            "confidence": "high",
+            "confidenceReasons": [
+              "3 engine(s) support this correction.",
+              "Supported by a matching LanguageTool rule.",
+              "Supported by verified spaCy grammatical evidence."
+            ],
+            "hasRuleEvidence": true,
+            "hasLanguageToolEvidence": true,
+            "hasSyntaxEvidence": true,
+            "supportingRules": [
+              "MD_BASEFORM",
+              "PTE_MODAL_001"
+            ],
+            "countedSources": [
+              "nlp",
+              "spacy",
+              "qwen"
+            ],
+            "totalCountedSources": 3,
+            "recommendation": "prioritize_for_validation",
+            "context": {
+              "before": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should ",
+              "original": "chooses",
+              "after": " suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should chooses suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+            },
+            "contextualDecision": "supported",
+            "validationMethod": "rule_based",
+            "contextualExplanation": "A recognised grammar rule recommends this correction. The targeted issue is resolved without introducing new reported issues.",
+            "contextualEvidence": {
+              "grammar": {
+                "success": true,
+                "engine": "PTE Contrastive Grammar Engine",
+                "version": "1.1.0",
+                "original": "chooses",
+                "correction": "choose",
+                "decision": "supported",
+                "explanation": "A recognised grammar rule recommends this correction. The targeted issue is resolved without introducing new reported issues.",
+                "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should chooses suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalFlags": 1,
+                "correctedFlags": 0,
+                "matchingRules": [
+                  {
+                    "ruleId": "MD_BASEFORM",
+                    "message": "The modal verb ‘should’ requires the verb’s base form.",
+                    "offset": 230,
+                    "length": 7,
+                    "original": "chooses",
+                    "replacements": [
+                      "choose"
+                    ]
+                  }
+                ],
+                "targetResolved": true,
+                "remainingTargetFlags": [],
+                "unresolvedTargetRules": [],
+                "unchangedFlags": [],
+                "newFlags": [],
+                "totalUnchangedFlags": 0,
+                "totalNewFlags": 0,
+                "grammarCategory": "modal_verb",
+                "validationMethod": "targeted_rule_resolution",
+                "executionTimeMs": 109,
+                "requiresReview": true,
+                "eligibleForAutomaticPenalty": false,
+                "affectsOriginalScore": false
+              },
+              "syntax": {
+                "success": true,
+                "engine": "PTE Contrastive Syntax Engine",
+                "version": "1.1.0",
+                "provider": "spacy",
+                "original": "chooses",
+                "correction": "choose",
+                "decision": "supported",
+                "explanation": "The correction restores the required base verb form after a modal verb.",
+                "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should chooses suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalRule": {
+                  "ruleId": "PTE_MODAL_001",
+                  "category": "modal_verb",
+                  "subject": "Councils",
+                  "subjectLemma": "council",
+                  "subjectOffset": 214,
+                  "subjectNumber": [
+                    "Plur"
+                  ],
+                  "subjectPOS": "NOUN",
+                  "verb": "chooses",
+                  "verbLemma": "choose",
+                  "verbOffset": 230,
+                  "verbTag": "VBZ",
+                  "verbForm": [
+                    "Fin"
+                  ],
+                  "sentence": "Councils should chooses suitable species and maintain them carefully.",
+                  "sentenceOffset": 214,
+                  "sentenceEndOffset": 283,
+                  "decision": "possible_error",
+                  "explanation": "The modal verb 'should' requires the base verb form.",
+                  "requiresReview": true,
+                  "eligibleForAutomaticPenalty": false,
+                  "affectsOriginalScore": false,
+                  "modal": "should",
+                  "modalOffset": 223,
+                  "expectedVerbForm": "base_form"
+                },
+                "correctedRule": {
+                  "ruleId": "PTE_MODAL_001",
+                  "category": "modal_verb",
+                  "subject": "Councils",
+                  "subjectLemma": "council",
+                  "subjectOffset": 214,
+                  "subjectNumber": [
+                    "Plur"
+                  ],
+                  "subjectPOS": "NOUN",
+                  "verb": "choose",
+                  "verbLemma": "choose",
+                  "verbOffset": 230,
+                  "verbTag": "VB",
+                  "verbForm": [
+                    "Inf"
+                  ],
+                  "sentence": "Councils should choose suitable species and maintain them carefully.",
+                  "sentenceOffset": 214,
+                  "sentenceEndOffset": 282,
+                  "decision": "agreement",
+                  "explanation": "A modal verb is followed by the base form of the verb.",
+                  "requiresReview": true,
+                  "eligibleForAutomaticPenalty": false,
+                  "affectsOriginalScore": false,
+                  "modal": "should",
+                  "modalOffset": 223,
+                  "expectedVerbForm": "base_form"
+                },
+                "originalPossibleErrors": 1,
+                "correctedPossibleErrors": 0,
+                "grammarCategory": "modal_verb",
+                "ruleId": "PTE_MODAL_001",
+                "subjectVerified": true,
+                "verbLemmaVerified": true,
+                "newErrors": [],
+                "totalNewErrors": 0,
+                "validationMethod": "contrastive_syntax_verification",
+                "executionTimeMs": 83,
+                "paidAPIUsed": false,
+                "requiresReview": true,
+                "eligibleForAutomaticPenalty": false,
+                "affectsOriginalScore": false
+              },
+              "contextualAI": null
+            },
+            "aiSuggestedDecision": null,
+            "localAIUsed": false,
+            "localUsage": null,
+            "contextualExecutionTimeMs": 110
+          }
+        ],
+        "validationCounts": {
+          "supported": 1,
+          "rejected": 0,
+          "uncertain": 0
+        },
+        "usage": {
+          "cloud": {
+            "inputTokens": null,
+            "outputTokens": null,
+            "totalTokens": null
+          },
+          "local": {
+            "inputTokens": 774,
+            "outputTokens": 94,
+            "totalTokens": 868
+          },
+          "syntax": {
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "totalTokens": 0
+          },
+          "contextualLocal": {
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "totalTokens": 0
+          },
+          "contextualAIRequests": 0,
+          "contextualUsageIncomplete": false,
+          "paidAPIRequested": false,
+          "localUsageIncomplete": false,
+          "cloudUsageIncomplete": false
+        },
+        "performance": {
+          "totalExecutionTimeMs": 1943,
+          "nlpExecutionTimeMs": 146,
+          "spacyExecutionTimeMs": 137,
+          "qwenExecutionTimeMs": 1826,
+          "gptExecutionTimeMs": null,
+          "validationTimeMs": 0,
+          "confidenceTimeMs": 0,
+          "contextualValidationTimeMs": 110,
+          "scoringTimeMs": 0
+        },
+        "recovery": {
+          "contextualRecovered": false,
+          "contextualStatus": "completed",
+          "hasDegradedService": true,
+          "requiresReview": true
+        }
+      },
+      "executionTimeMs": 1943
+    }
+  ],
+  "summary": {
+    "requested": 3,
+    "attempted": 3,
+    "successful": 3,
+    "failed": 0,
+    "degraded": 3,
+    "reviewRequired": 0,
+    "scored": 3,
+    "safetyChecksPassed": 3,
+    "expectedCorrections": 2
+  },
+  "teacherVerified": false,
+  "paidAPIRequested": false,
+  "affectsOriginalScore": false,
+  "completedAt": "2026-12-17T21:22:45.190Z"
+}

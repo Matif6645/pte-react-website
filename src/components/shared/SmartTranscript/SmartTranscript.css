@@ -1,0 +1,133 @@
+.st-panel {
+  margin: 14px 0 20px;
+  padding: 20px;
+  border: 1px solid #ddd3fa;
+  border-radius: 16px;
+  background: #fff;
+  color: #202039;
+  font-family: inherit;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.st-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.st-header > i {
+  background: #7653e3;
+  color: white;
+  padding: 13px;
+  border-radius: 12px;
+}
+.st-header h3,
+.st-header p {
+  margin: 0;
+}
+.st-header p {
+  font-size: 13px;
+  color: #65647b;
+}
+.st-tabs,
+.st-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.st-tabs button {
+  font: inherit;
+  font-size: 13px;
+  padding: 8px 12px;
+  border: 1px solid #ded7ef;
+  border-radius: 9px;
+  background: white;
+  color: #4e4668;
+  cursor: pointer;
+}
+.st-tabs button[aria-pressed="true"] {
+  background: #7653e3;
+  color: white;
+  border-color: #7653e3;
+}
+.st-filters label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.st-filters input {
+  accent-color: #7653e3;
+}
+.st-panel .st-main {
+  background: #dcfce7;
+  color: #166534;
+}
+.st-panel .st-detail {
+  background: #dbeafe;
+  color: #1e40af;
+}
+.st-panel .st-signal {
+  background: #fef3c7;
+  color: #92400e;
+}
+.st-panel .st-vocab {
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+.st-transcript {
+  font-size: 15px;
+  line-height: 2.1;
+  white-space: pre-wrap;
+}
+.st-transcript span,
+.st-transcript mark {
+  border-radius: 3px;
+  padding: 2px 0;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.st-takeaway {
+  margin-top: 16px;
+  padding: 14px;
+  background: #f7f4ff;
+  border-left: 3px solid #7653e3;
+  border-radius: 8px;
+}
+.st-takeaway p,
+.st-words p {
+  margin: 4px 0;
+}
+.st-words {
+  display: grid;
+  gap: 10px;
+}
+.st-words article {
+  padding: 12px;
+  border: 1px solid #e9e1f8;
+  border-radius: 10px;
+}
+.st-words strong {
+  color: #7e22ce;
+}
+.st-note {
+  font-size: 13px;
+  color: #65647b;
+}
+.st-panel button:focus-visible,
+.st-panel input:focus-visible {
+  outline: 2px solid #7653e3;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .st-panel {
+    padding: 12px;
+  }
+  .st-tabs button {
+    flex: 1 1 40%;
+  }
+}

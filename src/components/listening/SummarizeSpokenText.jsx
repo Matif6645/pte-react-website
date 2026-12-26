@@ -1,94 +1,29 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { getMergedQuestions } from "../../admin/practiceQuestions";
-import { scoreListening } from "../../admin/aiScore.js";
+import { supabase } from "../../admin/supabaseClient.js";
+import { scoreListening, scoreSSTPreview } from "../../admin/aiScore.js";
 import { addSubmission, updateSubmission } from "../../admin/submissonStore.js";
 
 import PracticeShared from "../PracticeShared.jsx";
 import AiEvaluationResultSST from "./AiEvaluationResultSST";
+import AIEnglishTeacher from "./AIEnglishTeacher.jsx";
 
 import "../Reading/MultipleChoiceMultipleAnswer.css";
 import "../Reading/MultipleChoiceSingleAnswer.css";
 import "./ListeningMcqMultiple.css";
 
-const DEMO = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
+// ==========================================
+// HELPERS
+// ==========================================
 
-const CATS = [
-  "SCIENCE & TECHNOLOGY",
-  "HISTORY",
-  "BIOLOGY",
-  "MEDICAL SCIENCE",
-  "ENVIRONMENT",
-  "GEOGRAPHY",
-];
-
-const defaultQuestions = [
-  {
-    id: 601,
-    title: "RENEWABLE ENERGY",
-    difficulty: "Medium",
-    time: "01:00",
-    category: "SCIENCE & TECHNOLOGY",
-    audioUrl: DEMO,
-    questionText:
-      "You will hear a short lecture. Write a summary for a fellow student who was not present. You should write 50–70 words.",
-    transcript:
-      "Renewable energy is becoming increasingly important as countries look for ways to reduce pollution and address climate change. Unlike fossil fuels, renewable energy comes from natural sources such as sunlight, wind, and moving water. These sources can be replenished and generally produce fewer greenhouse gas emissions during electricity generation.Solar panels convert sunlight into electricity, while wind turbines use moving air to generate power. Hydroelectric systems produce electricity using flowing water. Although these technologies offer significant environmental benefits, they also present challenges. Solar and wind energy depend on weather conditions, which means electricity production can vary throughout the day.To address this problem, governments and energy companies are investing in battery storage and improved electricity networks. These developments help store excess energy and distribute electricity more efficiently. In the long term, renewable energy could reduce dependence on fossil fuels, create employment opportunities, and support a more sustainable economy.",
-  },
-  {
-    id: 602,
-    title: "SOLAR ENERGY",
-    difficulty: "Easy",
-    time: "00:50",
-    category: "SCIENCE & TECHNOLOGY",
-    audioUrl: DEMO,
-    questionText:
-      "You will hear a short lecture. Write a summary for a fellow student who was not present. You should write 50–70 words.",
-  },
-  {
-    id: 603,
-    title: "ROMAN ROADS",
-    difficulty: "Medium",
-    time: "00:55",
-    category: "HISTORY",
-    audioUrl: DEMO,
-    questionText:
-      "You will hear a short lecture. Write a summary for a fellow student who was not present. You should write 50–70 words.",
-  },
-  {
-    id: 604,
-    title: "CELL ENERGY",
-    difficulty: "Easy",
-    time: "00:48",
-    category: "BIOLOGY",
-    audioUrl: DEMO,
-    questionText:
-      "You will hear a short lecture. Write a summary for a fellow student who was not present. You should write 50–70 words.",
-  },
-  {
-    id: 605,
-    title: "OCEAN CURRENTS",
-    difficulty: "Hard",
-    time: "01:05",
-    category: "ENVIRONMENT",
-    audioUrl: DEMO,
-    questionText:
-      "You will hear a short lecture. Write a summary for a fellow student who was not present. You should write 50–70 words.",
-  },
-  {
-    id: 606,
-    title: "MAP READING",
-    difficulty: "Easy",
-    time: "00:45",
-    category: "GEOGRAPHY",
-    audioUrl: DEMO,
-    questionText:
-      "You will hear a short lecture. Write a summary for a fellow student who was not present. You should write 50–70 words.",
-  },
-];
+const ALL = "All Categories";
 
 const fmt = (s) => {
   const n = Number.isFinite(s) ? Math.max(0, Math.floor(s)) : 0;
-  return `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
+
+  return `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(
+    n % 60,
+  ).padStart(2, "0")}`;
 };
 
 function wordCount(text) {
@@ -98,104 +33,272 @@ function wordCount(text) {
     .filter(Boolean).length;
 }
 
+// ==========================================
+// MAIN COMPONENT
+// ==========================================
+
 function SummarizeSpokenText({ onBack, initialCategory }) {
   const audioRef = useRef(null);
-  const [questions, setQuestions] = useState(defaultQuestions);
-  const [cat, setCat] = useState(
-    CATS.includes(initialCategory) ? initialCategory : CATS[0],
-  );
+
+  const [questions, setQuestions] = useState([]);
+  const [cat, setCat] = useState(initialCategory || ALL);
+
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+
+  const [audioState, setAudioState] = useState({});
   const [idx, setIdx] = useState(0);
   const [search, setSearch] = useState("");
+
   const [typedMap, setTypedMap] = useState({});
   const [submittedMap, setSubmittedMap] = useState({});
+
   const [playing, setPlaying] = useState(false);
   const [t, setT] = useState(0);
   const [dur, setDur] = useState(0);
-  const [aiResult, setAiResult] = useState(null);
+
+  const [results, setResults] = useState({});
+  const [teacherResults, setTeacherResults] = useState({});
   const [aiLoading, setAiLoading] = useState(false);
-  const [aiError, setAiError] = useState("");
+  const [errors, setErrors] = useState({});
+
+  // ==========================================
+  // LOAD QUESTIONS FROM SUPABASE
+  // NO HARDCODED QUESTIONS
+  // ==========================================
 
   useEffect(() => {
     let cancelled = false;
-    getMergedQuestions("listening-sst", defaultQuestions).then((merged) => {
-      if (!cancelled) setQuestions(merged);
-    });
+
+    async function load() {
+      try {
+        const merged = await getMergedQuestions("listening-sst", []);
+
+        const normalized = merged
+          .map((row) => ({
+            ...row.payload,
+            ...row,
+
+            audioUrl:
+              row.audio_url || row.audioUrl || row.payload?.audioUrl || "",
+
+            questionText:
+              row.question_text ||
+              row.questionText ||
+              row.payload?.questionText ||
+              "",
+
+            transcript: row.transcript || row.payload?.transcript || "",
+
+            category: row.category || row.payload?.category || "Uncategorized",
+          }))
+          .filter((row) => row.audioUrl && row.transcript);
+
+        if (!cancelled) {
+          setQuestions(normalized);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setLoadError(err.message || "Could not load questions.");
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    }
+
+    load();
+
     return () => {
       cancelled = true;
     };
   }, []);
 
+  // ==========================================
+  // DYNAMIC CATEGORIES
+  // ==========================================
+
+  const categories = useMemo(
+    () => [ALL, ...new Set(questions.map((q) => q.category))],
+    [questions],
+  );
+
+  const selectedCategory = categories.includes(cat) ? cat : ALL;
+
   const counts = useMemo(() => {
-    const c = {};
-    CATS.forEach((x) => {
-      c[x] = questions.filter((q) => q.category === x).length;
+    const c = {
+      [ALL]: questions.length,
+    };
+
+    questions.forEach((q) => {
+      c[q.category] = (c[q.category] || 0) + 1;
     });
+
     return c;
   }, [questions]);
 
+  // ==========================================
+  // FILTER AND SEARCH QUESTIONS
+  // ==========================================
+
   const list = useMemo(() => {
     const term = search.trim().toLowerCase();
+
     return questions.filter(
       (q) =>
-        q.category === cat &&
+        (selectedCategory === ALL || q.category === selectedCategory) &&
         (!term ||
-          q.title.toLowerCase().includes(term) ||
+          String(q.title || "")
+            .toLowerCase()
+            .includes(term) ||
           String(q.id).includes(term)),
     );
-  }, [questions, cat, search]);
+  }, [questions, selectedCategory, search]);
 
   const total = list.length;
+
   const safe = total ? Math.min(idx, total - 1) : 0;
+
   const q = list[safe];
+
   const submitted = q ? !!submittedMap[q.id] : false;
+
   const typed = q ? typedMap[q.id] || "" : "";
+
   const count = wordCount(typed);
 
+  const aiResult = q ? results[q.id] : null;
+
+  const aiError = q ? errors[q.id] : "";
+
+  // ==========================================
+  // SUPABASE AUDIO STORAGE
+  // ==========================================
+
+  const audioPath = q?.audioUrl;
+
+  const audioSrc = audioState.path === audioPath ? audioState.url : undefined;
+
+  const audioError = audioState.path === audioPath ? audioState.error : "";
+
   useEffect(() => {
+    let cancelled = false;
+
     const a = audioRef.current;
-    if (!a) return;
-    a.pause();
-    a.currentTime = 0;
+
+    if (a) {
+      a.pause();
+    }
+
     setPlaying(false);
     setT(0);
     setDur(0);
-  }, [q?.id]);
+    setAudioState({});
+
+    async function resolveAudio() {
+      if (!audioPath) return;
+
+      try {
+        let url = audioPath;
+
+        // Generate a signed URL for private audio files
+        if (!/^https?:\/\//i.test(audioPath)) {
+          const { data, error } = await supabase.storage
+            .from("pte-audio")
+            .createSignedUrl(audioPath, 3600);
+
+          if (error) throw error;
+
+          url = data.signedUrl;
+        }
+
+        if (!cancelled) {
+          setAudioState({
+            path: audioPath,
+            url,
+          });
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setAudioState({
+            path: audioPath,
+            error: err.message || "Audio unavailable",
+          });
+        }
+      }
+    }
+
+    resolveAudio();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [q?.id, audioPath]);
+
+  // ==========================================
+  // AUDIO PLAY AND PAUSE
+  // ==========================================
 
   async function togglePlay() {
     const a = audioRef.current;
-    if (!a) return;
+
+    if (!a || !audioSrc) return;
+
     if (a.paused) {
       try {
         await a.play();
         setPlaying(true);
-      } catch {
+      } catch (err) {
         setPlaying(false);
+
+        setAudioState((p) => ({
+          ...p,
+          error: err.message || "Playback failed",
+        }));
       }
+
       return;
     }
+
     a.pause();
     setPlaying(false);
   }
 
+  // ==========================================
+  // AI SCORING
+  // ==========================================
+
   async function handleSubmit() {
-    if (!q || !typed.trim() || submitted || aiLoading) return;
+    if (!q || !typed.trim() || submitted || aiLoading) {
+      return;
+    }
 
     setAiLoading(true);
-    setAiError("");
-    setAiResult(null);
+    setTeacherResults(p => ({ ...p, [q.id]: null }));
 
-    const item = addSubmission({
-      type: "listening-sst",
-      questionId: q.id,
-      questionTitle: q.title,
-      difficulty: q.difficulty,
-      category: q.category,
-      prompt: q.questionText,
-      answerText: typed.trim(),
-      wordCount: count,
-    });
+    setErrors((p) => ({
+      ...p,
+      [q.id]: "",
+    }));
+
+    setResults((p) => ({
+      ...p,
+      [q.id]: null,
+    }));
 
     try {
+      const item = addSubmission({
+        type: "listening-sst",
+        questionId: q.id,
+        questionTitle: q.title,
+        difficulty: q.difficulty,
+        category: q.category,
+        prompt: q.questionText,
+        answerText: typed.trim(),
+        wordCount: count,
+      });
+
       const data = await scoreListening({
         type: "listening-sst",
         question: q.questionText,
@@ -203,20 +306,96 @@ function SummarizeSpokenText({ onBack, initialCategory }) {
         studentAnswer: typed.trim(),
       });
 
-      setAiResult(data);
+      setResults((p) => ({
+        ...p,
+        [q.id]: data,
+      }));
+
       updateSubmission(item.id, {
         status: "ai-scored",
         score: data.score,
         feedback: data.feedback,
         mistakes: data.mistakes,
       });
+
+      setSubmittedMap((p) => ({
+        ...p,
+        [q.id]: true,
+      }));
+
+      // Experimental AI teacher.
+      // Existing student scoring remains unchanged.
+
+      if (
+        import.meta.env.DEV &&
+        ["localhost", "127.0.0.1", "[::1]"].includes(
+          window.location.hostname
+        )
+      ) {
+
+        const answer = typed.trim();
+
+        setTeacherResults(p => ({
+          ...p,
+          [q.id]: {
+            loading: true,
+            answer,
+          },
+        }));
+
+        try {
+
+          const rawPoints = q.keyPoints ?? q.key_points;
+
+          const keyPoints = Array.isArray(rawPoints)
+            ? rawPoints.filter(
+                p =>
+                  typeof p === "string" &&
+                  p.trim() &&
+                  p.length <= 500
+              ).slice(0, 30)
+            : [];
+
+          const preview = await scoreSSTPreview({
+            studentAnswer: answer,
+            correctAnswer: q.transcript,
+            keyPoints,
+          });
+
+          setTeacherResults(p => ({
+            ...p,
+            [q.id]: {
+              data: preview,
+              answer,
+            },
+          }));
+
+        } catch {
+
+          setTeacherResults(p => ({
+            ...p,
+            [q.id]: {
+              error: "Local teacher feedback is unavailable. Your existing score is unchanged.",
+              answer,
+            },
+          }));
+
+        }
+      }
+
     } catch (err) {
-      setAiError(err.message || "AI scoring failed");
+      setErrors((p) => ({
+        ...p,
+        [q.id]: err.message || "AI scoring failed",
+      }));
     } finally {
       setAiLoading(false);
-      setSubmittedMap((p) => ({ ...p, [q.id]: true }));
     }
   }
+
+  // ==========================================
+  // RENDER COMPONENT
+  // ==========================================
 
   return (
     <PracticeShared
@@ -225,8 +404,8 @@ function SummarizeSpokenText({ onBack, initialCategory }) {
       title="Summarize Spoken Text"
       description="Listen to the recording and write a short summary (about 50–70 words). After submit, AI will score your answer."
       icon="fa-solid fa-headphones"
-      categories={CATS}
-      selectedCategory={cat}
+      categories={categories}
+      selectedCategory={selectedCategory}
       categoryCounts={counts}
       onCategoryChange={(c) => {
         setCat(c);
@@ -239,28 +418,54 @@ function SummarizeSpokenText({ onBack, initialCategory }) {
         setIdx(0);
       }}
       question={q}
-      questionNumber={safe + 1}
+      questionNumber={total ? safe + 1 : 0}
       totalQuestions={total}
       details={
         q
           ? [
-              { icon: "fa-regular fa-clock", text: q.time },
-              { icon: "fa-solid fa-align-left", text: "50–70 WORDS" },
-              { icon: "fa-solid fa-tag", text: q.category },
+              {
+                icon: "fa-regular fa-clock",
+                text: q.time,
+              },
+              {
+                icon: "fa-solid fa-align-left",
+                text: "50–70 WORDS",
+              },
+              {
+                icon: "fa-solid fa-tag",
+                text: q.category,
+              },
             ]
           : []
       }
       onBack={onBack}
       onReset={() => {
-        if (!q) return;
-        setTypedMap((p) => ({ ...p, [q.id]: "" }));
+        if (!q || aiLoading) return;
+        setTeacherResults(p => ({ ...p, [q.id]: null }));
+
+        setTypedMap((p) => ({
+          ...p,
+          [q.id]: "",
+        }));
+
         setSubmittedMap((p) => {
           const next = { ...p };
+
           delete next[q.id];
+
           return next;
         });
-        setAiResult(null);
-        setAiError("");
+
+        setResults((p) => ({
+          ...p,
+          [q.id]: null,
+        }));
+
+        setErrors((p) => ({
+          ...p,
+          [q.id]: "",
+        }));
+
         setAiLoading(false);
       }}
       resetDisabled={!q || aiLoading}
@@ -272,24 +477,52 @@ function SummarizeSpokenText({ onBack, initialCategory }) {
       previousDisabled={!safe}
       nextDisabled={safe >= total - 1}
     >
+      {/* LOADING STATE */}
+
+      {loading && <p>Loading SST questions...</p>}
+
+      {/* DATABASE ERROR */}
+
+      {loadError && <p role="alert">{loadError}</p>}
+
+      {/* NO QUESTIONS */}
+
+      {!loading && !loadError && !q && <p>No matching SST questions.</p>}
+
+      {/* QUESTION CONTENT */}
+
       {q && (
         <>
+          {/* AUDIO PLAYER */}
+
           <div className="listening_audio_player">
             <audio
               ref={audioRef}
-              src={q.audioUrl}
+              src={audioSrc}
+              key={q.id}
               preload="metadata"
+              onError={() => {
+                if (audioSrc) {
+                  setAudioState((p) => ({
+                    ...p,
+                    error: "Unable to play recording.",
+                  }));
+                }
+              }}
               onLoadedMetadata={(e) => setDur(e.currentTarget.duration || 0)}
               onTimeUpdate={(e) => setT(e.currentTarget.currentTime || 0)}
               onEnded={() => setPlaying(false)}
             />
+
             <button
               type="button"
               className="listening_play_btn"
               onClick={togglePlay}
+              disabled={!audioSrc}
             >
               <i className={`fa-solid ${playing ? "fa-pause" : "fa-play"}`} />
             </button>
+
             <div className="listening_audio_track">
               <input
                 type="range"
@@ -299,10 +532,15 @@ function SummarizeSpokenText({ onBack, initialCategory }) {
                 value={t}
                 onChange={(e) => {
                   const n = Number(e.target.value);
-                  if (audioRef.current) audioRef.current.currentTime = n;
+
+                  if (audioRef.current) {
+                    audioRef.current.currentTime = n;
+                  }
+
                   setT(n);
                 }}
               />
+
               <div className="listening_audio_time">
                 <span>{fmt(t)}</span>
                 <span>{fmt(dur)}</span>
@@ -310,11 +548,22 @@ function SummarizeSpokenText({ onBack, initialCategory }) {
             </div>
           </div>
 
+          {/* AUDIO ERROR */}
+
+          {audioError && <p role="alert">{audioError}</p>}
+
+          {!audioSrc && !audioError && <p>Loading recording...</p>}
+
+          {/* QUESTION INSTRUCTIONS */}
+
           <p className="mcq_question_text">{q.questionText}</p>
+
+          {/* STUDENT ANSWER */}
 
           <label className="sst_label" htmlFor={`sst-input-${q.id}`}>
             Write your summary
           </label>
+
           <textarea
             id={`sst-input-${q.id}`}
             className="sst_textarea"
@@ -323,21 +572,38 @@ function SummarizeSpokenText({ onBack, initialCategory }) {
             value={typed}
             disabled={submitted || aiLoading}
             onChange={(e) =>
-              setTypedMap((p) => ({ ...p, [q.id]: e.target.value }))
+              setTypedMap((p) => ({
+                ...p,
+                [q.id]: e.target.value,
+              }))
             }
           />
+
+          {/* WORD COUNTER */}
+
           <p className="sst_word_count">Word Count: {count}</p>
 
-          {/* Show loading while AI is scoring */}
+          {/* AI EVALUATION LOADING */}
+
           {aiLoading && (
             <p className="sst_submit_ok">AI is evaluating your answer...</p>
           )}
 
-          {/* Show error if AI scoring fails */}
+          {/* AI EVALUATION ERROR */}
+
           {aiError && <p className="sst_error">AI error: {aiError}</p>}
 
-          {/* Show new SST AI Evaluation Result */}
+          {/* AI EVALUATION RESULT */}
+
           {aiResult && <AiEvaluationResultSST result={aiResult} />}
+
+          {teacherResults[q.id] && (
+            <AIEnglishTeacher
+              key={q.id}
+              state={teacherResults[q.id]}
+              studentAnswer={typed}
+            />
+          )}
         </>
       )}
     </PracticeShared>

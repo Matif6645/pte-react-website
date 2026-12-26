@@ -11,6 +11,8 @@ import { SST_PROMPT, getSstResult } from "./sstPrompt.js";
 import { ESSAY_PROMPT, getEssayResult } from "./essayPrompt.js";
 import { registerSignupRoutes } from "./emailOtp.js";
 import { registerListeningRoutes } from "./listeningAI/listeningRoutes.js";
+import { registerAIRoutes } from "./ai/aiRoutes.js";
+import { registerSSTPreviewRoute } from "./ai/scoring/sstPreviewRoute.js";
 
 /* =====================================
    LOAD .env (always from this folder)
@@ -39,6 +41,15 @@ registerSignupRoutes(app);
 ===================================== */
 
 registerListeningRoutes(app);
+
+/* =====================================
+   CENTRAL AI ROUTES
+===================================== */
+
+registerAIRoutes(app);
+
+// Experimental SST AI Engine
+registerSSTPreviewRoute(app);
 
 /* =====================================
    READ ALOUD AUDIO UPLOAD CONFIGURATION
@@ -357,3 +368,4 @@ app.listen(3001, () => {
     );
   }
 });
+

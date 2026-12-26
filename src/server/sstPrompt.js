@@ -1,3 +1,5 @@
+import { countWords as sharedCountWords } from "../utils/wordCount.js";
+
 export const SST_PROMPT = `
 You are an AI evaluator for PTE Academic
 Summarize Spoken Text practice.
@@ -487,10 +489,7 @@ Return only the JSON object.
 // =====================================
 
 export function countWords(text) {
-  return String(text || "")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length;
+  return sharedCountWords(text);
 }
 
 // =====================================

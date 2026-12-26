@@ -1,0 +1,293 @@
+// ==========================================
+// PTE MASTER AI SCORING ENGINE
+// Version: 1.0.0
+// ==========================================
+
+import { evaluateSSTWithNLP } from "./sst/nlpEvaluator.js";
+
+import { evaluateSSTWithQwen } from "./sst/qwenEvaluator.js";
+
+import { evaluateSSTWithGPT } from "./sst/gptEvaluator.js";
+
+import { validateErrors } from "./errorValidator.js";
+
+import { evaluateConfidence } from "./confidenceEngine.js";
+
+import { resolveSSTScore } from "./scoreResolver.js";
+
+// ==========================================
+// 1. OPERATING MODES
+// ==========================================
+
+export const SCORING_MODES = Object.freeze({
+  local: Object.freeze(["nlp", "qwen"]),
+  cloud: Object.freeze(["nlp", "gpt"]),
+  full: Object.freeze(["nlp", "qwen", "gpt"]),
+});
+
+const EVALUATORS = {
+  nlp: evaluateSSTWithNLP,
+  qwen: evaluateSSTWithQwen,
+  gpt: evaluateSSTWithGPT,
+};
+
+// ==========================================
+// 2. SAFE ENGINE EXECUTION
+// ==========================================
+
+async function runEvaluator(name, input) {
+  const startedAt = Date.now();
+
+  try {
+    const evaluator = EVALUATORS[name];
+
+    const result = await evaluator(input);
+
+    return {
+      engine: name,
+
+      success: result?.success === true,
+
+      status: result?.status || "unknown",
+
+      result,
+
+      error: null,
+
+      executionTimeMs: Date.now() - startedAt,
+    };
+  } catch (error) {
+    return {
+      engine: name,
+
+      success: false,
+
+      status: "failed",
+
+      result: null,
+
+      // Avoid exposing credentials or
+      // sensitive provider error details.
+
+      error: {
+        code: "EVALUATOR_FAILED",
+        message: `${name} evaluation failed.`,
+        providerStatus: error?.status || null,
+      },
+
+      executionTimeMs: Date.now() - startedAt,
+    };
+  }
+}
+
+// ==========================================
+// 3. TOKEN USAGE
+// ==========================================
+
+function getTokenUsage(result) {
+  return {
+    inputTokens: result?.usage?.inputTokens ?? null,
+
+    outputTokens: result?.usage?.outputTokens ?? null,
+
+    totalTokens: result?.usage?.totalTokens ?? null,
+  };
+}
+
+// ==========================================
+// 4. MASTER SST EVALUATION
+// ==========================================
+
+export async function evaluateMasterSST({
+  studentAnswer = "",
+  referenceText = "",
+  keyPoints = [],
+  mode = "full",
+} = {}) {
+  const startedAt = Date.now();
+
+  const answer = String(studentAnswer ?? "").trim();
+
+  const reference = String(referenceText ?? "").trim();
+
+  // Validate input
+
+  if (!answer) {
+    throw new Error("Student answer is required.");
+  }
+
+  if (!reference) {
+    throw new Error("Reference transcript is required.");
+  }
+
+  if (!Object.prototype.hasOwnProperty.call(SCORING_MODES, mode)) {
+    throw new Error(`Invalid scoring mode: ${mode}`);
+  }
+
+  const input = {
+    studentAnswer: answer,
+
+    referenceText: reference,
+
+    keyPoints: Array.isArray(keyPoints) ? keyPoints : [],
+  };
+
+  const selectedEngines = SCORING_MODES[mode];
+
+  // ==========================================
+  // 5. RUN SELECTED ENGINES CONCURRENTLY
+  // ==========================================
+
+  const evaluations = await Promise.all(
+    selectedEngines.map((name) => runEvaluator(name, input)),
+  );
+
+  const engines = {
+    nlp: null,
+    qwen: null,
+    gpt: null,
+  };
+
+  for (const evaluation of evaluations) {
+    engines[evaluation.engine] = evaluation;
+  }
+
+  const nlpResult = engines.nlp?.success ? engines.nlp.result : null;
+
+  const qwenResult = engines.qwen?.success ? engines.qwen.result : null;
+
+  const gptResult = engines.gpt?.success ? engines.gpt.result : null;
+
+  // ==========================================
+  // 6. VALIDATE CORRECTIONS
+  // ==========================================
+
+  const validation = validateErrors({
+    studentAnswer: answer,
+    nlpResult,
+    qwenResult,
+    gptResult,
+  });
+
+  // ==========================================
+  // 7. EVALUATE CONFIDENCE
+  // ==========================================
+
+  const confidence = evaluateConfidence(validation);
+
+  // ==========================================
+  // 8. RESOLVE SCORES
+  // ==========================================
+
+  const scoring = resolveSSTScore({
+    studentAnswer: answer,
+    qwenResult,
+    gptResult,
+    confidenceResult: confidence,
+  });
+
+  // ==========================================
+  // 9. ENGINE HEALTH
+  // ==========================================
+
+  const completedEngines = evaluations.filter(
+    (item) => item.success && item.status === "completed",
+  );
+
+  const failedEngines = evaluations.filter((item) => !item.success);
+
+  const degradedEngines = evaluations.filter(
+    (item) => item.success && item.status !== "completed",
+  );
+
+  const hasDegradedService =
+    failedEngines.length > 0 || degradedEngines.length > 0;
+
+  let status = "provisional";
+
+  if (!scoring.scoreResult) {
+    status = "review_required";
+  } else if (hasDegradedService) {
+    status = "degraded";
+  }
+
+  // ==========================================
+  // 10. FINAL MASTER REPORT
+  // ==========================================
+
+  return {
+    success: completedEngines.length > 0,
+
+    engine: "PTE Master AI Engine",
+
+    version: "1.0.0",
+
+    questionType: "listening-sst",
+
+    mode,
+
+    status,
+
+    engineHealth: {
+      requested: selectedEngines,
+
+      completed: completedEngines.map((item) => item.engine),
+
+      failed: failedEngines.map((item) => item.engine),
+
+      degraded: degradedEngines.map((item) => item.engine),
+    },
+
+    score: scoring.scoreResult,
+
+    scoring,
+
+    errorAnalysis: {
+      totalEngineFlags: validation.totalEngineFlags,
+
+      totalUniqueCorrections: validation.totalUniqueCorrections,
+
+      duplicatesMerged: validation.duplicatesMerged,
+
+      categoryConflicts: validation.categoryConflicts,
+
+      correctionConflicts: validation.correctionConflicts,
+
+      confidenceCounts: confidence.confidenceCounts,
+
+      results: confidence.results,
+    },
+
+    usage: {
+      cloud: getTokenUsage(gptResult),
+
+      local: getTokenUsage(qwenResult),
+
+      paidAPIRequested: selectedEngines.includes("gpt"),
+    },
+
+    performance: {
+      totalExecutionTimeMs: Date.now() - startedAt,
+
+      nlpExecutionTimeMs: engines.nlp?.executionTimeMs ?? null,
+
+      qwenExecutionTimeMs: engines.qwen?.executionTimeMs ?? null,
+
+      gptExecutionTimeMs: engines.gpt?.executionTimeMs ?? null,
+
+      validationTimeMs: validation.executionTimeMs,
+
+      confidenceTimeMs: confidence.executionTimeMs,
+
+      scoringTimeMs: scoring.executionTimeMs,
+    },
+
+    engines,
+
+    requiresReview: true,
+
+    eligibleForProduction: false,
+
+    affectsOriginalScore: false,
+  };
+}

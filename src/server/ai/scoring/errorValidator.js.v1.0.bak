@@ -1,0 +1,326 @@
+// ==========================================
+// MASTER AI ERROR VALIDATOR
+// Version: 1.0.0
+// ==========================================
+
+const VALID_CATEGORIES = ["grammar", "spelling", "vocabulary", "punctuation"];
+
+const CATEGORY_PRIORITY = ["spelling", "grammar", "vocabulary", "punctuation"];
+
+// ==========================================
+// 1. TOKENIZE TEXT
+// ==========================================
+
+function tokenize(text) {
+  return Array.from(
+    text.matchAll(/[\p{L}\p{N}]+(?:['’\-][\p{L}\p{N}]+)*|[^\s]/gu),
+    (match) => ({
+      value: match[0],
+      offset: match.index,
+    }),
+  );
+}
+
+// ==========================================
+// 2. EXTRACT INDIVIDUAL CORRECTIONS
+// ==========================================
+
+function extractChanges(original, correction) {
+  const before = tokenize(original);
+  const after = tokenize(correction);
+
+  // Unequal token counts require more advanced
+  // alignment. Preserve them for manual review.
+
+  if (before.length !== after.length) {
+    return [
+      {
+        original,
+        correction,
+        relativeOffset: 0,
+        complex: true,
+      },
+    ];
+  }
+
+  const changes = [];
+
+  for (let i = 0; i < before.length; i++) {
+    if (before[i].value !== after[i].value) {
+      changes.push({
+        original: before[i].value,
+        correction: after[i].value,
+        relativeOffset: before[i].offset,
+        complex: false,
+      });
+    }
+  }
+
+  return changes;
+}
+
+// ==========================================
+// 3. NORMALIZE ENGINE ERRORS
+// ==========================================
+
+function normalizeErrors(errors, source, text) {
+  if (!Array.isArray(errors)) return [];
+
+  const normalized = [];
+
+  for (const error of errors) {
+    if (!error) continue;
+
+    const original = error.original ?? error.studentAnswer;
+
+    const correction = error.correction ?? error.correctAnswer;
+
+    const category = error.category;
+
+    if (
+      typeof original !== "string" ||
+      typeof correction !== "string" ||
+      !original.trim() ||
+      !correction.trim() ||
+      original === correction ||
+      !VALID_CATEGORIES.includes(category)
+    ) {
+      continue;
+    }
+
+    // Locate the reported error in the answer.
+
+    let offset = -1;
+
+    if (
+      Number.isInteger(error.offset) &&
+      error.offset >= 0 &&
+      text.slice(error.offset, error.offset + original.length) === original
+    ) {
+      offset = error.offset;
+    } else {
+      offset = text.indexOf(original);
+
+      // Do not guess which occurrence is intended.
+      if (offset >= 0 && text.indexOf(original, offset + 1) >= 0) {
+        continue;
+      }
+    }
+
+    if (offset < 0) continue;
+
+    const changes = extractChanges(original, correction);
+
+    for (const change of changes) {
+      const start = offset + change.relativeOffset;
+
+      normalized.push({
+        original: change.original,
+        correction: change.correction,
+        category,
+        source,
+        offset: start,
+        endOffset: start + change.original.length,
+        complex: change.complex,
+        explanation: error.explanation || error.message || "",
+        ruleId: error.ruleId || null,
+      });
+    }
+  }
+
+  return normalized;
+}
+
+// ==========================================
+// 4. RESOLVE ERROR CATEGORY
+// ==========================================
+
+function resolveCategory(evidence) {
+  const votes = {};
+
+  for (const item of evidence) {
+    if (!votes[item.category]) {
+      votes[item.category] = new Set();
+    }
+
+    votes[item.category].add(item.source);
+  }
+
+  const categories = Object.keys(votes);
+
+  // Prefer explicit LanguageTool rule evidence
+  // when resolving a category conflict.
+
+  const ruleEvidence = evidence.find(
+    (item) =>
+      item.source === "nlp" &&
+      item.ruleId &&
+      ["grammar", "spelling"].includes(item.category),
+  );
+
+  if (ruleEvidence) {
+    return ruleEvidence.category;
+  }
+
+  return categories.sort((a, b) => {
+    const difference = votes[b].size - votes[a].size;
+
+    if (difference !== 0) {
+      return difference;
+    }
+
+    return CATEGORY_PRIORITY.indexOf(a) - CATEGORY_PRIORITY.indexOf(b);
+  })[0];
+}
+
+// ==========================================
+// 5. MEASURE ENGINE AGREEMENT
+// ==========================================
+
+function getAgreement(sourceCount) {
+  if (sourceCount >= 3) return "strong";
+  if (sourceCount === 2) return "moderate";
+  return "weak";
+}
+
+// ==========================================
+// 6. MASTER VALIDATION FUNCTION
+// ==========================================
+
+export function validateErrors({
+  studentAnswer = "",
+  nlpResult = null,
+  qwenResult = null,
+  gptResult = null,
+} = {}) {
+  const startedAt = Date.now();
+
+  const text = String(studentAnswer ?? "").trim();
+
+  if (!text) {
+    throw new Error("Student answer is required.");
+  }
+
+  const allErrors = [
+    ...normalizeErrors(nlpResult?.results, "nlp", text),
+
+    ...normalizeErrors(qwenResult?.errors, "qwen", text),
+
+    ...normalizeErrors(gptResult?.errors, "gpt", text),
+  ];
+
+  const grouped = new Map();
+
+  // Group the same correction at the same
+  // location, regardless of reported category.
+
+  for (const error of allErrors) {
+    const key = JSON.stringify([
+      error.offset,
+      error.endOffset,
+      error.original,
+      error.correction,
+    ]);
+
+    if (!grouped.has(key)) {
+      grouped.set(key, []);
+    }
+
+    grouped.get(key).push(error);
+  }
+
+  const results = [];
+
+  for (const evidence of grouped.values()) {
+    const first = evidence[0];
+
+    const sources = [...new Set(evidence.map((item) => item.source))];
+
+    const categories = [...new Set(evidence.map((item) => item.category))];
+
+    const category = resolveCategory(evidence);
+
+    results.push({
+      original: first.original,
+
+      correction: first.correction,
+
+      category,
+
+      offset: first.offset,
+
+      endOffset: first.endOffset,
+
+      sources,
+
+      sourceCount: sources.length,
+
+      agreement: getAgreement(sources.length),
+
+      categoryConflict: categories.length > 1,
+
+      reportedCategories: categories,
+
+      complex: evidence.some((item) => item.complex),
+
+      evidence,
+
+      requiresReview: true,
+
+      isCorrect: null,
+    });
+  }
+
+  // Identify overlapping alternative corrections.
+
+  for (const result of results) {
+    result.correctionConflict = results.some(
+      (other) =>
+        other !== result &&
+        result.offset < other.endOffset &&
+        other.offset < result.endOffset,
+    );
+  }
+
+  results.sort((a, b) => a.offset - b.offset);
+
+  const counts = {
+    grammar: 0,
+    spelling: 0,
+    vocabulary: 0,
+    punctuation: 0,
+  };
+
+  for (const result of results) {
+    counts[result.category]++;
+  }
+
+  return {
+    success: true,
+
+    engine: "Master Error Validator",
+
+    version: "1.0.0",
+
+    totalEngineFlags: allErrors.length,
+
+    totalUniqueCorrections: results.length,
+
+    duplicatesMerged: allErrors.length - results.length,
+
+    categoryConflicts: results.filter((item) => item.categoryConflict).length,
+
+    correctionConflicts: results.filter((item) => item.correctionConflict)
+      .length,
+
+    counts,
+
+    results,
+
+    executionTimeMs: Date.now() - startedAt,
+
+    requiresValidation: true,
+
+    affectsOriginalScore: false,
+  };
+}

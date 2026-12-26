@@ -5,27 +5,64 @@ import "./CategorySelect.css";
 
 // =========================================
 // SHARED CATEGORY & QUESTION SET SELECTOR
-// Reusable across all PTE practice pages.
-// The parent controls the selected category.
-//
-// Supports:
-// 1. Font Awesome class strings
-// 2. Lucide React icon components
-// 3. Default category icon
 // =========================================
+
+// =========================================
+// CATEGORY COLOUR MAPPING
+// =========================================
+
+const CATEGORY_COLORS = {
+  ALL: "#7653e3",
+  "ALL CATEGORIES": "#7653e3",
+  SCIENCE: "#2563eb",
+  "SCIENCE & TECHNOLOGY": "#2563eb",
+  EDUCATION: "#9333ea",
+  BUSINESS: "#b45309",
+  MEDICAL: "#dc2626",
+  "MEDICAL SCIENCE": "#dc2626",
+  MEDICINE: "#dc2626",
+  HEALTH: "#dc2626",
+  SOCIETY: "#0891b2",
+  SOCIOLOGY: "#0891b2",
+  ENVIRONMENT: "#16a34a",
+  ARTS: "#db2777",
+  ART: "#db2777",
+  TECHNOLOGY: "#0284c7",
+  HISTORY: "#92400e",
+  BIOLOGY: "#059669",
+  PSYCHOLOGY: "#7c3aed",
+  ECONOMICS: "#15803d",
+  ECONOMY: "#15803d",
+  CULTURE: "#ea580c",
+  LANGUAGE: "#4f46e5",
+  LANGUAGES: "#4f46e5",
+  ANIMALS: "#65a30d",
+  GEOGRAPHY: "#0d9488",
+  LITERATURE: "#be185d",
+  PHYSICS: "#2563eb",
+  CHEMISTRY: "#7c3aed",
+  AGRICULTURE: "#4d7c0f",
+  POLITICS: "#475569",
+  LAW: "#334155",
+  MUSIC: "#c026d3",
+  NATURE: "#16a34a",
+};
+
+function getCategoryColor(value) {
+  const normalized = String(value || "")
+    .trim()
+    .replace(/\s+/g, " ")
+    .toUpperCase();
+
+  return CATEGORY_COLORS[normalized] || "#7653e3";
+}
 
 // =========================================
 // CATEGORY ICON COMPONENT
-//
-// Font Awesome icons are CSS class strings.
-// Lucide icons are React components.
-//
-// This helper supports both without causing
-// React InvalidCharacterError.
+// Supports Font Awesome and Lucide React.
 // =========================================
 
 function CategoryIcon({ icon, size = 19, className = "" }) {
-  // Font Awesome icon passed as a string
   if (typeof icon === "string") {
     return (
       <i
@@ -44,10 +81,29 @@ function CategoryIcon({ icon, size = 19, className = "" }) {
     );
   }
 
-  // Lucide React icon component
   const Icon = icon || Layers3;
 
   return <Icon size={size} className={className} aria-hidden="true" />;
+}
+
+// =========================================
+// COLOURED CATEGORY ICON
+// =========================================
+
+function ColoredCategoryIcon({ category }) {
+  const color = getCategoryColor(category?.value);
+
+  return (
+    <span
+      className="pte-category-icon"
+      style={{
+        "--category-color": color,
+        "--category-background": `${color}15`,
+      }}
+    >
+      <CategoryIcon icon={category?.icon || Layers3} size={18} />
+    </span>
+  );
 }
 
 // =========================================
@@ -85,9 +141,8 @@ export default function CategorySelect({
   // =========================================
   // PREPARE CATEGORY OPTIONS
   //
-  // Supports category strings or objects.
-  // Preserves custom icons supplied by
-  // PracticeShared.jsx.
+  // Shared category icons have priority.
+  // Preserve database values and counts.
   // =========================================
 
   const options = enrichCategories(
@@ -100,23 +155,7 @@ export default function CategorySelect({
         count: categoryCounts[item.value] ?? item.count ?? null,
       };
     }),
-  ).map((item) => {
-    // Preserve the icon supplied by the parent.
-    const original = categories.find((category) => {
-      const categoryValue =
-        typeof category === "string" ? category : category.value;
-
-      return categoryValue === item.value;
-    });
-
-    const customIcon =
-      typeof original === "object" && original !== null ? original.icon : null;
-
-    return {
-      ...item,
-      icon: customIcon || item.icon || Layers3,
-    };
-  });
+  );
 
   // =========================================
   // CURRENT SELECTED CATEGORY
@@ -136,10 +175,6 @@ export default function CategorySelect({
 
   // =========================================
   // CLOSE DROPDOWN
-  //
-  // Close when:
-  // - User clicks outside
-  // - User presses Escape
   // =========================================
 
   useEffect(() => {
@@ -181,9 +216,6 @@ export default function CategorySelect({
 
   // =========================================
   // SELECT CATEGORY
-  //
-  // Preserve existing filtering.
-  // Close dropdown after selection.
   // =========================================
 
   function choose(category) {
@@ -219,9 +251,7 @@ export default function CategorySelect({
 
   return (
     <div className={`pte-category-select ${className}`} ref={rootRef}>
-      {/* =========================================
-          CATEGORY SELECT BUTTON
-      ========================================= */}
+      {/* CATEGORY SELECT BUTTON */}
 
       <button
         ref={triggerRef}
@@ -236,17 +266,11 @@ export default function CategorySelect({
           setSearch("");
         }}
       >
-        {/* SELECTED CATEGORY ICON AND LABEL */}
-
         <span className="pte-category-trigger-label">
-          <span className="pte-category-icon">
-            <CategoryIcon icon={selected?.icon || Layers3} size={17} />
-          </span>
+          <ColoredCategoryIcon category={selected} />
 
           <span>{getDisplayLabel(selected)}</span>
         </span>
-
-        {/* DROPDOWN ARROW */}
 
         <ChevronDown
           className={open ? "is-rotated" : ""}
@@ -255,15 +279,11 @@ export default function CategorySelect({
         />
       </button>
 
-      {/* =========================================
-          DROPDOWN MENU
-      ========================================= */}
+      {/* DROPDOWN MENU */}
 
       {open && (
         <div className="pte-category-menu" id={listId}>
-          {/* =========================================
-              CATEGORY SEARCH
-          ========================================= */}
+          {/* CATEGORY SEARCH */}
 
           {showSearch && (
             <label className="pte-category-search">
@@ -279,9 +299,7 @@ export default function CategorySelect({
             </label>
           )}
 
-          {/* =========================================
-              CATEGORY OPTIONS LIST
-          ========================================= */}
+          {/* CATEGORY OPTIONS LIST */}
 
           <div className="pte-category-options">
             {visibleOptions.length ? (
@@ -298,17 +316,11 @@ export default function CategorySelect({
                     onClick={() => choose(category)}
                     aria-pressed={isSelected}
                   >
-                    {/* CATEGORY ICON AND NAME */}
-
                     <span className="pte-category-option-name">
-                      <span className="pte-category-icon">
-                        <CategoryIcon icon={category.icon} size={17} />
-                      </span>
+                      <ColoredCategoryIcon category={category} />
 
                       <span>{getDisplayLabel(category)}</span>
                     </span>
-
-                    {/* SELECTED CATEGORY CHECK */}
 
                     <span className="pte-category-option-end">
                       {isSelected && <Check size={16} aria-hidden="true" />}

@@ -1,3 +1,5 @@
+import { countWords as sharedCountWords } from "../utils/wordCount.js";
+
 
 export const ESSAY_PROMPT = `
 You are a PTE Academic Write Essay practice evaluator.
@@ -192,10 +194,7 @@ Return only the JSON object.
 // 2. COUNT ESSAY WORDS
 
 export function countEssayWords(text) {
-  return String(text || "")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length;
+  return sharedCountWords(text);
 }
 
 

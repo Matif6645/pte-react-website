@@ -1,0 +1,144 @@
+/* Scoped to the homepage visa requirements section. */
+.pte-vr { --vr-ink:#243047; --vr-muted:#526079; --vr-purple:#5630ba; }
+.pte-vr .pte-vr__panel {
+  padding: clamp(17px, 3vw, 33px);
+  border:1px solid #e5dff1; border-radius:22px;
+  background: radial-gradient(ellipse at 70% -10%, #e7ddff 0%, transparent 55%), #faf8fe;
+  box-shadow:0 10px 28px #40246f0b;
+}
+.pte-vr .pte-vr__header {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:start; gap:17px; margin-bottom:26px;
+}
+.pte-vr .pte-vr__brand-icon {
+  display:grid; place-items:center; width:62px; height:62px;
+  background:linear-gradient(145deg,#46208f,#6b42ce); color:#fff;
+  font-size:1.65rem; border-radius:17px; box-shadow:0 6px 16px #5628a82b;
+}
+.pte-vr .pte-vr__intro h2 {
+  color:var(--vr-ink); font-size:clamp(1.55rem,3.1vw,2.65rem);
+  line-height:1.15; font-weight:850; letter-spacing:-.035em; margin:0;
+}
+.pte-vr .pte-vr__intro h2 span {
+  color:#6f43ce; display:block;
+}
+.pte-vr .pte-vr__intro p {
+  font-size:.96rem; line-height:1.5; color:var(--vr-muted); margin:12px 0 0;
+  max-width:650px;
+}
+.pte-vr .pte-vr__effective {
+  display:flex; align-items:center; gap:9px; border:1px solid #e1d6f7;
+  background:#fff8; border-radius:12px; padding:11px 13px;
+  color:var(--vr-purple); font-size:.87rem; line-height:1.3; white-space:nowrap;
+}
+.pte-vr .pte-vr__effective div { display:flex; flex-direction:column; gap:3px; }
+.pte-vr .pte-vr__effective span { color:var(--vr-muted); font-size:.76rem; }
+.pte-vr .pte-vr__effective strong { font-weight:800; }
+.pte-vr .pte-vr__desktop {
+  border:1px solid #e3daee; border-radius:15px; overflow:hidden;
+  box-shadow:0 5px 12px #4d32830b; background:#fff;
+}
+.pte-vr table { width:100%; border-collapse:collapse; table-layout:fixed; margin:0; }
+.pte-vr thead { background:linear-gradient(120deg,#382078,#4a269d); }
+.pte-vr thead th {
+  padding:12px 8px; border:1px solid #ffffff20; color:#fff;
+  font-size:.85rem; font-weight:750; text-align:center; vertical-align:middle;
+}
+.pte-vr thead tr:first-child th:first-child { width:23%; }
+.pte-vr thead tr:first-child th:last-child { width:21%; }
+.pte-vr thead th i { margin-right:4px; }
+.pte-vr--superior { --row-bg:#f1eafd; --row-ink:#5724aa; --row-soft:#e4d6fa; }
+.pte-vr--proficient { --row-bg:#f0fbf5; --row-ink:#167247; --row-soft:#d3f2de; }
+.pte-vr--competent { --row-bg:#eef5ff; --row-ink:#1455a8; --row-soft:#d9e9fc; }
+.pte-vr--vocational { --row-bg:#fff8eb; --row-ink:#915600; --row-soft:#f9e7c3; }
+.pte-vr .pte-vr__row { color:var(--row-ink); background:var(--row-bg); }
+.pte-vr tbody th, .pte-vr tbody td {
+  padding:17px 10px; border:1px solid #e9e4f0;
+  text-align:center; vertical-align:middle;
+}
+.pte-vr tbody th { font-weight:750; }
+.pte-vr tbody td { font-size:1.06rem; font-weight:800; font-variant-numeric:tabular-nums; }
+.pte-vr .pte-vr__level {
+  display:flex; align-items:center; gap:10px; color:var(--row-ink);
+  font-weight:800; font-size:.91rem; line-height:1.25; text-align:left;
+}
+.pte-vr .pte-vr__level:hover span:last-child { text-decoration:underline; text-underline-offset:3px; }
+.pte-vr .pte-vr__level-icon {
+  display:grid; place-items:center; flex:0 0 38px; height:38px;
+  border-radius:50%; color:var(--row-ink); background:var(--row-soft); font-size:1.06rem;
+}
+.pte-vr .pte-vr__points {
+  display:inline-block; padding:7px 12px; border-radius:999px;
+  background:var(--row-soft); color:var(--row-ink);
+  font-size:.84rem; font-weight:800; text-align:center; line-height:1.3;
+}
+.pte-vr .pte-vr__mobile { display:none; }
+.pte-vr .pte-vr__important {
+  display:flex; align-items:center; gap:13px; margin-top:17px; padding:15px 17px;
+  background:#f1ecfc; color:#492980; border-radius:12px;
+}
+.pte-vr .pte-vr__important > i { font-size:1.2rem; flex:none; }
+.pte-vr .pte-vr__important > div:nth-child(2) { flex:1; min-width:0; }
+.pte-vr .pte-vr__important strong { font-size:.9rem; font-weight:800; color:#34234f; }
+.pte-vr .pte-vr__important p { font-size:.82rem; line-height:1.45; color:#4c465b; margin:3px 0 0; }
+.pte-vr .pte-vr__skill-icons { display:flex; gap:7px; flex:none; }
+.pte-vr .pte-vr__skill-icons span {
+  width:34px; height:34px; display:grid; place-items:center;
+  border-radius:50%; color:#fff; font-size:.92rem;
+}
+.pte-vr .pte-vr__source {
+  display:flex; align-items:center; flex-wrap:wrap; gap:12px;
+  padding:15px 16px; background:#fff; border:1px solid #e8e3f0;
+  border-radius:12px; margin-top:12px;
+}
+.pte-vr .pte-vr__source-icon {
+  display:grid; place-items:center; width:40px; height:40px; border-radius:50%;
+  color:#167247; background:#d9f4e4; font-size:1.1rem; flex:none;
+}
+.pte-vr .pte-vr__source-text { flex:1; min-width:200px; color:var(--vr-ink); }
+.pte-vr .pte-vr__source-text strong { font-weight:800; font-size:.9rem; }
+.pte-vr .pte-vr__source-text p { font-size:.82rem; color:var(--vr-muted); line-height:1.4; margin:2px 0 3px; }
+.pte-vr .pte-vr__source-text a { font-size:.82rem; font-weight:700; color:var(--vr-purple); text-decoration:underline; }
+.pte-vr .pte-vr__official {
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  min-height:45px; padding:10px 16px; border:1px solid #cdbbef;
+  border-radius:9px; color:var(--vr-purple); background:#fff;
+  font-weight:800; font-size:.9rem; text-align:center;
+  transition:background .18s;
+}
+.pte-vr .pte-vr__official:hover { background:#f3edff; }
+@media (max-width:780px) {
+  .pte-vr .pte-vr__header { grid-template-columns:auto minmax(0,1fr); gap:11px; }
+  .pte-vr .pte-vr__effective { grid-column:2; justify-self:start; }
+  .pte-vr .pte-vr__brand-icon { width:48px; height:48px; border-radius:13px; font-size:1.3rem; }
+  .pte-vr .pte-vr__skill-icons { display:none; }
+  .pte-vr thead th { font-size:.75rem; padding:9px 4px; overflow-wrap:anywhere; }
+  .pte-vr tbody th, .pte-vr tbody td { padding:11px 6px; }
+  .pte-vr .pte-vr__level { gap:5px; font-size:.77rem; }
+  .pte-vr .pte-vr__level-icon { flex-basis:28px; height:28px; font-size:.9rem; }
+  .pte-vr .pte-vr__points { font-size:.73rem; padding:6px 8px; }
+}
+@media (max-width:600px) {
+  .pte-vr .pte-vr__desktop { display:none; }
+  .pte-vr .pte-vr__mobile { display:grid; gap:10px; }
+  .pte-vr .pte-vr__mobile-card {
+    background:var(--row-bg); color:var(--row-ink);
+    border:1px solid var(--row-soft); border-radius:13px; padding:13px;
+  }
+  .pte-vr .pte-vr__mobile-top {
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    gap:8px; margin-bottom:12px;
+  }
+  .pte-vr .pte-vr__mobile-scores {
+    margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px;
+  }
+  .pte-vr .pte-vr__mobile-scores > div { padding:9px 6px; border-radius:8px; background:#fff9; text-align:center; }
+  .pte-vr .pte-vr__mobile-scores dt { font-size:.76rem; font-weight:650; color:#4b5368; }
+  .pte-vr .pte-vr__mobile-scores dd { margin:3px 0 0; font-size:1.3rem; font-weight:850; }
+  .pte-vr .pte-vr__official { flex:1 1 100%; }
+  .pte-vr .pte-vr__source-text { min-width:0; flex:1 1 150px; }
+  .pte-vr .pte-vr__important { align-items:flex-start; padding:13px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .pte-vr .pte-vr__official { transition:none; }
+}

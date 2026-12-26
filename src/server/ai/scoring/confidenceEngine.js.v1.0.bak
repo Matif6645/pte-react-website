@@ -1,0 +1,182 @@
+// ==========================================
+// MASTER AI CONFIDENCE ENGINE
+// Version: 1.0.0
+// ==========================================
+
+const ENGINE_WEIGHTS = Object.freeze({
+  nlp: 30,
+  qwen: 20,
+  gpt: 20,
+});
+
+// ==========================================
+// 1. ANALYZE INDIVIDUAL CORRECTION
+// ==========================================
+
+function analyzeCorrection(error) {
+  let evidenceScore = 0;
+
+  const reasons = [];
+
+  const sources = [...new Set(error.sources || [])];
+
+  const evidence = error.evidence || [];
+
+  // Engine agreement
+
+  for (const source of sources) {
+    evidenceScore += ENGINE_WEIGHTS[source] || 0;
+  }
+
+  reasons.push(`${sources.length} engine(s) support this correction.`);
+
+  // Rule-based evidence
+
+  const ruleEvidence = evidence.filter(
+    (item) =>
+      item.source === "nlp" && item.ruleId && item.category === error.category,
+  );
+
+  const hasRuleEvidence = ruleEvidence.length > 0;
+
+  if (hasRuleEvidence) {
+    evidenceScore += 25;
+
+    reasons.push("Supported by a matching LanguageTool rule.");
+  }
+
+  // Category conflict
+
+  if (error.categoryConflict) {
+    if (hasRuleEvidence) {
+      evidenceScore -= 5;
+
+      reasons.push("Category disagreement has rule-based support.");
+    } else {
+      evidenceScore -= 15;
+
+      reasons.push("Engines disagree on the error category.");
+    }
+  }
+
+  // Conflicting corrections
+
+  if (error.correctionConflict) {
+    evidenceScore -= 30;
+
+    reasons.push("An overlapping alternative correction exists.");
+  }
+
+  // Complex edits
+
+  if (error.complex) {
+    evidenceScore -= 20;
+
+    reasons.push("Complex correction requires contextual review.");
+  }
+
+  // Keep evidence score within 0–100
+
+  evidenceScore = Math.max(0, Math.min(100, evidenceScore));
+
+  // ==========================================
+  // 2. CLASSIFY EVIDENCE LEVEL
+  // ==========================================
+
+  let confidence = "low";
+
+  if (
+    evidenceScore >= 80 &&
+    hasRuleEvidence &&
+    !error.correctionConflict &&
+    !error.complex
+  ) {
+    confidence = "high";
+  } else if (evidenceScore >= 40) {
+    confidence = "medium";
+  }
+
+  // ==========================================
+  // 3. RECOMMEND REVIEW ACTION
+  // ==========================================
+
+  let recommendation = "contextual_review";
+
+  if (confidence === "high") {
+    recommendation = "prioritize_for_validation";
+  } else if (confidence === "medium") {
+    recommendation = "verify_correction";
+  }
+
+  return {
+    ...error,
+
+    evidenceScore,
+
+    confidence,
+
+    confidenceReasons: reasons,
+
+    hasRuleEvidence,
+
+    supportingRules: [...new Set(ruleEvidence.map((item) => item.ruleId))],
+
+    recommendation,
+
+    requiresReview: true,
+
+    eligibleForAutomaticPenalty: false,
+
+    isCorrect: null,
+  };
+}
+
+// ==========================================
+// 4. MASTER CONFIDENCE FUNCTION
+// ==========================================
+
+export function evaluateConfidence(validationResult) {
+  const startedAt = Date.now();
+
+  if (!validationResult?.success || !Array.isArray(validationResult.results)) {
+    throw new Error("A valid error validation result is required.");
+  }
+
+  const results = validationResult.results.map(analyzeCorrection);
+
+  const high = results.filter((item) => item.confidence === "high");
+
+  const medium = results.filter((item) => item.confidence === "medium");
+
+  const low = results.filter((item) => item.confidence === "low");
+
+  return {
+    success: true,
+
+    engine: "Master Confidence Engine",
+
+    version: "1.0.0",
+
+    totalCorrections: results.length,
+
+    confidenceCounts: {
+      high: high.length,
+      medium: medium.length,
+      low: low.length,
+    },
+
+    highConfidenceCorrections: high,
+
+    mediumConfidenceCorrections: medium,
+
+    lowConfidenceCorrections: low,
+
+    results,
+
+    executionTimeMs: Date.now() - startedAt,
+
+    requiresValidation: true,
+
+    affectsOriginalScore: false,
+  };
+}

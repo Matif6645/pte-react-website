@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 import TeacherAvailability from "./teacherAvailability";
 import LessonBooking from "./lessonBooking";
 import SubscriptionPlans from "./plans/SubscriptionPlans";
+import AIManagement from "./ai/AIManagement";
 import {
   CATEGORIES,
   QUESTION_TYPES,
@@ -432,7 +433,7 @@ function AdminDashboard({ onLogout, onBackToSite }) {
                           title={
                             implemented
                               ? label
-                              : `${label} — editor not yet available`
+                              : `${label} â€” editor not yet available`
                           }
                           className={`admin_group_item ${section === id ? "active" : ""}`}
                           onClick={() => {
@@ -489,7 +490,22 @@ function AdminDashboard({ onLogout, onBackToSite }) {
           </button>
         </nav>
 
-        <div className="admin_sidebar_footer">
+        <nav aria-label="Artificial Intelligence">
+  <button
+    type="button"
+    className={`admin_dashboard_link ${
+      section === "ai-management" ? "active" : ""
+    }`}
+    onClick={() => {
+      setSection("ai-management");
+      closeForm();
+    }}
+  >
+    <i className="fa-solid fa-brain" />
+    AI Management
+  </button>
+</nav>
+<div className="admin_sidebar_footer">
           <button
             type="button"
             className="admin_side_link"
@@ -582,7 +598,9 @@ function AdminDashboard({ onLogout, onBackToSite }) {
           </div>
         </div>
 
-        {section === "subscription-plans" ? (
+        {section === "ai-management" ? (
+          <AIManagement />
+        ) : section === "subscription-plans" ? (
           <SubscriptionPlans />
         ) : section === "teacher-availability" ? (
           <TeacherAvailability />
@@ -973,7 +991,7 @@ function AdminDashboard({ onLogout, onBackToSite }) {
                     <div>
                       <h3>{question.title}</h3>
                       <p>
-                        {question.difficulty} · {question.category} ·{" "}
+                        {question.difficulty} Â· {question.category} Â·{" "}
                         {question.time}
                       </p>
                     </div>
@@ -1017,9 +1035,9 @@ function AdminDashboard({ onLogout, onBackToSite }) {
                             <div>
                               <h3>{item.questionTitle || "Essay"}</h3>
                               <p>
-                                {item.difficulty || "—"} ·{" "}
-                                {item.category || "—"} · {item.wordCount || 0}{" "}
-                                words ·{" "}
+                                {item.difficulty || "â€”"} Â·{" "}
+                                {item.category || "â€”"} Â· {item.wordCount || 0}{" "}
+                                words Â·{" "}
                                 <span
                                   className={
                                     isPending
@@ -1063,7 +1081,7 @@ function AdminDashboard({ onLogout, onBackToSite }) {
                           {(item.score || item.feedback) && (
                             <p className="admin_submission_meta">
                               {item.score ? `Score: ${item.score}` : ""}
-                              {item.score && item.feedback ? " · " : ""}
+                              {item.score && item.feedback ? " Â· " : ""}
                               {item.feedback
                                 ? `Feedback: ${item.feedback}`
                                 : ""}
@@ -1084,3 +1102,4 @@ function AdminDashboard({ onLogout, onBackToSite }) {
 }
 
 export default AdminDashboard;
+

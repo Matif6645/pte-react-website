@@ -1,0 +1,198 @@
+﻿.ai-management {
+  font-family: Urbanist, sans-serif;
+  padding: 24px;
+  color: #241b38;
+}
+
+.ai-management-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    #530783,
+    #7653e3
+  );
+  color: white;
+  margin-bottom: 24px;
+}
+
+.ai-management-header h1 {
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.ai-management-header h1 i {
+  margin-right: 12px;
+}
+
+.ai-management-header p {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.ai-refresh-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 1px solid #ffffff60;
+  background: #ffffff20;
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.ai-refresh-button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.ai-provider-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(190px, 1fr)
+  );
+  gap: 18px;
+}
+
+.ai-agent-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(240px, 1fr)
+  );
+  gap: 18px;
+}
+
+.ai-provider-card,
+.ai-agent-card {
+  padding: 22px;
+  border: 1px solid #e8e1f5;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 4px 16px #53078308;
+}
+
+.ai-agent-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eee7ff;
+  color: #7653e3;
+  font-size: 21px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+.ai-provider-card p,
+.ai-agent-card p {
+  color: #786e89;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.ai-provider-card h3,
+.ai-agent-card h3 {
+  font-size: 19px;
+  margin: 8px 0 14px;
+  overflow-wrap: anywhere;
+}
+
+.ai-section-title {
+  margin: 30px 0 18px;
+  font-size: 22px;
+}
+
+.ai-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.ai-status-ready {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.ai-status-planned {
+  background: #f1f0f5;
+  color: #716981;
+}
+
+.ai-status-unavailable {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.ai-message,
+.ai-error {
+  padding: 18px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+}
+
+.ai-message {
+  background: #eee7ff;
+  color: #530783;
+}
+
+.ai-error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+@media (max-width: 600px) {
+  .ai-management {
+    padding: 12px;
+  }
+
+  .ai-management-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ai-provider-grid,
+  .ai-agent-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ai-open-studio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 16px;
+  margin: 14px 0;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #530783, #7653e3);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ai-open-studio:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px #7653e340;
+}
+
+.ai-open-studio:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+

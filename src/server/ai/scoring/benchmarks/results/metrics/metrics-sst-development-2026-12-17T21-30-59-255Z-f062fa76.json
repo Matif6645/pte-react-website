@@ -1,0 +1,2351 @@
+{
+  "version": "1.0.0",
+  "sourceReportVersion": "1.0.0",
+  "datasetVersion": "1.0.0",
+  "split": "development",
+  "mode": "local",
+  "sourceStatus": "completed",
+  "referenceStatus": "synthetic_draft_unverified",
+  "teacherVerifiedCases": 0,
+  "matchingMethod": "exact_span_category_and_acceptable_correction_one_to_one",
+  "overall": {
+    "attempted": 4,
+    "evaluated": 4,
+    "excludedUnavailable": 0,
+    "degraded": 1,
+    "proposals": {
+      "expected": 3,
+      "predicted": 10,
+      "matched": 3,
+      "unmatched": 7,
+      "missed": 0,
+      "precisionPct": 30,
+      "recallPct": 100,
+      "f1Pct": 46.15
+    },
+    "supportedOnly": {
+      "expected": 3,
+      "predicted": 2,
+      "matched": 2,
+      "unmatched": 0,
+      "missed": 1,
+      "precisionPct": 100,
+      "recallPct": 66.67,
+      "f1Pct": 80
+    },
+    "uncertainCount": 8,
+    "rejectedCount": 0,
+    "unknownDecisionCount": 0,
+    "negativeControls": {
+      "cases": 1,
+      "casesWithAnyProposal": 0,
+      "casesWithSupportedUnmatched": 0,
+      "proposalFlagRatePct": 0,
+      "supportedFlagRatePct": 0
+    },
+    "scoring": {
+      "finalScore": {
+        "compared": 4,
+        "exact": 3,
+        "exactAgreementPct": 75,
+        "meanAbsoluteError": 0.25
+      },
+      "allCriteria": {
+        "compared": 4,
+        "exact": 2,
+        "exactAgreementPct": 50
+      },
+      "criteria": {
+        "content": {
+          "compared": 4,
+          "exact": 4,
+          "exactAgreementPct": 100,
+          "meanAbsoluteError": 0
+        },
+        "grammar": {
+          "compared": 4,
+          "exact": 2,
+          "exactAgreementPct": 50,
+          "meanAbsoluteError": 0.5
+        },
+        "vocabulary": {
+          "compared": 4,
+          "exact": 4,
+          "exactAgreementPct": 100,
+          "meanAbsoluteError": 0
+        },
+        "spelling": {
+          "compared": 4,
+          "exact": 3,
+          "exactAgreementPct": 75,
+          "meanAbsoluteError": 0.25
+        },
+        "form": {
+          "compared": 4,
+          "exact": 4,
+          "exactAgreementPct": 100,
+          "meanAbsoluteError": 0
+        }
+      },
+      "casesWithConsistencyWarnings": 3
+    }
+  },
+  "byCategory": {
+    "correct_english": {
+      "attempted": 1,
+      "evaluated": 1,
+      "excludedUnavailable": 0,
+      "degraded": 1,
+      "proposals": {
+        "expected": 0,
+        "predicted": 0,
+        "matched": 0,
+        "unmatched": 0,
+        "missed": 0,
+        "precisionPct": null,
+        "recallPct": null,
+        "f1Pct": null
+      },
+      "supportedOnly": {
+        "expected": 0,
+        "predicted": 0,
+        "matched": 0,
+        "unmatched": 0,
+        "missed": 0,
+        "precisionPct": null,
+        "recallPct": null,
+        "f1Pct": null
+      },
+      "uncertainCount": 0,
+      "rejectedCount": 0,
+      "unknownDecisionCount": 0,
+      "negativeControls": {
+        "cases": 1,
+        "casesWithAnyProposal": 0,
+        "casesWithSupportedUnmatched": 0,
+        "proposalFlagRatePct": 0,
+        "supportedFlagRatePct": 0
+      },
+      "scoring": {
+        "finalScore": {
+          "compared": 1,
+          "exact": 0,
+          "exactAgreementPct": 0,
+          "meanAbsoluteError": 1
+        },
+        "allCriteria": {
+          "compared": 1,
+          "exact": 0,
+          "exactAgreementPct": 0
+        },
+        "criteria": {
+          "content": {
+            "compared": 1,
+            "exact": 1,
+            "exactAgreementPct": 100,
+            "meanAbsoluteError": 0
+          },
+          "grammar": {
+            "compared": 1,
+            "exact": 0,
+            "exactAgreementPct": 0,
+            "meanAbsoluteError": 1
+          },
+          "vocabulary": {
+            "compared": 1,
+            "exact": 1,
+            "exactAgreementPct": 100,
+            "meanAbsoluteError": 0
+          },
+          "spelling": {
+            "compared": 1,
+            "exact": 1,
+            "exactAgreementPct": 100,
+            "meanAbsoluteError": 0
+          },
+          "form": {
+            "compared": 1,
+            "exact": 1,
+            "exactAgreementPct": 100,
+            "meanAbsoluteError": 0
+          }
+        },
+        "casesWithConsistencyWarnings": 1
+      }
+    },
+    "subject_verb_agreement": {
+      "attempted": 1,
+      "evaluated": 1,
+      "excludedUnavailable": 0,
+      "degraded": 0,
+      "proposals": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "unmatched": 0,
+        "missed": 0,
+        "precisionPct": 100,
+        "recallPct": 100,
+        "f1Pct": 100
+      },
+      "supportedOnly": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "unmatched": 0,
+        "missed": 0,
+        "precisionPct": 100,
+        "recallPct": 100,
+        "f1Pct": 100
+      },
+      "uncertainCount": 0,
+      "rejectedCount": 0,
+      "unknownDecisionCount": 0,
+      "negativeControls": {
+        "cases": 0,
+        "casesWithAnyProposal": 0,
+        "casesWithSupportedUnmatched": 0,
+        "proposalFlagRatePct": null,
+        "supportedFlagRatePct": null
+      },
+      "scoring": {
+        "finalScore": {
+          "compared": 1,
+          "exact": 1,
+          "exactAgreementPct": 100,
+          "meanAbsoluteError": 0
+        },
+        "allCriteria": {
+          "compared": 1,
+          "exact": 1,
+          "exactAgreementPct": 100
+        },
+        "criteria": {
+          "content": {
+            "compared": 1,
+            "exact": 1,
+            "exactAgreementPct": 100,
+            "meanAbsoluteError": 0
+          },
+          "grammar": {
+            "compared": 1,
+            "exact": 1,
+            "exactAgreementPct": 100,
+            "meanAbsoluteError": 0
+          },
+          "vocabulary": {
+            "compared": 1,
+            "exact": 1,
+            "exactAgreementPct": 100,
+            "meanAbsoluteError": 0
+          },
+          "spelling": {
+            "compared": 1,
+            "exact": 1,
+            "exactAgreementPct": 100,
+            "meanAbsoluteError": 0
+          },
+          "form": {
+            "compared": 1,
+            "exact": 1,
+            "exactAgreementPct": 100,
+            "meanAbsoluteError": 0
+          }
+        },
+        "casesWithConsistencyWarnings": 0
+      }
+    },
+    "modal_verbs": {
+      "attempted": 1,
+      "evaluated": 1,
+      "excludedUnavailable": 0,
+      "degraded": 0,
+      "proposals": {
+        "expected": 1,
+        "predicted": 2,
+        "matched": 1,
+        "unmatched": 1,
+        "missed": 0,
+        "precisionPct": 50,
+        "recallPct": 100,
+        "f1Pct": 66.67
+      },
+      "supportedOnly": {
+        "expected": 1,
+        "predicted": 0,
+        "matched": 0,
+        "unmatched": 0,
+        "missed": 1,
+        "precisionPct": null,
+        "recallPct": 0,
+        "f1Pct": 0
+      },
+      "uncertainCount": 2,
+      "rejectedCount": 0,
+      "unknownDecisionCount": 0,
+      "negativeControls": {
+        "cases": 0,
+        "casesWithAnyProposal": 0,
+        "casesWithSupportedUnmatched": 0,
+        "proposalFlagRatePct": null,
+        "supportedFlagRatePct": null
+      },
+      "scoring": {
+        "finalScore": {
+          "compared": 1,
+          "exact": 1,
+          "exactAgreementPct": 100,
+          "meanAbsoluteError": 0
+        },
+        "allCriteria": {
+          "compared": 1,
+          "exact": 1,
+          "exactAgreementPct": 100
+        },
+        "criteria": {
+          "content": {
+            "compared": 1,
+            "exact": 1,
+            "exactAgreementPct": 100,
+            "meanAbsoluteError": 0
+          },
+          "grammar": {
+            "compared": 1,
+            "exact": 1,
+            "exactAgreementPct": 100,
+            "meanAbsoluteError": 0
+          },
+          "vocabulary": {
+            "compared": 1,
+            "exact": 1,
+            "exactAgreementPct": 100,
+            "meanAbsoluteError": 0
+          },
+          "spelling": {
+            "compared": 1,
+            "exact": 1,
+            "exactAgreementPct": 100,
+            "meanAbsoluteError": 0
+          },
+          "form": {
+            "compared": 1,
+            "exact": 1,
+            "exactAgreementPct": 100,
+            "meanAbsoluteError": 0
+          }
+        },
+        "casesWithConsistencyWarnings": 1
+      }
+    },
+    "spelling": {
+      "attempted": 1,
+      "evaluated": 1,
+      "excludedUnavailable": 0,
+      "degraded": 0,
+      "proposals": {
+        "expected": 1,
+        "predicted": 7,
+        "matched": 1,
+        "unmatched": 6,
+        "missed": 0,
+        "precisionPct": 14.29,
+        "recallPct": 100,
+        "f1Pct": 25
+      },
+      "supportedOnly": {
+        "expected": 1,
+        "predicted": 1,
+        "matched": 1,
+        "unmatched": 0,
+        "missed": 0,
+        "precisionPct": 100,
+        "recallPct": 100,
+        "f1Pct": 100
+      },
+      "uncertainCount": 6,
+      "rejectedCount": 0,
+      "unknownDecisionCount": 0,
+      "negativeControls": {
+        "cases": 0,
+        "casesWithAnyProposal": 0,
+        "casesWithSupportedUnmatched": 0,
+        "proposalFlagRatePct": null,
+        "supportedFlagRatePct": null
+      },
+      "scoring": {
+        "finalScore": {
+          "compared": 1,
+          "exact": 1,
+          "exactAgreementPct": 100,
+          "meanAbsoluteError": 0
+        },
+        "allCriteria": {
+          "compared": 1,
+          "exact": 0,
+          "exactAgreementPct": 0
+        },
+        "criteria": {
+          "content": {
+            "compared": 1,
+            "exact": 1,
+            "exactAgreementPct": 100,
+            "meanAbsoluteError": 0
+          },
+          "grammar": {
+            "compared": 1,
+            "exact": 0,
+            "exactAgreementPct": 0,
+            "meanAbsoluteError": 1
+          },
+          "vocabulary": {
+            "compared": 1,
+            "exact": 1,
+            "exactAgreementPct": 100,
+            "meanAbsoluteError": 0
+          },
+          "spelling": {
+            "compared": 1,
+            "exact": 0,
+            "exactAgreementPct": 0,
+            "meanAbsoluteError": 1
+          },
+          "form": {
+            "compared": 1,
+            "exact": 1,
+            "exactAgreementPct": 100,
+            "meanAbsoluteError": 0
+          }
+        },
+        "casesWithConsistencyWarnings": 1
+      }
+    }
+  },
+  "engineReliability": {
+    "nlp": {
+      "requested": 4,
+      "completed": 4,
+      "degraded": 0,
+      "failed": 0,
+      "unknown": 0,
+      "completionRatePct": 100
+    },
+    "spacy": {
+      "requested": 4,
+      "completed": 4,
+      "degraded": 0,
+      "failed": 0,
+      "unknown": 0,
+      "completionRatePct": 100
+    },
+    "qwen": {
+      "requested": 4,
+      "completed": 3,
+      "degraded": 1,
+      "failed": 0,
+      "unknown": 0,
+      "completionRatePct": 75
+    }
+  },
+  "safetyChecksPassed": 4,
+  "paidAPIUsed": false,
+  "affectsOriginalScore": false,
+  "cases": [
+    {
+      "id": "SST-B01-01",
+      "category": "correct_english",
+      "status": "degraded",
+      "evaluable": true,
+      "expectedCount": 0,
+      "proposals": {
+        "matched": [],
+        "unmatched": [],
+        "missed": []
+      },
+      "supported": {
+        "matched": [],
+        "unmatched": [],
+        "missed": []
+      },
+      "uncertainCount": 0,
+      "rejectedCount": 0,
+      "unknownDecisionCount": 0,
+      "expectedScores": {
+        "content": 4,
+        "grammar": 2,
+        "vocabulary": 2,
+        "spelling": 2,
+        "form": 2,
+        "rawScore": 12,
+        "finalScore": 12,
+        "maximumScore": 12,
+        "zeroScoreReasons": []
+      },
+      "actualScore": {
+        "rubricVersion": "1.0.0",
+        "questionType": "listening-sst",
+        "scores": {
+          "content": 4,
+          "grammar": 1,
+          "vocabulary": 2,
+          "spelling": 2,
+          "form": 2
+        },
+        "rawScore": 11,
+        "finalScore": 11,
+        "maximumScore": 12,
+        "percentage": 91.67,
+        "wordCount": 54,
+        "formFeedback": "Your summary meets the required word count.",
+        "zeroScoreReasons": [],
+        "isValid": true
+      },
+      "consistencyWarnings": 1,
+      "executionTimeMs": 2367
+    },
+    {
+      "id": "SST-B02-01",
+      "category": "subject_verb_agreement",
+      "status": "provisional",
+      "evaluable": true,
+      "expectedCount": 1,
+      "proposals": {
+        "matched": [
+          {
+            "expected": {
+              "original": "explain",
+              "correction": "explains",
+              "acceptableCorrections": [
+                "explains"
+              ],
+              "category": "grammar",
+              "grammarCategory": "subject_verb_agreement",
+              "ruleId": "PTE_SVA_001",
+              "offset": 12,
+              "endOffset": 19,
+              "teacherVerified": false
+            },
+            "actual": {
+              "original": "explain",
+              "correction": "explains",
+              "category": "grammar",
+              "offset": 12,
+              "endOffset": 19,
+              "sources": [
+                "spacy",
+                "qwen"
+              ],
+              "sourceCount": 2,
+              "agreement": "moderate",
+              "categoryConflict": false,
+              "reportedCategories": [
+                "grammar"
+              ],
+              "complex": false,
+              "hasVerifiedSyntaxEvidence": true,
+              "grammarCategory": "subject_verb_agreement",
+              "syntaxRules": [
+                "PTE_SVA_001"
+              ],
+              "evidence": [
+                {
+                  "original": "explain",
+                  "correction": "explains",
+                  "category": "grammar",
+                  "source": "spacy",
+                  "offset": 12,
+                  "endOffset": 19,
+                  "complex": false,
+                  "explanation": "The correction resolves a subject-verb agreement issue.",
+                  "ruleId": "PTE_SVA_001",
+                  "grammarCategory": "subject_verb_agreement",
+                  "verified": true,
+                  "subject": "lecture",
+                  "verbLemma": "explain",
+                  "validationMethod": "contrastive_syntax"
+                },
+                {
+                  "original": "explain",
+                  "correction": "explains",
+                  "category": "grammar",
+                  "source": "qwen",
+                  "offset": 12,
+                  "endOffset": 19,
+                  "complex": false,
+                  "explanation": "The verb must agree with its subject in person and number.",
+                  "ruleId": null,
+                  "grammarCategory": null,
+                  "verified": false,
+                  "subject": null,
+                  "verbLemma": null,
+                  "validationMethod": null
+                }
+              ],
+              "requiresReview": true,
+              "eligibleForAutomaticPenalty": false,
+              "affectsOriginalScore": false,
+              "isCorrect": null,
+              "correctionConflict": false,
+              "evidenceScore": 75,
+              "confidence": "medium",
+              "confidenceReasons": [
+                "2 engine(s) support this correction.",
+                "Supported by verified spaCy grammatical evidence."
+              ],
+              "hasRuleEvidence": true,
+              "hasLanguageToolEvidence": false,
+              "hasSyntaxEvidence": true,
+              "supportingRules": [
+                "PTE_SVA_001"
+              ],
+              "countedSources": [
+                "spacy",
+                "qwen"
+              ],
+              "totalCountedSources": 2,
+              "recommendation": "verify_correction",
+              "context": {
+                "before": "The lecture ",
+                "original": "explain",
+                "after": " how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalText": "The lecture explain how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+              },
+              "contextualDecision": "supported",
+              "validationMethod": "rule_based",
+              "contextualExplanation": "The correction resolves a subject-verb agreement issue.",
+              "contextualEvidence": {
+                "grammar": {
+                  "success": true,
+                  "engine": "PTE Contrastive Grammar Engine",
+                  "version": "1.1.0",
+                  "original": "explain",
+                  "correction": "explains",
+                  "decision": "uncertain",
+                  "explanation": "Additional contextual evidence is required.",
+                  "originalText": "The lecture explain how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                  "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                  "originalFlags": 0,
+                  "correctedFlags": 0,
+                  "matchingRules": [],
+                  "targetResolved": false,
+                  "remainingTargetFlags": [],
+                  "unresolvedTargetRules": [],
+                  "unchangedFlags": [],
+                  "newFlags": [],
+                  "totalUnchangedFlags": 0,
+                  "totalNewFlags": 0,
+                  "executionTimeMs": 232,
+                  "requiresReview": true,
+                  "eligibleForAutomaticPenalty": false,
+                  "affectsOriginalScore": false
+                },
+                "syntax": {
+                  "success": true,
+                  "engine": "PTE Contrastive Syntax Engine",
+                  "version": "1.1.0",
+                  "provider": "spacy",
+                  "original": "explain",
+                  "correction": "explains",
+                  "decision": "supported",
+                  "explanation": "The correction resolves a subject-verb agreement issue.",
+                  "originalText": "The lecture explain how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                  "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                  "originalRule": {
+                    "ruleId": "PTE_SVA_001",
+                    "category": "subject_verb_agreement",
+                    "subject": "lecture",
+                    "subjectLemma": "lecture",
+                    "subjectOffset": 4,
+                    "subjectNumber": [
+                      "Sing"
+                    ],
+                    "subjectPOS": "NOUN",
+                    "verb": "explain",
+                    "verbLemma": "explain",
+                    "verbOffset": 12,
+                    "verbTag": "VBP",
+                    "verbForm": [
+                      "Fin"
+                    ],
+                    "sentence": "The lecture explain how urban trees provide shade and reduce temperatures during hot weather.",
+                    "sentenceOffset": 0,
+                    "sentenceEndOffset": 93,
+                    "decision": "possible_error",
+                    "explanation": "The singular subject normally requires a third-person singular verb.",
+                    "requiresReview": true,
+                    "eligibleForAutomaticPenalty": false,
+                    "affectsOriginalScore": false,
+                    "expectedVerbForm": "third_person_singular"
+                  },
+                  "correctedRule": {
+                    "ruleId": "PTE_SVA_001",
+                    "category": "subject_verb_agreement",
+                    "subject": "lecture",
+                    "subjectLemma": "lecture",
+                    "subjectOffset": 4,
+                    "subjectNumber": [
+                      "Sing"
+                    ],
+                    "subjectPOS": "NOUN",
+                    "verb": "explains",
+                    "verbLemma": "explain",
+                    "verbOffset": 12,
+                    "verbTag": "VBZ",
+                    "verbForm": [
+                      "Fin"
+                    ],
+                    "sentence": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather.",
+                    "sentenceOffset": 0,
+                    "sentenceEndOffset": 94,
+                    "decision": "agreement",
+                    "explanation": "The subject agrees with the third-person singular verb.",
+                    "requiresReview": true,
+                    "eligibleForAutomaticPenalty": false,
+                    "affectsOriginalScore": false,
+                    "expectedVerbForm": "third_person_singular"
+                  },
+                  "originalPossibleErrors": 1,
+                  "correctedPossibleErrors": 0,
+                  "grammarCategory": "subject_verb_agreement",
+                  "ruleId": "PTE_SVA_001",
+                  "subjectVerified": true,
+                  "verbLemmaVerified": true,
+                  "newErrors": [],
+                  "totalNewErrors": 0,
+                  "validationMethod": "contrastive_syntax_verification",
+                  "executionTimeMs": 178,
+                  "paidAPIUsed": false,
+                  "requiresReview": true,
+                  "eligibleForAutomaticPenalty": false,
+                  "affectsOriginalScore": false
+                },
+                "contextualAI": null
+              },
+              "aiSuggestedDecision": null,
+              "localAIUsed": false,
+              "localUsage": null,
+              "contextualExecutionTimeMs": 232
+            }
+          }
+        ],
+        "unmatched": [],
+        "missed": []
+      },
+      "supported": {
+        "matched": [
+          {
+            "expected": {
+              "original": "explain",
+              "correction": "explains",
+              "acceptableCorrections": [
+                "explains"
+              ],
+              "category": "grammar",
+              "grammarCategory": "subject_verb_agreement",
+              "ruleId": "PTE_SVA_001",
+              "offset": 12,
+              "endOffset": 19,
+              "teacherVerified": false
+            },
+            "actual": {
+              "original": "explain",
+              "correction": "explains",
+              "category": "grammar",
+              "offset": 12,
+              "endOffset": 19,
+              "sources": [
+                "spacy",
+                "qwen"
+              ],
+              "sourceCount": 2,
+              "agreement": "moderate",
+              "categoryConflict": false,
+              "reportedCategories": [
+                "grammar"
+              ],
+              "complex": false,
+              "hasVerifiedSyntaxEvidence": true,
+              "grammarCategory": "subject_verb_agreement",
+              "syntaxRules": [
+                "PTE_SVA_001"
+              ],
+              "evidence": [
+                {
+                  "original": "explain",
+                  "correction": "explains",
+                  "category": "grammar",
+                  "source": "spacy",
+                  "offset": 12,
+                  "endOffset": 19,
+                  "complex": false,
+                  "explanation": "The correction resolves a subject-verb agreement issue.",
+                  "ruleId": "PTE_SVA_001",
+                  "grammarCategory": "subject_verb_agreement",
+                  "verified": true,
+                  "subject": "lecture",
+                  "verbLemma": "explain",
+                  "validationMethod": "contrastive_syntax"
+                },
+                {
+                  "original": "explain",
+                  "correction": "explains",
+                  "category": "grammar",
+                  "source": "qwen",
+                  "offset": 12,
+                  "endOffset": 19,
+                  "complex": false,
+                  "explanation": "The verb must agree with its subject in person and number.",
+                  "ruleId": null,
+                  "grammarCategory": null,
+                  "verified": false,
+                  "subject": null,
+                  "verbLemma": null,
+                  "validationMethod": null
+                }
+              ],
+              "requiresReview": true,
+              "eligibleForAutomaticPenalty": false,
+              "affectsOriginalScore": false,
+              "isCorrect": null,
+              "correctionConflict": false,
+              "evidenceScore": 75,
+              "confidence": "medium",
+              "confidenceReasons": [
+                "2 engine(s) support this correction.",
+                "Supported by verified spaCy grammatical evidence."
+              ],
+              "hasRuleEvidence": true,
+              "hasLanguageToolEvidence": false,
+              "hasSyntaxEvidence": true,
+              "supportingRules": [
+                "PTE_SVA_001"
+              ],
+              "countedSources": [
+                "spacy",
+                "qwen"
+              ],
+              "totalCountedSources": 2,
+              "recommendation": "verify_correction",
+              "context": {
+                "before": "The lecture ",
+                "original": "explain",
+                "after": " how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalText": "The lecture explain how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+              },
+              "contextualDecision": "supported",
+              "validationMethod": "rule_based",
+              "contextualExplanation": "The correction resolves a subject-verb agreement issue.",
+              "contextualEvidence": {
+                "grammar": {
+                  "success": true,
+                  "engine": "PTE Contrastive Grammar Engine",
+                  "version": "1.1.0",
+                  "original": "explain",
+                  "correction": "explains",
+                  "decision": "uncertain",
+                  "explanation": "Additional contextual evidence is required.",
+                  "originalText": "The lecture explain how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                  "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                  "originalFlags": 0,
+                  "correctedFlags": 0,
+                  "matchingRules": [],
+                  "targetResolved": false,
+                  "remainingTargetFlags": [],
+                  "unresolvedTargetRules": [],
+                  "unchangedFlags": [],
+                  "newFlags": [],
+                  "totalUnchangedFlags": 0,
+                  "totalNewFlags": 0,
+                  "executionTimeMs": 232,
+                  "requiresReview": true,
+                  "eligibleForAutomaticPenalty": false,
+                  "affectsOriginalScore": false
+                },
+                "syntax": {
+                  "success": true,
+                  "engine": "PTE Contrastive Syntax Engine",
+                  "version": "1.1.0",
+                  "provider": "spacy",
+                  "original": "explain",
+                  "correction": "explains",
+                  "decision": "supported",
+                  "explanation": "The correction resolves a subject-verb agreement issue.",
+                  "originalText": "The lecture explain how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                  "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                  "originalRule": {
+                    "ruleId": "PTE_SVA_001",
+                    "category": "subject_verb_agreement",
+                    "subject": "lecture",
+                    "subjectLemma": "lecture",
+                    "subjectOffset": 4,
+                    "subjectNumber": [
+                      "Sing"
+                    ],
+                    "subjectPOS": "NOUN",
+                    "verb": "explain",
+                    "verbLemma": "explain",
+                    "verbOffset": 12,
+                    "verbTag": "VBP",
+                    "verbForm": [
+                      "Fin"
+                    ],
+                    "sentence": "The lecture explain how urban trees provide shade and reduce temperatures during hot weather.",
+                    "sentenceOffset": 0,
+                    "sentenceEndOffset": 93,
+                    "decision": "possible_error",
+                    "explanation": "The singular subject normally requires a third-person singular verb.",
+                    "requiresReview": true,
+                    "eligibleForAutomaticPenalty": false,
+                    "affectsOriginalScore": false,
+                    "expectedVerbForm": "third_person_singular"
+                  },
+                  "correctedRule": {
+                    "ruleId": "PTE_SVA_001",
+                    "category": "subject_verb_agreement",
+                    "subject": "lecture",
+                    "subjectLemma": "lecture",
+                    "subjectOffset": 4,
+                    "subjectNumber": [
+                      "Sing"
+                    ],
+                    "subjectPOS": "NOUN",
+                    "verb": "explains",
+                    "verbLemma": "explain",
+                    "verbOffset": 12,
+                    "verbTag": "VBZ",
+                    "verbForm": [
+                      "Fin"
+                    ],
+                    "sentence": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather.",
+                    "sentenceOffset": 0,
+                    "sentenceEndOffset": 94,
+                    "decision": "agreement",
+                    "explanation": "The subject agrees with the third-person singular verb.",
+                    "requiresReview": true,
+                    "eligibleForAutomaticPenalty": false,
+                    "affectsOriginalScore": false,
+                    "expectedVerbForm": "third_person_singular"
+                  },
+                  "originalPossibleErrors": 1,
+                  "correctedPossibleErrors": 0,
+                  "grammarCategory": "subject_verb_agreement",
+                  "ruleId": "PTE_SVA_001",
+                  "subjectVerified": true,
+                  "verbLemmaVerified": true,
+                  "newErrors": [],
+                  "totalNewErrors": 0,
+                  "validationMethod": "contrastive_syntax_verification",
+                  "executionTimeMs": 178,
+                  "paidAPIUsed": false,
+                  "requiresReview": true,
+                  "eligibleForAutomaticPenalty": false,
+                  "affectsOriginalScore": false
+                },
+                "contextualAI": null
+              },
+              "aiSuggestedDecision": null,
+              "localAIUsed": false,
+              "localUsage": null,
+              "contextualExecutionTimeMs": 232
+            }
+          }
+        ],
+        "unmatched": [],
+        "missed": []
+      },
+      "uncertainCount": 0,
+      "rejectedCount": 0,
+      "unknownDecisionCount": 0,
+      "expectedScores": {
+        "content": 4,
+        "grammar": 1,
+        "vocabulary": 2,
+        "spelling": 2,
+        "form": 2,
+        "rawScore": 11,
+        "finalScore": 11,
+        "maximumScore": 12,
+        "zeroScoreReasons": []
+      },
+      "actualScore": {
+        "rubricVersion": "1.0.0",
+        "questionType": "listening-sst",
+        "scores": {
+          "content": 4,
+          "grammar": 1,
+          "vocabulary": 2,
+          "spelling": 2,
+          "form": 2
+        },
+        "rawScore": 11,
+        "finalScore": 11,
+        "maximumScore": 12,
+        "percentage": 91.67,
+        "wordCount": 54,
+        "formFeedback": "Your summary meets the required word count.",
+        "zeroScoreReasons": [],
+        "isValid": true
+      },
+      "consistencyWarnings": 0,
+      "executionTimeMs": 1990
+    },
+    {
+      "id": "SST-B03-01",
+      "category": "modal_verbs",
+      "status": "provisional",
+      "evaluable": true,
+      "expectedCount": 1,
+      "proposals": {
+        "matched": [
+          {
+            "expected": {
+              "original": "chooses",
+              "correction": "choose",
+              "acceptableCorrections": [
+                "choose"
+              ],
+              "category": "grammar",
+              "grammarCategory": "modal_verb",
+              "ruleId": "PTE_MODAL_001",
+              "offset": 230,
+              "endOffset": 237,
+              "teacherVerified": false
+            },
+            "actual": {
+              "original": "chooses",
+              "correction": "choose",
+              "category": "grammar",
+              "offset": 230,
+              "endOffset": 237,
+              "sources": [
+                "nlp",
+                "spacy"
+              ],
+              "sourceCount": 2,
+              "agreement": "moderate",
+              "categoryConflict": false,
+              "reportedCategories": [
+                "grammar"
+              ],
+              "complex": false,
+              "hasVerifiedSyntaxEvidence": true,
+              "grammarCategory": "modal_verb",
+              "syntaxRules": [
+                "PTE_MODAL_001"
+              ],
+              "evidence": [
+                {
+                  "original": "chooses",
+                  "correction": "choose",
+                  "category": "grammar",
+                  "source": "nlp",
+                  "offset": 230,
+                  "endOffset": 237,
+                  "complex": false,
+                  "explanation": "The modal verb ‘should’ requires the verb’s base form.",
+                  "ruleId": "MD_BASEFORM",
+                  "grammarCategory": null,
+                  "verified": false,
+                  "subject": null,
+                  "verbLemma": null,
+                  "validationMethod": null
+                },
+                {
+                  "original": "chooses",
+                  "correction": "choose",
+                  "category": "grammar",
+                  "source": "spacy",
+                  "offset": 230,
+                  "endOffset": 237,
+                  "complex": false,
+                  "explanation": "The correction restores the required base verb form after a modal verb.",
+                  "ruleId": "PTE_MODAL_001",
+                  "grammarCategory": "modal_verb",
+                  "verified": true,
+                  "subject": "Councils",
+                  "verbLemma": "choose",
+                  "validationMethod": "contrastive_syntax"
+                }
+              ],
+              "requiresReview": true,
+              "eligibleForAutomaticPenalty": false,
+              "affectsOriginalScore": false,
+              "isCorrect": null,
+              "correctionConflict": true,
+              "evidenceScore": 55,
+              "confidence": "medium",
+              "confidenceReasons": [
+                "2 engine(s) support this correction.",
+                "Supported by a matching LanguageTool rule.",
+                "Supported by verified spaCy grammatical evidence.",
+                "An overlapping alternative correction exists."
+              ],
+              "hasRuleEvidence": true,
+              "hasLanguageToolEvidence": true,
+              "hasSyntaxEvidence": true,
+              "supportingRules": [
+                "MD_BASEFORM",
+                "PTE_MODAL_001"
+              ],
+              "countedSources": [
+                "nlp",
+                "spacy"
+              ],
+              "totalCountedSources": 2,
+              "recommendation": "verify_correction",
+              "context": {
+                "before": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should ",
+                "original": "chooses",
+                "after": " suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should chooses suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+              },
+              "contextualDecision": "uncertain",
+              "validationMethod": "complex_or_conflicting_correction",
+              "contextualExplanation": "Complex or conflicting correction requires review."
+            }
+          }
+        ],
+        "unmatched": [
+          {
+            "original": "chooses suitable species and maintain them carefully.",
+            "correction": "choose suitable species and maintain them.",
+            "category": "grammar",
+            "offset": 230,
+            "endOffset": 283,
+            "sources": [
+              "qwen"
+            ],
+            "sourceCount": 1,
+            "agreement": "weak",
+            "categoryConflict": false,
+            "reportedCategories": [
+              "grammar"
+            ],
+            "complex": true,
+            "hasVerifiedSyntaxEvidence": false,
+            "grammarCategory": null,
+            "syntaxRules": [],
+            "evidence": [
+              {
+                "original": "chooses suitable species and maintain them carefully.",
+                "correction": "choose suitable species and maintain them.",
+                "category": "grammar",
+                "source": "qwen",
+                "offset": 230,
+                "endOffset": 283,
+                "complex": true,
+                "explanation": "Check whether the word has the grammatical form required by the sentence.",
+                "ruleId": null,
+                "grammarCategory": null,
+                "verified": false,
+                "subject": null,
+                "verbLemma": null,
+                "validationMethod": null
+              }
+            ],
+            "requiresReview": true,
+            "eligibleForAutomaticPenalty": false,
+            "affectsOriginalScore": false,
+            "isCorrect": null,
+            "correctionConflict": true,
+            "evidenceScore": 0,
+            "confidence": "low",
+            "confidenceReasons": [
+              "1 engine(s) support this correction.",
+              "An overlapping alternative correction exists.",
+              "Complex correction requires contextual review."
+            ],
+            "hasRuleEvidence": false,
+            "hasLanguageToolEvidence": false,
+            "hasSyntaxEvidence": false,
+            "supportingRules": [],
+            "countedSources": [
+              "qwen"
+            ],
+            "totalCountedSources": 1,
+            "recommendation": "contextual_review",
+            "context": {
+              "before": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should ",
+              "original": "chooses suitable species and maintain them carefully.",
+              "after": " With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should chooses suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+            },
+            "contextualDecision": "uncertain",
+            "validationMethod": "complex_or_conflicting_correction",
+            "contextualExplanation": "Complex or conflicting correction requires review."
+          }
+        ],
+        "missed": []
+      },
+      "supported": {
+        "matched": [],
+        "unmatched": [],
+        "missed": [
+          {
+            "original": "chooses",
+            "correction": "choose",
+            "acceptableCorrections": [
+              "choose"
+            ],
+            "category": "grammar",
+            "grammarCategory": "modal_verb",
+            "ruleId": "PTE_MODAL_001",
+            "offset": 230,
+            "endOffset": 237,
+            "teacherVerified": false
+          }
+        ]
+      },
+      "uncertainCount": 2,
+      "rejectedCount": 0,
+      "unknownDecisionCount": 0,
+      "expectedScores": {
+        "content": 4,
+        "grammar": 1,
+        "vocabulary": 2,
+        "spelling": 2,
+        "form": 2,
+        "rawScore": 11,
+        "finalScore": 11,
+        "maximumScore": 12,
+        "zeroScoreReasons": []
+      },
+      "actualScore": {
+        "rubricVersion": "1.0.0",
+        "questionType": "listening-sst",
+        "scores": {
+          "content": 4,
+          "grammar": 1,
+          "vocabulary": 2,
+          "spelling": 2,
+          "form": 2
+        },
+        "rawScore": 11,
+        "finalScore": 11,
+        "maximumScore": 12,
+        "percentage": 91.67,
+        "wordCount": 54,
+        "formFeedback": "Your summary meets the required word count.",
+        "zeroScoreReasons": [],
+        "isValid": true
+      },
+      "consistencyWarnings": 1,
+      "executionTimeMs": 1412
+    },
+    {
+      "id": "SST-B04-01",
+      "category": "spelling",
+      "status": "provisional",
+      "evaluable": true,
+      "expectedCount": 1,
+      "proposals": {
+        "matched": [
+          {
+            "expected": {
+              "original": "rainwatter",
+              "correction": "rainwater",
+              "acceptableCorrections": [
+                "rainwater"
+              ],
+              "category": "spelling",
+              "grammarCategory": null,
+              "ruleId": null,
+              "offset": 114,
+              "endOffset": 124,
+              "teacherVerified": false
+            },
+            "actual": {
+              "original": "rainwatter",
+              "correction": "rainwater",
+              "category": "spelling",
+              "offset": 114,
+              "endOffset": 124,
+              "sources": [
+                "nlp",
+                "qwen"
+              ],
+              "sourceCount": 2,
+              "agreement": "moderate",
+              "categoryConflict": false,
+              "reportedCategories": [
+                "spelling"
+              ],
+              "complex": false,
+              "hasVerifiedSyntaxEvidence": false,
+              "grammarCategory": null,
+              "syntaxRules": [],
+              "evidence": [
+                {
+                  "original": "rainwatter",
+                  "correction": "rainwater",
+                  "category": "spelling",
+                  "source": "nlp",
+                  "offset": 114,
+                  "endOffset": 124,
+                  "complex": false,
+                  "explanation": "Possible spelling mistake found.",
+                  "ruleId": "MORFOLOGIK_RULE_EN_AU",
+                  "grammarCategory": null,
+                  "verified": false,
+                  "subject": null,
+                  "verbLemma": null,
+                  "validationMethod": null
+                },
+                {
+                  "original": "rainwatter",
+                  "correction": "rainwater",
+                  "category": "spelling",
+                  "source": "qwen",
+                  "offset": 114,
+                  "endOffset": 124,
+                  "complex": false,
+                  "explanation": "Check the spelling of this word.",
+                  "ruleId": null,
+                  "grammarCategory": null,
+                  "verified": false,
+                  "subject": null,
+                  "verbLemma": null,
+                  "validationMethod": null
+                }
+              ],
+              "requiresReview": true,
+              "eligibleForAutomaticPenalty": false,
+              "affectsOriginalScore": false,
+              "isCorrect": null,
+              "correctionConflict": false,
+              "evidenceScore": 75,
+              "confidence": "medium",
+              "confidenceReasons": [
+                "2 engine(s) support this correction.",
+                "Supported by a matching LanguageTool rule."
+              ],
+              "hasRuleEvidence": true,
+              "hasLanguageToolEvidence": true,
+              "hasSyntaxEvidence": false,
+              "supportingRules": [
+                "MORFOLOGIK_RULE_EN_AU"
+              ],
+              "countedSources": [
+                "nlp",
+                "qwen"
+              ],
+              "totalCountedSources": 2,
+              "recommendation": "verify_correction",
+              "context": {
+                "before": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb ",
+                "original": "rainwatter",
+                "after": " and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+              },
+              "contextualDecision": "supported",
+              "validationMethod": "dictionary_rule_evidence",
+              "contextualExplanation": "A dictionary-based spelling rule and multiple evaluators support this correction."
+            }
+          }
+        ],
+        "unmatched": [
+          {
+            "original": ",",
+            "correction": ".",
+            "category": "grammar",
+            "offset": 164,
+            "endOffset": 165,
+            "sources": [
+              "qwen"
+            ],
+            "sourceCount": 1,
+            "agreement": "weak",
+            "categoryConflict": false,
+            "reportedCategories": [
+              "grammar"
+            ],
+            "complex": false,
+            "hasVerifiedSyntaxEvidence": false,
+            "grammarCategory": null,
+            "syntaxRules": [],
+            "evidence": [
+              {
+                "original": ",",
+                "correction": ".",
+                "category": "grammar",
+                "source": "qwen",
+                "offset": 164,
+                "endOffset": 165,
+                "complex": false,
+                "explanation": "Check the grammatical order of the words.",
+                "ruleId": null,
+                "grammarCategory": null,
+                "verified": false,
+                "subject": null,
+                "verbLemma": null,
+                "validationMethod": null
+              }
+            ],
+            "requiresReview": true,
+            "eligibleForAutomaticPenalty": false,
+            "affectsOriginalScore": false,
+            "isCorrect": null,
+            "correctionConflict": false,
+            "evidenceScore": 20,
+            "confidence": "low",
+            "confidenceReasons": [
+              "1 engine(s) support this correction."
+            ],
+            "hasRuleEvidence": false,
+            "hasLanguageToolEvidence": false,
+            "hasSyntaxEvidence": false,
+            "supportingRules": [],
+            "countedSources": [
+              "qwen"
+            ],
+            "totalCountedSources": 1,
+            "recommendation": "contextual_review",
+            "context": {
+              "before": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems",
+              "original": ",",
+              "after": " while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems. while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+            },
+            "contextualDecision": "uncertain",
+            "validationMethod": "ai_review_only",
+            "contextualExplanation": "AI reasoning is available, but independent grammatical verification is insufficient.",
+            "contextualEvidence": {
+              "grammar": {
+                "success": true,
+                "engine": "PTE Contrastive Grammar Engine",
+                "version": "1.1.0",
+                "original": ",",
+                "correction": ".",
+                "decision": "uncertain",
+                "explanation": "The correction introduces new or changed grammar flags that require review.",
+                "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems. while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalFlags": 1,
+                "correctedFlags": 2,
+                "matchingRules": [],
+                "targetResolved": false,
+                "remainingTargetFlags": [],
+                "unresolvedTargetRules": [],
+                "unchangedFlags": [
+                  {
+                    "ruleId": "MORFOLOGIK_RULE_EN_AU",
+                    "message": "Possible spelling mistake found.",
+                    "offset": 114,
+                    "length": 10,
+                    "original": "rainwatter",
+                    "replacements": [
+                      "rainwater",
+                      "rain watter"
+                    ]
+                  }
+                ],
+                "newFlags": [
+                  {
+                    "ruleId": "UPPERCASE_SENTENCE_START",
+                    "message": "This sentence does not start with an uppercase letter.",
+                    "offset": 166,
+                    "length": 5,
+                    "original": "while",
+                    "replacements": [
+                      "While"
+                    ]
+                  }
+                ],
+                "totalUnchangedFlags": 1,
+                "totalNewFlags": 1,
+                "executionTimeMs": 113,
+                "requiresReview": true,
+                "eligibleForAutomaticPenalty": false,
+                "affectsOriginalScore": false
+              },
+              "syntax": {
+                "success": true,
+                "engine": "PTE Contrastive Syntax Engine",
+                "version": "1.1.0",
+                "provider": "spacy",
+                "original": ",",
+                "correction": ".",
+                "decision": "uncertain",
+                "explanation": "Complex replacement requires review.",
+                "executionTimeMs": 0,
+                "paidAPIUsed": false,
+                "requiresReview": true,
+                "eligibleForAutomaticPenalty": false,
+                "affectsOriginalScore": false
+              },
+              "contextualAI": {
+                "success": true,
+                "engine": "PTE Contextual AI Engine",
+                "version": "1.0.0",
+                "provider": "ollama",
+                "original": ",",
+                "correction": ".",
+                "decision": "supported",
+                "explanation": "The original text uses a comma to separate two independent clauses, which is incorrect. The correction replaces the comma with a period, making each clause a separate sentence. This improves clarity and adheres to the rule that independent clauses should be separated by appropriate punctuation, such as a period, semicolon, or conjunction with a coordinating conjunction.",
+                "model": "qwen2.5:7b",
+                "validationMethod": "local_ai_context",
+                "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems. while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalIsAcceptable": false,
+                "correctionIsAcceptable": true,
+                "meaningPreserved": true,
+                "grammarCategory": "punctuation",
+                "usage": {
+                  "inputTokens": 338,
+                  "outputTokens": 118,
+                  "totalTokens": 456
+                },
+                "paidAPIUsed": false,
+                "executionTimeMs": 2285,
+                "requiresReview": true,
+                "eligibleForAutomaticPenalty": false,
+                "affectsOriginalScore": false
+              }
+            },
+            "aiSuggestedDecision": "supported",
+            "localAIUsed": true,
+            "localUsage": {
+              "inputTokens": 338,
+              "outputTokens": 118,
+              "totalTokens": 456
+            },
+            "contextualExecutionTimeMs": 2399
+          },
+          {
+            "original": "while",
+            "correction": "Trees",
+            "category": "grammar",
+            "offset": 166,
+            "endOffset": 171,
+            "sources": [
+              "qwen"
+            ],
+            "sourceCount": 1,
+            "agreement": "weak",
+            "categoryConflict": false,
+            "reportedCategories": [
+              "grammar"
+            ],
+            "complex": false,
+            "hasVerifiedSyntaxEvidence": false,
+            "grammarCategory": null,
+            "syntaxRules": [],
+            "evidence": [
+              {
+                "original": "while",
+                "correction": "Trees",
+                "category": "grammar",
+                "source": "qwen",
+                "offset": 166,
+                "endOffset": 171,
+                "complex": false,
+                "explanation": "Check the grammatical order of the words.",
+                "ruleId": null,
+                "grammarCategory": null,
+                "verified": false,
+                "subject": null,
+                "verbLemma": null,
+                "validationMethod": null
+              }
+            ],
+            "requiresReview": true,
+            "eligibleForAutomaticPenalty": false,
+            "affectsOriginalScore": false,
+            "isCorrect": null,
+            "correctionConflict": false,
+            "evidenceScore": 20,
+            "confidence": "low",
+            "confidenceReasons": [
+              "1 engine(s) support this correction."
+            ],
+            "hasRuleEvidence": false,
+            "hasLanguageToolEvidence": false,
+            "hasSyntaxEvidence": false,
+            "supportingRules": [],
+            "countedSources": [
+              "qwen"
+            ],
+            "totalCountedSources": 1,
+            "recommendation": "contextual_review",
+            "context": {
+              "before": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, ",
+              "original": "while",
+              "after": " connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, Trees connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+            },
+            "contextualDecision": "uncertain",
+            "validationMethod": "ai_review_only",
+            "contextualExplanation": "AI reasoning is available, but independent grammatical verification is insufficient.",
+            "contextualEvidence": {
+              "grammar": {
+                "success": true,
+                "engine": "PTE Contrastive Grammar Engine",
+                "version": "1.1.0",
+                "original": "while",
+                "correction": "Trees",
+                "decision": "uncertain",
+                "explanation": "Additional contextual evidence is required.",
+                "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, Trees connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalFlags": 1,
+                "correctedFlags": 1,
+                "matchingRules": [],
+                "targetResolved": false,
+                "remainingTargetFlags": [],
+                "unresolvedTargetRules": [],
+                "unchangedFlags": [
+                  {
+                    "ruleId": "MORFOLOGIK_RULE_EN_AU",
+                    "message": "Possible spelling mistake found.",
+                    "offset": 114,
+                    "length": 10,
+                    "original": "rainwatter",
+                    "replacements": [
+                      "rainwater",
+                      "rain watter"
+                    ]
+                  }
+                ],
+                "newFlags": [],
+                "totalUnchangedFlags": 1,
+                "totalNewFlags": 0,
+                "executionTimeMs": 250,
+                "requiresReview": true,
+                "eligibleForAutomaticPenalty": false,
+                "affectsOriginalScore": false
+              },
+              "syntax": {
+                "success": true,
+                "engine": "PTE Contrastive Syntax Engine",
+                "version": "1.1.0",
+                "provider": "spacy",
+                "original": "while",
+                "correction": "Trees",
+                "decision": "uncertain",
+                "explanation": "The same grammatical relationship could not be independently verified.",
+                "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, Trees connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalRule": null,
+                "correctedRule": null,
+                "originalPossibleErrors": 0,
+                "correctedPossibleErrors": 0,
+                "executionTimeMs": 173,
+                "paidAPIUsed": false,
+                "requiresReview": true,
+                "eligibleForAutomaticPenalty": false,
+                "affectsOriginalScore": false
+              },
+              "contextualAI": {
+                "success": true,
+                "engine": "PTE Contextual AI Engine",
+                "version": "1.0.0",
+                "provider": "ollama",
+                "original": "while",
+                "correction": "Trees",
+                "decision": "supported",
+                "explanation": "The original text has a subject-verb disagreement. 'Their roots' is correctly plural, but 'Trees connected trees' is awkward and unclear. The corrected version removes the unnecessary 'Trees' and maintains the intended meaning without changing the subject-verb agreement.",
+                "model": "qwen2.5:7b",
+                "validationMethod": "local_ai_context",
+                "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, Trees connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalIsAcceptable": false,
+                "correctionIsAcceptable": true,
+                "meaningPreserved": true,
+                "grammarCategory": "subject_verb_agreement",
+                "usage": {
+                  "inputTokens": 339,
+                  "outputTokens": 106,
+                  "totalTokens": 445
+                },
+                "paidAPIUsed": false,
+                "executionTimeMs": 1834,
+                "requiresReview": true,
+                "eligibleForAutomaticPenalty": false,
+                "affectsOriginalScore": false
+              }
+            },
+            "aiSuggestedDecision": "supported",
+            "localAIUsed": true,
+            "localUsage": {
+              "inputTokens": 339,
+              "outputTokens": 106,
+              "totalTokens": 445
+            },
+            "contextualExecutionTimeMs": 2084
+          },
+          {
+            "original": "connected",
+            "correction": "create",
+            "category": "grammar",
+            "offset": 172,
+            "endOffset": 181,
+            "sources": [
+              "qwen"
+            ],
+            "sourceCount": 1,
+            "agreement": "weak",
+            "categoryConflict": false,
+            "reportedCategories": [
+              "grammar"
+            ],
+            "complex": false,
+            "hasVerifiedSyntaxEvidence": false,
+            "grammarCategory": null,
+            "syntaxRules": [],
+            "evidence": [
+              {
+                "original": "connected",
+                "correction": "create",
+                "category": "grammar",
+                "source": "qwen",
+                "offset": 172,
+                "endOffset": 181,
+                "complex": false,
+                "explanation": "Check the grammatical order of the words.",
+                "ruleId": null,
+                "grammarCategory": null,
+                "verified": false,
+                "subject": null,
+                "verbLemma": null,
+                "validationMethod": null
+              }
+            ],
+            "requiresReview": true,
+            "eligibleForAutomaticPenalty": false,
+            "affectsOriginalScore": false,
+            "isCorrect": null,
+            "correctionConflict": false,
+            "evidenceScore": 20,
+            "confidence": "low",
+            "confidenceReasons": [
+              "1 engine(s) support this correction."
+            ],
+            "hasRuleEvidence": false,
+            "hasLanguageToolEvidence": false,
+            "hasSyntaxEvidence": false,
+            "supportingRules": [],
+            "countedSources": [
+              "qwen"
+            ],
+            "totalCountedSources": 1,
+            "recommendation": "contextual_review",
+            "context": {
+              "before": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while ",
+              "original": "connected",
+              "after": " trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while create trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+            },
+            "contextualDecision": "uncertain",
+            "validationMethod": "ai_review_only",
+            "contextualExplanation": "AI reasoning is available, but independent grammatical verification is insufficient.",
+            "contextualEvidence": {
+              "grammar": {
+                "success": true,
+                "engine": "PTE Contrastive Grammar Engine",
+                "version": "1.1.0",
+                "original": "connected",
+                "correction": "create",
+                "decision": "uncertain",
+                "explanation": "Additional contextual evidence is required.",
+                "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while create trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalFlags": 1,
+                "correctedFlags": 1,
+                "matchingRules": [],
+                "targetResolved": false,
+                "remainingTargetFlags": [],
+                "unresolvedTargetRules": [],
+                "unchangedFlags": [
+                  {
+                    "ruleId": "MORFOLOGIK_RULE_EN_AU",
+                    "message": "Possible spelling mistake found.",
+                    "offset": 114,
+                    "length": 10,
+                    "original": "rainwatter",
+                    "replacements": [
+                      "rainwater",
+                      "rain watter"
+                    ]
+                  }
+                ],
+                "newFlags": [],
+                "totalUnchangedFlags": 1,
+                "totalNewFlags": 0,
+                "executionTimeMs": 162,
+                "requiresReview": true,
+                "eligibleForAutomaticPenalty": false,
+                "affectsOriginalScore": false
+              },
+              "syntax": {
+                "success": true,
+                "engine": "PTE Contrastive Syntax Engine",
+                "version": "1.1.0",
+                "provider": "spacy",
+                "original": "connected",
+                "correction": "create",
+                "decision": "uncertain",
+                "explanation": "The same grammatical relationship could not be independently verified.",
+                "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while create trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalRule": null,
+                "correctedRule": null,
+                "originalPossibleErrors": 0,
+                "correctedPossibleErrors": 0,
+                "executionTimeMs": 105,
+                "paidAPIUsed": false,
+                "requiresReview": true,
+                "eligibleForAutomaticPenalty": false,
+                "affectsOriginalScore": false
+              },
+              "contextualAI": {
+                "success": true,
+                "engine": "PTE Contextual AI Engine",
+                "version": "1.0.0",
+                "provider": "ollama",
+                "original": "connected",
+                "correction": "create",
+                "decision": "rejected",
+                "explanation": "The verb 'create' is not the correct form to use in this context. 'Connected' is the correct adjective to describe the relationship between trees, and 'create' does not fit the sentence structure. Both versions are grammatically acceptable, but the original is the correct choice.",
+                "model": "qwen2.5:7b",
+                "validationMethod": "local_ai_context",
+                "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while create trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalIsAcceptable": true,
+                "correctionIsAcceptable": true,
+                "meaningPreserved": true,
+                "grammarCategory": "verb_form",
+                "usage": {
+                  "inputTokens": 339,
+                  "outputTokens": 108,
+                  "totalTokens": 447
+                },
+                "paidAPIUsed": false,
+                "executionTimeMs": 2058,
+                "requiresReview": true,
+                "eligibleForAutomaticPenalty": false,
+                "affectsOriginalScore": false
+              }
+            },
+            "aiSuggestedDecision": "rejected",
+            "localAIUsed": true,
+            "localUsage": {
+              "inputTokens": 339,
+              "outputTokens": 108,
+              "totalTokens": 447
+            },
+            "contextualExecutionTimeMs": 2220
+          },
+          {
+            "original": "trees",
+            "correction": "shelter",
+            "category": "grammar",
+            "offset": 182,
+            "endOffset": 187,
+            "sources": [
+              "qwen"
+            ],
+            "sourceCount": 1,
+            "agreement": "weak",
+            "categoryConflict": false,
+            "reportedCategories": [
+              "grammar"
+            ],
+            "complex": false,
+            "hasVerifiedSyntaxEvidence": false,
+            "grammarCategory": null,
+            "syntaxRules": [],
+            "evidence": [
+              {
+                "original": "trees",
+                "correction": "shelter",
+                "category": "grammar",
+                "source": "qwen",
+                "offset": 182,
+                "endOffset": 187,
+                "complex": false,
+                "explanation": "Check the grammatical order of the words.",
+                "ruleId": null,
+                "grammarCategory": null,
+                "verified": false,
+                "subject": null,
+                "verbLemma": null,
+                "validationMethod": null
+              }
+            ],
+            "requiresReview": true,
+            "eligibleForAutomaticPenalty": false,
+            "affectsOriginalScore": false,
+            "isCorrect": null,
+            "correctionConflict": false,
+            "evidenceScore": 20,
+            "confidence": "low",
+            "confidenceReasons": [
+              "1 engine(s) support this correction."
+            ],
+            "hasRuleEvidence": false,
+            "hasLanguageToolEvidence": false,
+            "hasSyntaxEvidence": false,
+            "supportingRules": [],
+            "countedSources": [
+              "qwen"
+            ],
+            "totalCountedSources": 1,
+            "recommendation": "contextual_review",
+            "context": {
+              "before": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected ",
+              "original": "trees",
+              "after": " support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected shelter support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+            },
+            "contextualDecision": "uncertain",
+            "validationMethod": "insufficient_evidence",
+            "contextualExplanation": "Insufficient grammatical evidence to verify this correction.",
+            "contextualEvidence": {
+              "grammar": {
+                "success": true,
+                "engine": "PTE Contrastive Grammar Engine",
+                "version": "1.1.0",
+                "original": "trees",
+                "correction": "shelter",
+                "decision": "uncertain",
+                "explanation": "Additional contextual evidence is required.",
+                "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected shelter support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalFlags": 1,
+                "correctedFlags": 1,
+                "matchingRules": [],
+                "targetResolved": false,
+                "remainingTargetFlags": [],
+                "unresolvedTargetRules": [],
+                "unchangedFlags": [
+                  {
+                    "ruleId": "MORFOLOGIK_RULE_EN_AU",
+                    "message": "Possible spelling mistake found.",
+                    "offset": 114,
+                    "length": 10,
+                    "original": "rainwatter",
+                    "replacements": [
+                      "rainwater",
+                      "rain watter"
+                    ]
+                  }
+                ],
+                "newFlags": [],
+                "totalUnchangedFlags": 1,
+                "totalNewFlags": 0,
+                "executionTimeMs": 134,
+                "requiresReview": true,
+                "eligibleForAutomaticPenalty": false,
+                "affectsOriginalScore": false
+              },
+              "syntax": {
+                "success": true,
+                "engine": "PTE Contrastive Syntax Engine",
+                "version": "1.1.0",
+                "provider": "spacy",
+                "original": "trees",
+                "correction": "shelter",
+                "decision": "uncertain",
+                "explanation": "The same grammatical relationship could not be independently verified.",
+                "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected shelter support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalRule": null,
+                "correctedRule": null,
+                "originalPossibleErrors": 0,
+                "correctedPossibleErrors": 0,
+                "executionTimeMs": 96,
+                "paidAPIUsed": false,
+                "requiresReview": true,
+                "eligibleForAutomaticPenalty": false,
+                "affectsOriginalScore": false
+              },
+              "contextualAI": null
+            },
+            "aiSuggestedDecision": null,
+            "localAIUsed": false,
+            "localUsage": null,
+            "contextualExecutionTimeMs": 134
+          },
+          {
+            "original": "support",
+            "correction": "for",
+            "category": "grammar",
+            "offset": 188,
+            "endOffset": 195,
+            "sources": [
+              "qwen"
+            ],
+            "sourceCount": 1,
+            "agreement": "weak",
+            "categoryConflict": false,
+            "reportedCategories": [
+              "grammar"
+            ],
+            "complex": false,
+            "hasVerifiedSyntaxEvidence": false,
+            "grammarCategory": null,
+            "syntaxRules": [],
+            "evidence": [
+              {
+                "original": "support",
+                "correction": "for",
+                "category": "grammar",
+                "source": "qwen",
+                "offset": 188,
+                "endOffset": 195,
+                "complex": false,
+                "explanation": "Check the grammatical order of the words.",
+                "ruleId": null,
+                "grammarCategory": null,
+                "verified": false,
+                "subject": null,
+                "verbLemma": null,
+                "validationMethod": null
+              }
+            ],
+            "requiresReview": true,
+            "eligibleForAutomaticPenalty": false,
+            "affectsOriginalScore": false,
+            "isCorrect": null,
+            "correctionConflict": false,
+            "evidenceScore": 20,
+            "confidence": "low",
+            "confidenceReasons": [
+              "1 engine(s) support this correction."
+            ],
+            "hasRuleEvidence": false,
+            "hasLanguageToolEvidence": false,
+            "hasSyntaxEvidence": false,
+            "supportingRules": [],
+            "countedSources": [
+              "qwen"
+            ],
+            "totalCountedSources": 1,
+            "recommendation": "contextual_review",
+            "context": {
+              "before": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees ",
+              "original": "support",
+              "after": " birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees for birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+            },
+            "contextualDecision": "uncertain",
+            "validationMethod": "insufficient_evidence",
+            "contextualExplanation": "Insufficient grammatical evidence to verify this correction.",
+            "contextualEvidence": {
+              "grammar": {
+                "success": true,
+                "engine": "PTE Contrastive Grammar Engine",
+                "version": "1.1.0",
+                "original": "support",
+                "correction": "for",
+                "decision": "uncertain",
+                "explanation": "Additional contextual evidence is required.",
+                "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees for birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalFlags": 1,
+                "correctedFlags": 1,
+                "matchingRules": [],
+                "targetResolved": false,
+                "remainingTargetFlags": [],
+                "unresolvedTargetRules": [],
+                "unchangedFlags": [
+                  {
+                    "ruleId": "MORFOLOGIK_RULE_EN_AU",
+                    "message": "Possible spelling mistake found.",
+                    "offset": 114,
+                    "length": 10,
+                    "original": "rainwatter",
+                    "replacements": [
+                      "rainwater",
+                      "rain watter"
+                    ]
+                  }
+                ],
+                "newFlags": [],
+                "totalUnchangedFlags": 1,
+                "totalNewFlags": 0,
+                "executionTimeMs": 123,
+                "requiresReview": true,
+                "eligibleForAutomaticPenalty": false,
+                "affectsOriginalScore": false
+              },
+              "syntax": {
+                "success": true,
+                "engine": "PTE Contrastive Syntax Engine",
+                "version": "1.1.0",
+                "provider": "spacy",
+                "original": "support",
+                "correction": "for",
+                "decision": "uncertain",
+                "explanation": "The same grammatical relationship could not be independently verified.",
+                "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees for birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalRule": {
+                  "ruleId": "PTE_SVA_001",
+                  "category": "subject_verb_agreement",
+                  "subject": "trees",
+                  "subjectLemma": "tree",
+                  "subjectOffset": 182,
+                  "subjectNumber": [
+                    "Plur"
+                  ],
+                  "subjectPOS": "NOUN",
+                  "verb": "support",
+                  "verbLemma": "support",
+                  "verbOffset": 188,
+                  "verbTag": "VBP",
+                  "verbForm": [
+                    "Fin"
+                  ],
+                  "sentence": "Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects.",
+                  "sentenceOffset": 95,
+                  "sentenceEndOffset": 214,
+                  "decision": "uncertain",
+                  "explanation": "Complex clause requires review.",
+                  "requiresReview": true,
+                  "eligibleForAutomaticPenalty": false,
+                  "affectsOriginalScore": false
+                },
+                "correctedRule": null,
+                "originalPossibleErrors": 0,
+                "correctedPossibleErrors": 0,
+                "executionTimeMs": 86,
+                "paidAPIUsed": false,
+                "requiresReview": true,
+                "eligibleForAutomaticPenalty": false,
+                "affectsOriginalScore": false
+              },
+              "contextualAI": null
+            },
+            "aiSuggestedDecision": null,
+            "localAIUsed": false,
+            "localUsage": null,
+            "contextualExecutionTimeMs": 123
+          },
+          {
+            "original": "Councils should choose suitable species and maintain them carefully.",
+            "correction": "Councils must select species suited to local conditions and maintain them throughout their lives.",
+            "category": "grammar",
+            "offset": 215,
+            "endOffset": 283,
+            "sources": [
+              "qwen"
+            ],
+            "sourceCount": 1,
+            "agreement": "weak",
+            "categoryConflict": false,
+            "reportedCategories": [
+              "grammar"
+            ],
+            "complex": true,
+            "hasVerifiedSyntaxEvidence": false,
+            "grammarCategory": null,
+            "syntaxRules": [],
+            "evidence": [
+              {
+                "original": "Councils should choose suitable species and maintain them carefully.",
+                "correction": "Councils must select species suited to local conditions and maintain them throughout their lives.",
+                "category": "grammar",
+                "source": "qwen",
+                "offset": 215,
+                "endOffset": 283,
+                "complex": true,
+                "explanation": "Check whether the word has the grammatical form required by the sentence.",
+                "ruleId": null,
+                "grammarCategory": null,
+                "verified": false,
+                "subject": null,
+                "verbLemma": null,
+                "validationMethod": null
+              }
+            ],
+            "requiresReview": true,
+            "eligibleForAutomaticPenalty": false,
+            "affectsOriginalScore": false,
+            "isCorrect": null,
+            "correctionConflict": false,
+            "evidenceScore": 0,
+            "confidence": "low",
+            "confidenceReasons": [
+              "1 engine(s) support this correction.",
+              "Complex correction requires contextual review."
+            ],
+            "hasRuleEvidence": false,
+            "hasLanguageToolEvidence": false,
+            "hasSyntaxEvidence": false,
+            "supportingRules": [],
+            "countedSources": [
+              "qwen"
+            ],
+            "totalCountedSources": 1,
+            "recommendation": "contextual_review",
+            "context": {
+              "before": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. ",
+              "original": "Councils should choose suitable species and maintain them carefully.",
+              "after": " With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+              "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils must select species suited to local conditions and maintain them throughout their lives. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+            },
+            "contextualDecision": "uncertain",
+            "validationMethod": "complex_or_conflicting_correction",
+            "contextualExplanation": "Complex or conflicting correction requires review."
+          }
+        ],
+        "missed": []
+      },
+      "supported": {
+        "matched": [
+          {
+            "expected": {
+              "original": "rainwatter",
+              "correction": "rainwater",
+              "acceptableCorrections": [
+                "rainwater"
+              ],
+              "category": "spelling",
+              "grammarCategory": null,
+              "ruleId": null,
+              "offset": 114,
+              "endOffset": 124,
+              "teacherVerified": false
+            },
+            "actual": {
+              "original": "rainwatter",
+              "correction": "rainwater",
+              "category": "spelling",
+              "offset": 114,
+              "endOffset": 124,
+              "sources": [
+                "nlp",
+                "qwen"
+              ],
+              "sourceCount": 2,
+              "agreement": "moderate",
+              "categoryConflict": false,
+              "reportedCategories": [
+                "spelling"
+              ],
+              "complex": false,
+              "hasVerifiedSyntaxEvidence": false,
+              "grammarCategory": null,
+              "syntaxRules": [],
+              "evidence": [
+                {
+                  "original": "rainwatter",
+                  "correction": "rainwater",
+                  "category": "spelling",
+                  "source": "nlp",
+                  "offset": 114,
+                  "endOffset": 124,
+                  "complex": false,
+                  "explanation": "Possible spelling mistake found.",
+                  "ruleId": "MORFOLOGIK_RULE_EN_AU",
+                  "grammarCategory": null,
+                  "verified": false,
+                  "subject": null,
+                  "verbLemma": null,
+                  "validationMethod": null
+                },
+                {
+                  "original": "rainwatter",
+                  "correction": "rainwater",
+                  "category": "spelling",
+                  "source": "qwen",
+                  "offset": 114,
+                  "endOffset": 124,
+                  "complex": false,
+                  "explanation": "Check the spelling of this word.",
+                  "ruleId": null,
+                  "grammarCategory": null,
+                  "verified": false,
+                  "subject": null,
+                  "verbLemma": null,
+                  "validationMethod": null
+                }
+              ],
+              "requiresReview": true,
+              "eligibleForAutomaticPenalty": false,
+              "affectsOriginalScore": false,
+              "isCorrect": null,
+              "correctionConflict": false,
+              "evidenceScore": 75,
+              "confidence": "medium",
+              "confidenceReasons": [
+                "2 engine(s) support this correction.",
+                "Supported by a matching LanguageTool rule."
+              ],
+              "hasRuleEvidence": true,
+              "hasLanguageToolEvidence": true,
+              "hasSyntaxEvidence": false,
+              "supportingRules": [
+                "MORFOLOGIK_RULE_EN_AU"
+              ],
+              "countedSources": [
+                "nlp",
+                "qwen"
+              ],
+              "totalCountedSources": 2,
+              "recommendation": "verify_correction",
+              "context": {
+                "before": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb ",
+                "original": "rainwatter",
+                "after": " and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "originalText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwatter and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city.",
+                "correctedText": "The lecture explains how urban trees provide shade and reduce temperatures during hot weather. Their roots absorb rainwater and reduce pressure on drainage systems, while connected trees support birds and insects. Councils should choose suitable species and maintain them carefully. With appropriate planning, greener streets can improve the comfort of residents throughout the city."
+              },
+              "contextualDecision": "supported",
+              "validationMethod": "dictionary_rule_evidence",
+              "contextualExplanation": "A dictionary-based spelling rule and multiple evaluators support this correction."
+            }
+          }
+        ],
+        "unmatched": [],
+        "missed": []
+      },
+      "uncertainCount": 6,
+      "rejectedCount": 0,
+      "unknownDecisionCount": 0,
+      "expectedScores": {
+        "content": 4,
+        "grammar": 2,
+        "vocabulary": 2,
+        "spelling": 1,
+        "form": 2,
+        "rawScore": 11,
+        "finalScore": 11,
+        "maximumScore": 12,
+        "zeroScoreReasons": []
+      },
+      "actualScore": {
+        "rubricVersion": "1.0.0",
+        "questionType": "listening-sst",
+        "scores": {
+          "content": 4,
+          "grammar": 1,
+          "vocabulary": 2,
+          "spelling": 2,
+          "form": 2
+        },
+        "rawScore": 11,
+        "finalScore": 11,
+        "maximumScore": 12,
+        "percentage": 91.67,
+        "wordCount": 54,
+        "formFeedback": "Your summary meets the required word count.",
+        "zeroScoreReasons": [],
+        "isValid": true
+      },
+      "consistencyWarnings": 2,
+      "executionTimeMs": 9406
+    }
+  ]
+}

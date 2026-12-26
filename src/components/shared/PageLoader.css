@@ -1,0 +1,136 @@
+/* =========================================
+   GLOBAL PTE LOADING SCREEN
+========================================= */
+
+.pte-page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: radial-gradient(
+    ellipse at center,
+    #f0eaff 0%,
+    #faf8ff 50%,
+    #ffffff 100%
+  );
+
+  font-family: "Urbanist", sans-serif;
+}
+
+.pte-loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+  animation: pteLoaderFadeIn 0.3s ease;
+}
+
+/* Circular loading animation */
+
+.pte-loader-circle {
+  position: relative;
+  width: 84px;
+  height: 84px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 24px;
+}
+
+.pte-loader-spinner {
+  position: absolute;
+  inset: 0;
+
+  border: 5px solid #e0daff;
+  border-top-color: #7653e3;
+  border-right-color: #530783;
+  border-radius: 50%;
+
+  animation: pteLoaderSpin 0.9s linear infinite;
+}
+
+.pte-loader-circle i {
+  font-size: 29px;
+  color: #7653e3;
+}
+
+/* Loading text */
+
+.pte-loader-content h2 {
+  margin: 0 0 10px;
+  color: #530783;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.pte-loader-content p {
+  margin: 0;
+  color: #827993;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Animated progress bar */
+
+.pte-loader-progress {
+  width: 180px;
+  height: 5px;
+  margin-top: 26px;
+
+  background: #e0daff;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.pte-loader-progress-bar {
+  width: 40%;
+  height: 100%;
+  border-radius: 20px;
+
+  background: linear-gradient(90deg, #530783, #7653e3);
+
+  animation: pteLoaderProgress 1.5s ease-in-out infinite;
+}
+
+/* Animations */
+
+@keyframes pteLoaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pteLoaderProgress {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+@keyframes pteLoaderFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pte-loader-spinner,
+  .pte-loader-progress-bar,
+  .pte-loader-content {
+    animation: none;
+  }
+}

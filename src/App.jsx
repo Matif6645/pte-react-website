@@ -1,3 +1,5 @@
+import PTEHomepage from "./pages/homepage/PTEHomepage.jsx";
+import PageLoader from "./components/shared/PageLoader";
 import { lazy, Suspense, useEffect, useState } from "react";
 import {
   Navigate,
@@ -344,7 +346,7 @@ function App() {
 
   function Protected({ role, children }) {
     if (authLoading)
-      return <p style={{ padding: 30 }}>Checking your account...</p>;
+      return <PageLoader title="Checking your account" message="Securely verifying your session..." />;
     if (!authUser || userRole !== role) return <Navigate to="/login" replace />;
     return children;
   }
@@ -388,6 +390,11 @@ function App() {
           onLogout={handleAdminLogout}
           onStartPractice={openStudentPractice}
           practiceContent={renderPractice(selectedView)}
+          practiceQuestionName={
+            Object.keys(ITEM_VIEWS).find(
+              (name) => ITEM_VIEWS[name] === selectedView
+            ) || ""
+          }
         />
       );
     }
@@ -395,9 +402,9 @@ function App() {
   }
 
   return (
-    <Suspense fallback={<p style={{ padding: 30 }}>Loading page...</p>}>
+    <Suspense fallback={<PageLoader />}>
       <Routes>
-        <Route path="/" element={<PracticePage />} />
+        <Route path="/" element={<PTEHomepage />} />
         <Route
           path="/signup"
           element={
@@ -451,3 +458,5 @@ function App() {
 }
 
 export default App;
+
+

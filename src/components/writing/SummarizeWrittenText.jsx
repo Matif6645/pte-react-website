@@ -1,3 +1,5 @@
+import { countWords as sharedCountWords } from "../../utils/wordCount.js";
+
 import { useEffect, useMemo, useState } from "react";
 
 import { getMergedQuestions } from "../../admin/practiceQuestions";
@@ -59,10 +61,7 @@ const defaultQuestions = [
 // =====================================
 
 function countWords(text) {
-  return String(text || "")
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean).length;
+  return sharedCountWords(text);
 }
 
 function parseSeconds(time) {

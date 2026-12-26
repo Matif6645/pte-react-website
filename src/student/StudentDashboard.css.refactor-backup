@@ -1,0 +1,1552 @@
+/* =========================================
+   PTE ACADEMY - STUDENT DASHBOARD
+   Theme: Purple / Lavender
+   Font: Urbanist
+========================================= */
+
+/* =========================================
+   GLOBAL DASHBOARD WRAPPER
+========================================= */
+
+.student-dashboard-wrapper {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+
+  overflow: hidden;
+
+  background: #f8f7ff;
+  font-family: "Urbanist", sans-serif;
+  box-sizing: border-box;
+}
+
+.student-dashboard-wrapper *,
+.student-dashboard-wrapper *::before,
+.student-dashboard-wrapper *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   FULL WIDTH WEBSITE HEADER
+========================================= */
+
+.student-top-header {
+  position: relative;
+  z-index: 20;
+
+  display: block;
+  width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
+
+  margin: 0;
+  padding: 0;
+
+  background: #e0daff;
+  border-bottom: 1px solid #e9e3ff;
+}
+
+.student-top-header > * {
+  width: 100%;
+  max-width: none;
+}
+
+/* =========================================
+   MAIN DASHBOARD LAYOUT
+   Header above
+   Sidebar left
+   Content right
+========================================= */
+
+.student-layout {
+  display: flex;
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+
+  background: #f8f7ff;
+  overflow: hidden;
+}
+
+/* =========================================
+   SIDEBAR POSITIONING
+   Existing sidebar design remains unchanged.
+========================================= */
+
+.student-layout > aside,
+.student-layout > .student-sidebar {
+  position: relative;
+  top: auto;
+  left: auto;
+
+  flex-shrink: 0;
+  align-self: stretch;
+
+  height: 100%;
+  min-height: 0;
+
+  margin: 0;
+  overflow-y: auto;
+}
+
+/* =========================================
+   MAIN CONTENT AREA
+   Only main content scrolls vertically.
+========================================= */
+
+.student-main {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+
+  margin: 0;
+  padding: 20px 24px;
+
+  background: #f8f7ff;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior-y: contain;
+}
+
+/* =========================================
+   INDIVIDUAL PRACTICE PAGES
+   Preserve existing question layouts.
+========================================= */
+
+.student-main:has(.student-practice-content) {
+  padding: 12px 16px;
+}
+
+.student-practice-content {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  height: auto;
+
+  margin: 0;
+  padding: 0;
+
+  overflow: visible;
+}
+
+.student-practice-content > * {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   ADDITIONAL CONTENT WRAPPERS
+========================================= */
+
+.student-content-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+.student-main-content {
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior-y: contain;
+}
+
+/* =========================================
+   SHARED PAGE SECTION
+========================================= */
+
+.student-section {
+  width: 100%;
+
+  margin: 0;
+  padding: 28px;
+
+  background: #ffffff;
+
+  border: 1px solid #e9e3ff;
+  border-radius: 18px;
+}
+
+.student-section h1 {
+  margin: 0 0 10px;
+
+  color: #192744;
+
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.student-section p {
+  margin: 0;
+
+  color: #647089;
+
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   SHARED BUTTONS
+========================================= */
+
+.student-section button {
+  margin-top: 20px;
+  padding: 12px 22px;
+
+  background: #7653e3;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 10px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.student-section button:hover {
+  background: #633bd5;
+  transform: translateY(-1px);
+}
+
+.student-section button:focus-visible {
+  outline: 3px solid #b5a0ff;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   ORIGINAL PRACTICE GRID
+   Retained for compatibility.
+========================================= */
+
+.student-practice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+
+  width: 100%;
+  margin-top: 24px;
+}
+
+.student-practice-grid button {
+  width: 100%;
+
+  margin-top: 0;
+  padding: 28px 20px;
+
+  background: #ffffff;
+  color: #192744;
+
+  border: 1px solid #e0daff;
+  border-radius: 14px;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.student-practice-grid button:hover {
+  background: #f4f0ff;
+  color: #192744;
+  border-color: #7653e3;
+
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   NEW PTE PRACTICE HOMEPAGE
+========================================= */
+
+.pte-practice-home {
+  width: 100%;
+  min-width: 0;
+
+  color: #192744;
+  font-family: "Urbanist", sans-serif;
+
+  /* Adapt to the space beside the sidebar. */
+  container-type: inline-size;
+}
+
+/* =========================================
+   PRACTICE HERO SECTION
+========================================= */
+
+.pte-practice-hero {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  padding: 26px 30px;
+  margin-bottom: 22px;
+
+  border: 1px solid #e1d5ff;
+  border-radius: 18px;
+
+  background: linear-gradient(115deg, #ffffff 5%, #f3edff 55%, #e4d5ff 100%);
+
+  overflow: hidden;
+}
+
+/* Decorative background circle */
+
+.pte-practice-hero::after {
+  content: "";
+
+  position: absolute;
+  right: -65px;
+  top: -85px;
+
+  width: 280px;
+  height: 280px;
+
+  border-radius: 50%;
+  background: rgba(118, 83, 227, 0.08);
+
+  pointer-events: none;
+}
+
+.pte-practice-hero > div {
+  position: relative;
+  z-index: 1;
+}
+
+/* Small heading above main title */
+
+.pte-practice-eyebrow {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+  margin-bottom: 10px;
+
+  color: #7653e3;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.pte-practice-eyebrow::after {
+  content: "";
+
+  width: 65px;
+  height: 2px;
+
+  background: linear-gradient(90deg, #7653e3, transparent);
+}
+
+/* Main heading */
+
+.pte-practice-hero h1 {
+  margin: 0 0 10px;
+
+  color: #192744;
+
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.pte-practice-hero h1 span {
+  color: #7653e3;
+}
+
+/* Main description */
+
+.pte-practice-hero p {
+  max-width: 740px;
+  margin: 0;
+
+  color: #647089;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   HERO ILLUSTRATION
+========================================= */
+
+.pte-hero-art {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 180px;
+  height: 110px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: linear-gradient(135deg, #f0e8ff, #d4c1ff);
+}
+
+.pte-hero-art .fa-laptop {
+  color: #7653e3;
+  font-size: 85px;
+
+  filter: drop-shadow(0 7px 5px rgba(83, 7, 131, 0.17));
+}
+
+.pte-hero-art .fa-headphones {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+
+  color: #530783;
+  font-size: 48px;
+
+  filter: drop-shadow(0 5px 5px rgba(83, 7, 131, 0.17));
+}
+
+/* =========================================
+   QUESTION BANK GRID
+   Two equal-width question banks.
+========================================= */
+
+.pte-bank-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+/* =========================================
+   SHARED QUESTION BANK CARD
+========================================= */
+
+.pte-bank-card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  border: 1px solid #ddd1ff;
+  border-radius: 18px;
+
+  background: #ffffff;
+
+  overflow: hidden;
+
+  box-shadow: 0 5px 18px rgba(83, 7, 131, 0.07);
+
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.pte-bank-card:hover {
+  border-color: #bba4f8;
+  box-shadow: 0 8px 24px rgba(83, 7, 131, 0.12);
+}
+
+/* =========================================
+   QUESTION BANK HEADER
+========================================= */
+
+.pte-bank-header {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 15px;
+
+  min-height: 145px;
+  padding: 22px;
+
+  color: #ffffff;
+  overflow: hidden;
+}
+
+/* Decorative circle on question bank header */
+
+.pte-bank-header::after {
+  content: "";
+
+  position: absolute;
+
+  right: -55px;
+  top: -65px;
+
+  width: 210px;
+  height: 210px;
+
+  border: 28px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.pte-bank-header > div {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   EXAM QUESTION BANK GRADIENT
+========================================= */
+
+.pte-exam-header {
+  background: linear-gradient(125deg, #530783 0%, #6730c2 55%, #7653e3 100%);
+}
+
+/* =========================================
+   TEACHER QUESTION BANK GRADIENT
+========================================= */
+
+.pte-teacher-header {
+  background: linear-gradient(125deg, #7932c4 0%, #963de0 55%, #7653e3 100%);
+}
+
+/* =========================================
+   QUESTION BANK HEADER ICON
+========================================= */
+
+.pte-bank-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 56px;
+  height: 56px;
+
+  flex-shrink: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.23);
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.17);
+
+  color: #ffffff;
+  font-size: 28px;
+
+  box-shadow: 0 4px 12px rgba(30, 0, 60, 0.1);
+}
+
+/* Question bank heading */
+
+.pte-bank-header h2 {
+  margin: 0 0 9px;
+
+  color: #ffffff;
+
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+/* Question bank introduction */
+
+.pte-bank-header p {
+  margin: 0;
+
+  color: #f7f2ff;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+/* =========================================
+   WHAT'S INCLUDED SECTION
+========================================= */
+
+.pte-bank-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  padding: 20px 22px;
+
+  background: linear-gradient(180deg, #faf7ff 0%, #ffffff 100%);
+}
+
+/* What's Included heading */
+
+.pte-bank-body h3 {
+  align-self: flex-start;
+
+  margin: 0 0 18px;
+  padding: 8px 18px;
+
+  border-radius: 24px;
+
+  background: linear-gradient(120deg, #7653e3, #530783);
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+/* =========================================
+   QUESTION BANK FEATURE LIST
+========================================= */
+
+.pte-feature-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0;
+
+  margin: 0 0 16px;
+  padding: 0;
+
+  list-style: none;
+}
+
+/* Individual feature row */
+
+.pte-feature-list li {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 11px;
+
+  padding: 11px 0;
+
+  border-bottom: 1px solid #eee8f8;
+
+  color: #38445f;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.pte-feature-list li:first-child {
+  padding-top: 0;
+}
+
+.pte-feature-list li:last-child {
+  border-bottom: none;
+}
+
+/* Checkmark icon */
+
+.pte-feature-list li i {
+  flex-shrink: 0;
+
+  margin-top: 3px;
+
+  color: #7653e3;
+  font-size: 16px;
+}
+
+.pte-feature-list li span {
+  flex: 1;
+  min-width: 0;
+}
+
+/* =========================================
+   FOUR SKILLS INCLUDED IN BOTH BANKS
+========================================= */
+
+.pte-bank-skills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 8px;
+
+  margin-top: auto;
+  padding-top: 16px;
+
+  border-top: 1px solid #e9e3ff;
+}
+
+.pte-bank-skills span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  min-width: 0;
+  padding: 11px 5px;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.pte-bank-skills span i {
+  font-size: 13px;
+}
+
+/* Reading skill */
+
+.pte-bank-skills span:nth-child(1) {
+  color: #7653e3;
+  background: #f0e8ff;
+  border-color: #e0d3ff;
+}
+
+/* Writing skill */
+
+.pte-bank-skills span:nth-child(2) {
+  color: #a86108;
+  background: #fff2dc;
+  border-color: #ffe3b5;
+}
+
+/* Speaking skill */
+
+.pte-bank-skills span:nth-child(3) {
+  color: #00875f;
+  background: #e0f9ef;
+  border-color: #c2efdc;
+}
+
+/* Listening skill */
+
+.pte-bank-skills span:nth-child(4) {
+  color: #0663d0;
+  background: #e3f2ff;
+  border-color: #c9e5ff;
+}
+
+/* =========================================
+   CHOOSE A SKILL - SECTION HEADING
+========================================= */
+
+.pte-skill-heading {
+  position: relative;
+
+  margin: 24px 0 18px;
+  padding-bottom: 14px;
+
+  border-bottom: 1px solid #e5dcff;
+}
+
+.pte-skill-heading h2 {
+  margin: 0 0 6px;
+
+  color: #192744;
+
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.pte-skill-heading p {
+  margin: 0;
+
+  color: #647089;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   FOUR PRACTICE SKILL CARDS
+========================================= */
+
+.pte-skill-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+/* =========================================
+   SHARED SKILL CARD DESIGN
+========================================= */
+
+.pte-skill-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 245px;
+
+  padding: 18px;
+
+  border: 1px solid var(--skill-border);
+  border-radius: 17px;
+
+  background: linear-gradient(145deg, var(--skill-light), #ffffff 90%);
+
+  box-shadow: 0 4px 14px var(--skill-shadow);
+
+  overflow: hidden;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Decorative background shape */
+
+.pte-skill-card::before {
+  content: "";
+
+  position: absolute;
+
+  right: -45px;
+  top: -60px;
+
+  width: 150px;
+  height: 150px;
+
+  border-radius: 50%;
+  background: var(--skill-color);
+
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.pte-skill-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.pte-skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px var(--skill-shadow);
+}
+
+/* =========================================
+   READING - PURPLE COLOUR THEME
+========================================= */
+
+.pte-reading {
+  --skill-color: #7653e3;
+  --skill-dark: #530783;
+  --skill-light: #f1e8ff;
+  --skill-border: #d8c5ff;
+  --skill-shadow: #7653e325;
+}
+
+/* =========================================
+   WRITING - ORANGE COLOUR THEME
+========================================= */
+
+.pte-writing {
+  --skill-color: #ef9a21;
+  --skill-dark: #b86200;
+  --skill-light: #fff3dd;
+  --skill-border: #ffe0a4;
+  --skill-shadow: #efa02325;
+}
+
+/* =========================================
+   SPEAKING - GREEN COLOUR THEME
+========================================= */
+
+.pte-speaking {
+  --skill-color: #13b88d;
+  --skill-dark: #00805b;
+  --skill-light: #e1fff1;
+  --skill-border: #adebd4;
+  --skill-shadow: #13b88d25;
+}
+
+/* =========================================
+   LISTENING - BLUE COLOUR THEME
+========================================= */
+
+.pte-listening {
+  --skill-color: #2699ed;
+  --skill-dark: #0663d0;
+  --skill-light: #e4f3ff;
+  --skill-border: #b5dfff;
+  --skill-shadow: #2699ed25;
+}
+
+/* =========================================
+   SKILL CARD ICON AND TITLE
+========================================= */
+
+.pte-skill-top {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  margin-bottom: 14px;
+}
+
+/* Individual skill icon */
+
+.pte-skill-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  border: 1px solid var(--skill-border);
+  border-radius: 13px;
+
+  background: #ffffffeb;
+
+  color: var(--skill-color);
+  font-size: 26px;
+
+  box-shadow: 0 4px 10px var(--skill-shadow);
+}
+
+/* Skill title */
+
+.pte-skill-top h3 {
+  margin: 0;
+
+  color: #192744;
+
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* =========================================
+   SKILL SHORT DESCRIPTION TAG
+========================================= */
+
+.pte-skill-tag {
+  align-self: flex-start;
+
+  margin-bottom: 12px;
+  padding: 7px 9px;
+
+  background: var(--skill-light);
+  color: var(--skill-dark);
+
+  border: 1px solid var(--skill-border);
+  border-radius: 7px;
+
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* =========================================
+   SKILL MAIN DESCRIPTION
+========================================= */
+
+.pte-skill-card p {
+  margin: 0 0 20px;
+
+  color: #536079;
+
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+/* =========================================
+   PRACTICE NOW BUTTONS
+========================================= */
+
+.pte-skill-card button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  width: 100%;
+  padding: 12px 13px;
+
+  margin-top: auto;
+
+  border: none;
+  border-radius: 24px;
+
+  background: var(--skill-dark);
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 10px var(--skill-shadow);
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pte-skill-card button:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px var(--skill-shadow);
+}
+
+.pte-skill-card button:active {
+  transform: translateY(0);
+}
+
+.pte-skill-card button .fa-circle-play {
+  font-size: 16px;
+}
+
+.pte-skill-card button .fa-arrow-right {
+  margin-left: auto;
+  font-size: 13px;
+}
+
+.pte-skill-card button:focus-visible {
+  outline: 3px solid var(--skill-dark);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   BOTTOM PRACTICE BENEFITS BAR
+========================================= */
+
+.pte-benefits-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 15px;
+
+  margin-top: 22px;
+  padding: 20px;
+
+  border: 1px solid #e6dcff;
+  border-radius: 15px;
+
+  background: linear-gradient(110deg, #ffffff, #faf7ff);
+
+  box-shadow: 0 3px 12px rgba(83, 7, 131, 0.04);
+}
+
+/* =========================================
+   INDIVIDUAL BENEFIT ITEM
+========================================= */
+
+.pte-benefit {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 0;
+  padding-right: 12px;
+
+  border-right: 1px solid #e7def9;
+}
+
+.pte-benefit:last-child {
+  border-right: none;
+}
+
+/* Benefit icon */
+
+.pte-benefit > i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 43px;
+  height: 43px;
+
+  flex-shrink: 0;
+
+  border-radius: 11px;
+
+  background: #f0e8ff;
+  color: #7653e3;
+
+  font-size: 22px;
+}
+
+/* Benefit title */
+
+.pte-benefit strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #192744;
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Benefit description */
+
+.pte-benefit small {
+  display: block;
+
+  color: #778198;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1600px) {
+  .student-main {
+    padding: 24px 28px;
+  }
+
+  .student-main:has(.student-practice-content) {
+    padding: 12px 16px;
+  }
+}
+
+/* =========================================
+   MEDIUM DESKTOP CONTENT
+   Based on available content width.
+========================================= */
+
+@container (max-width: 1150px) {
+  .pte-bank-header h2 {
+    font-size: 19px;
+  }
+
+  .pte-bank-header {
+    padding: 18px;
+  }
+
+  .pte-bank-body {
+    padding: 18px;
+  }
+
+  .pte-bank-skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pte-skill-card {
+    padding: 15px;
+  }
+
+  .pte-skill-top h3 {
+    font-size: 15px;
+  }
+
+  .pte-skill-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+  }
+
+  .pte-benefits-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pte-benefit:nth-child(2) {
+    border-right: none;
+  }
+}
+
+/* =========================================
+   SMALL DESKTOP CONTENT
+========================================= */
+
+@container (max-width: 900px) {
+  .pte-bank-grid {
+    gap: 14px;
+  }
+
+  .pte-bank-header {
+    min-height: 160px;
+    padding: 17px;
+  }
+
+  .pte-bank-header h2 {
+    font-size: 17px;
+  }
+
+  .pte-bank-header p {
+    font-size: 12px;
+  }
+
+  .pte-bank-icon {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 10px;
+    font-size: 23px;
+  }
+
+  .pte-bank-body {
+    padding: 16px;
+  }
+
+  .pte-skill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pte-skill-card {
+    min-height: 225px;
+  }
+
+  .pte-hero-art {
+    width: 140px;
+    height: 90px;
+  }
+
+  .pte-hero-art .fa-laptop {
+    font-size: 65px;
+  }
+
+  .pte-hero-art .fa-headphones {
+    font-size: 40px;
+  }
+}
+
+/* =========================================
+   NARROW CONTENT AREA
+========================================= */
+
+@container (max-width: 680px) {
+  .pte-bank-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pte-bank-header {
+    min-height: auto;
+  }
+
+  .pte-bank-skills {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pte-practice-hero {
+    padding: 20px;
+  }
+
+  .pte-practice-hero h1 {
+    font-size: 30px;
+  }
+
+  .pte-hero-art {
+    display: none;
+  }
+
+  .pte-skill-heading h2 {
+    font-size: 20px;
+  }
+}
+
+/* =========================================
+   VERY NARROW CONTENT AREA
+========================================= */
+
+@container (max-width: 440px) {
+  .pte-skill-grid,
+  .pte-benefits-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .pte-bank-skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pte-benefit {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .pte-skill-card {
+    min-height: auto;
+  }
+
+  .pte-practice-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .pte-practice-eyebrow::after {
+    display: none;
+  }
+
+  .pte-practice-hero h1 {
+    font-size: 27px;
+  }
+
+  .pte-practice-hero p {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   TABLET DASHBOARD
+========================================= */
+
+@media (max-width: 1024px) {
+  .student-main {
+    padding: 20px;
+  }
+
+  .student-main:has(.student-practice-content) {
+    padding: 12px;
+  }
+
+  .student-section {
+    padding: 24px;
+  }
+
+  .student-practice-grid {
+    gap: 14px;
+  }
+}
+
+/* =========================================
+   SMALL TABLET DASHBOARD
+========================================= */
+
+@media (max-width: 768px) {
+  .student-main {
+    padding: 16px;
+  }
+
+  .student-section {
+    padding: 22px;
+  }
+
+  .student-section h1 {
+    font-size: 25px;
+  }
+
+  .student-practice-grid {
+    gap: 12px;
+  }
+
+  .student-practice-grid button {
+    padding: 22px 16px;
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   MOBILE DASHBOARD
+========================================= */
+
+@media (max-width: 600px) {
+  .student-dashboard-wrapper {
+    width: 100%;
+
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    overflow: visible;
+  }
+
+  /* Header stays at the top */
+
+  .student-top-header {
+    width: 100%;
+  }
+
+  /* Stack sidebar and content vertically */
+
+  .student-layout {
+    flex-direction: column;
+
+    width: 100%;
+    height: auto;
+
+    overflow: visible;
+  }
+
+  .student-layout > aside,
+  .student-layout > .student-sidebar {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    overflow: visible;
+  }
+
+  /* Mobile main content */
+
+  .student-main {
+    width: 100%;
+    padding: 14px;
+
+    overflow: visible;
+  }
+
+  .student-main:has(.student-practice-content) {
+    padding: 8px;
+  }
+
+  .student-practice-content {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Shared sections */
+
+  .student-section {
+    padding: 20px;
+    border-radius: 14px;
+  }
+
+  .student-section h1 {
+    font-size: 23px;
+  }
+
+  .student-section p {
+    font-size: 14px;
+  }
+
+  /* Original practice buttons */
+
+  .student-practice-grid {
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .student-practice-grid button {
+    padding: 20px 16px;
+    font-size: 15px;
+  }
+
+  /* New PTE Practice homepage */
+
+  .pte-practice-hero {
+    border-radius: 14px;
+    margin-bottom: 16px;
+  }
+
+  .pte-bank-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .pte-bank-header,
+  .pte-bank-body {
+    padding: 16px;
+  }
+
+  .pte-bank-header {
+    min-height: auto;
+  }
+
+  .pte-benefits-bar {
+    padding: 16px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+   Disable unnecessary animations.
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .student-section button,
+  .student-practice-grid button,
+  .pte-bank-card,
+  .pte-skill-card,
+  .pte-skill-card button {
+    transition: none;
+  }
+
+  .student-section button:hover,
+  .student-practice-grid button:hover,
+  .pte-skill-card:hover,
+  .pte-skill-card button:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   SHARED PRACTICE BREADCRUMB
+========================================= */
+.student-practice-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 16px;
+  margin: 0 0 12px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+}
+.student-practice-breadcrumb button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.student-practice-breadcrumb button:hover {
+  color: #0866ce;
+  text-decoration: underline;
+}
+.student-practice-breadcrumb button:focus-visible {
+  outline: 2px solid #2196f3;
+  outline-offset: 4px;
+}
+.student-practice-breadcrumb i {
+  color: #2196f3;
+  font-size: 10px;
+}

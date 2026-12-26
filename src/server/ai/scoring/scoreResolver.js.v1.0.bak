@@ -1,0 +1,213 @@
+// ==========================================
+// MASTER AI SCORE RESOLVER
+// Version: 1.0.0
+// ==========================================
+
+import { validateScore, calculateSSTScore } from "./sst/sstRubric.js";
+
+const CRITERIA = ["content", "grammar", "vocabulary", "spelling"];
+
+// ==========================================
+// 1. READ VALID MODEL SCORES
+// ==========================================
+
+function readScore(result, criterion) {
+  if (!result?.success || result.status !== "completed") {
+    return null;
+  }
+
+  try {
+    return validateScore(criterion, result.criteria?.[criterion]);
+  } catch {
+    return null;
+  }
+}
+
+// ==========================================
+// 2. RESOLVE INDIVIDUAL CRITERION
+// ==========================================
+
+function resolveCriterion({
+  criterion,
+  qwenResult,
+  gptResult,
+  confidenceResult,
+}) {
+  const qwenScore = readScore(qwenResult, criterion);
+
+  const gptScore = readScore(gptResult, criterion);
+
+  const reasons = [];
+
+  const relatedErrors = (confidenceResult.results || []).filter(
+    (item) => item.category === criterion,
+  );
+
+  const highConfidenceErrors = relatedErrors.filter(
+    (item) => item.confidence === "high",
+  );
+
+  const categoryConflicts = relatedErrors.filter(
+    (item) => item.categoryConflict,
+  );
+
+  let score = null;
+  let method = "unavailable";
+  let agreement = "unavailable";
+
+  // Both models are available.
+
+  if (qwenScore !== null && gptScore !== null) {
+    if (qwenScore === gptScore) {
+      score = qwenScore;
+      method = "model_consensus";
+      agreement = "full";
+
+      reasons.push("Both models awarded the same mark.");
+    } else {
+      method = "manual_resolution_required";
+      agreement = "disagreement";
+
+      reasons.push("Models awarded different marks.");
+
+      reasons.push("No automatic averaging applied.");
+    }
+  }
+
+  // Only one model is available.
+  else if (qwenScore !== null || gptScore !== null) {
+    score = qwenScore ?? gptScore;
+
+    method = "single_model_provisional";
+    agreement = "single_model";
+
+    reasons.push("Only one valid model score is available.");
+  }
+
+  // Neither model is available.
+  else {
+    reasons.push("No valid model scores are available.");
+  }
+
+  // Evidence is recorded without applying
+  // unverified automatic scoring penalties.
+
+  if (highConfidenceErrors.length > 0) {
+    reasons.push(
+      `${highConfidenceErrors.length} correction(s) have high evidence confidence.`,
+    );
+  }
+
+  if (categoryConflicts.length > 0) {
+    reasons.push("Error classification requires review.");
+  }
+
+  return {
+    criterion,
+
+    score,
+
+    qwenScore,
+
+    gptScore,
+
+    method,
+
+    agreement,
+
+    totalErrorFlags: relatedErrors.length,
+
+    highConfidenceErrors: highConfidenceErrors.length,
+
+    categoryConflicts: categoryConflicts.length,
+
+    reasons,
+
+    requiresReview: true,
+  };
+}
+
+// ==========================================
+// 3. MASTER SCORE RESOLVER
+// ==========================================
+
+export function resolveSSTScore({
+  studentAnswer = "",
+  qwenResult = null,
+  gptResult = null,
+  confidenceResult = null,
+} = {}) {
+  const startedAt = Date.now();
+
+  const text = String(studentAnswer ?? "").trim();
+
+  if (!text) {
+    throw new Error("Student answer is required.");
+  }
+
+  if (!confidenceResult?.success || !Array.isArray(confidenceResult.results)) {
+    throw new Error("Valid confidence results are required.");
+  }
+
+  const resolution = {};
+
+  for (const criterion of CRITERIA) {
+    resolution[criterion] = resolveCriterion({
+      criterion,
+      qwenResult,
+      gptResult,
+      confidenceResult,
+    });
+  }
+
+  const unresolvedCriteria = CRITERIA.filter(
+    (criterion) => resolution[criterion].score === null,
+  );
+
+  let scoreResult = null;
+
+  // Calculate a provisional total only
+  // when every criterion has a valid mark.
+
+  if (unresolvedCriteria.length === 0) {
+    scoreResult = calculateSSTScore({
+      studentAnswer: text,
+
+      content: resolution.content.score,
+
+      grammar: resolution.grammar.score,
+
+      vocabulary: resolution.vocabulary.score,
+
+      spelling: resolution.spelling.score,
+    });
+  }
+
+  return {
+    success: true,
+
+    engine: "Master Score Resolver",
+
+    version: "1.0.0",
+
+    questionType: "listening-sst",
+
+    status: unresolvedCriteria.length === 0 ? "provisional" : "review_required",
+
+    resolution,
+
+    unresolvedCriteria,
+
+    scoreResult,
+
+    confidenceCounts: confidenceResult.confidenceCounts,
+
+    executionTimeMs: Date.now() - startedAt,
+
+    requiresReview: true,
+
+    eligibleForProduction: false,
+
+    affectsOriginalScore: false,
+  };
+}

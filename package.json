@@ -7,9 +7,11 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test src/server/ai/scoring/tests/*.test.js"
   },
   "dependencies": {
+    "@iconify/react": "^6.0.5",
     "@supabase/supabase-js": "^2.118.0",
     "compromise": "^14.21.0",
     "diff": "^9.0.0",

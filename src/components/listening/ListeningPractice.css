@@ -471,3 +471,182 @@
     transform: none;
   }
 }
+
+/* Reading-style card structure, retaining Listening's blue theme. */
+.lp-page .lp-grid {
+  gap: 16px;
+  align-items: stretch;
+}
+.lp-page .lp-card {
+  overflow: visible;
+  border-radius: 20px;
+  padding: 16px;
+  gap: 12px;
+  background: linear-gradient(145deg, #e7f3fc, #f5faff 55%, #fff);
+}
+.lp-page .lp-card::before {
+  top: 0;
+  right: 0;
+  width: 38%;
+  height: 112px;
+  border-radius: 0 19px 0 0;
+  clip-path: ellipse(100% 100% at 100% 0%);
+}
+.lp-page .lp-card:focus-within {
+  z-index: 5;
+}
+.lp-page .lp-card-top {
+  min-height: 77px;
+}
+.lp-page .lp-question-icon {
+  width: 56px;
+  height: 56px;
+  color: var(--lp-accent);
+  font-size: 28px;
+  background: linear-gradient(145deg, #fff, var(--lp-tint));
+}
+.lp-page .lp-card h3 {
+  font-size: 16px;
+}
+.lp-page .lp-difficulties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 2px;
+}
+.lp-page .lp-difficulty {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 999px;
+}
+.lp-page .lp-difficulty.easy {
+  background: #d8f7e8;
+  color: #078458;
+}
+.lp-page .lp-difficulty.medium {
+  background: #ffeadb;
+  color: #bc5a1d;
+}
+.lp-page .lp-difficulty.hard {
+  background: #fbdbe8;
+  color: #bb285c;
+}
+.lp-page .lp-count {
+  gap: 8px;
+}
+.lp-page .lp-count i {
+  color: var(--lp-blue);
+  width: 18px;
+  text-align: center;
+  font-size: 16px;
+}
+.lp-page .lp-count strong {
+  font-size: 16px;
+}
+.lp-page .lp-card-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 3px;
+  min-width: 0;
+}
+.lp-page .card_dropdown_wrap {
+  position: relative;
+  min-width: 0;
+}
+.lp-page .card_dropdown_trigger {
+  width: 100%;
+  min-height: 48px;
+  background: #f5faff;
+  border: 1px solid var(--lp-border);
+  border-radius: 999px;
+  color: #24466d;
+  font:
+    700 12px Urbanist,
+    Arial,
+    sans-serif;
+}
+.lp-page .card_dropdown_panel {
+  background: #fff;
+  border-color: var(--lp-border);
+}
+.lp-page .lp-practice {
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.lp-page .lp-brand-icon > i {
+  font-size: 46px;
+}
+.lp-page .lp-hero-art > i {
+  font-size: 82px;
+  transform: rotate(-12deg);
+}
+.lp-page .lp-art-paper > i {
+  font-size: 42px;
+}
+.lp-page .lp-stat > i {
+  font-size: 27px;
+  color: var(--lp-blue);
+}
+.lp-page .lp-features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 18px;
+}
+.lp-page .lp-features article {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 108px;
+  padding: 15px 13px;
+  border: 1px solid var(--lp-border);
+  border-left: 4px solid var(--lp-blue);
+  border-radius: 16px;
+  background: linear-gradient(120deg, #e7f3fc, #fff 170%);
+}
+.lp-page .lp-features article > i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  background: #fff;
+  color: var(--lp-blue);
+  border: 1px solid var(--lp-border);
+  border-radius: 13px;
+  font-size: 20px;
+}
+.lp-page .lp-features h4 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.lp-page .lp-features p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--lp-muted);
+  line-height: 1.5;
+}
+@container (max-width:950px) {
+  .lp-page .lp-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width:480px) {
+  .lp-page .lp-features {
+    grid-template-columns: 1fr;
+  }
+  .lp-page .lp-card-top {
+    min-height: 0;
+  }
+  .lp-page .lp-brand-icon > i {
+    font-size: 28px;
+  }
+}

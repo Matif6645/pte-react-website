@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+﻿import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import "./PracticeShared.css";
 import dropdownIcon from "../assets/fillindropdown.png";
 import PracticeDiscussion from "./shared/PracticeDiscussion.jsx";
@@ -52,8 +52,6 @@ function PracticeShared({
   // Optional controlled subcategory filter from the question page.
   selectedSubcategory,
   onSubcategoryChange,
-  search = "",
-  onSearchChange,
 
   // QUESTION FILTER
   filterQuestions = [],
@@ -111,8 +109,7 @@ function PracticeShared({
     readingEnhanced || (masterLayout && Boolean(discussionQuestionType));
   const canFilter =
     readingEnhanced || typeof onSelectFilteredQuestion === "function";
-  const showSearch =
-    !enhancedLayout || (masterLayout && typeof onSearchChange === "function");
+  
   const showSubcategories =
     readingEnhanced ||
     (masterLayout && typeof onSubcategoryChange === "function");
@@ -374,27 +371,6 @@ function PracticeShared({
               showSearch
             />
           </div>
-
-          {/* SEARCH FOR STANDARD PRACTICE PAGES */}
-          {showSearch && (
-            <div className="reading-right">
-              <label className="search_title" htmlFor="practice-search">
-                Search Questions
-              </label>
-
-              <div className="fill_blanks_search">
-                <i className="fa-solid fa-magnifying-glass" />
-
-                <input
-                  id="practice-search"
-                  type="search"
-                  placeholder="Search questions by title, keyword or question number..."
-                  value={search}
-                  onChange={(e) => onSearchChange?.(e.target.value)}
-                />
-              </div>
-            </div>
-          )}
 
           {/* REPORT ISSUE BUTTON */}
           {enhancedLayout && question && (
@@ -731,3 +707,4 @@ function PracticeShared({
 }
 
 export default PracticeShared;
+

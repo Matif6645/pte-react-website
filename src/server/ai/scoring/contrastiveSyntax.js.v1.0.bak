@@ -1,0 +1,215 @@
+// ==========================================
+// PTE CONTRASTIVE SYNTAX ENGINE
+// Version: 1.0.0
+// ==========================================
+
+import { evaluateWithSyntax } from "./syntaxEvaluator.js";
+
+export async function compareSyntax({
+  text = "",
+  original = "",
+  correction = "",
+  offset,
+} = {}) {
+  const startedAt = Date.now();
+
+  const buildResult = (decision, explanation, details = {}) => ({
+    success: true,
+
+    engine: "PTE Contrastive Syntax Engine",
+    version: "1.0.0",
+    provider: "spacy",
+
+    original,
+    correction,
+
+    decision,
+    explanation,
+
+    ...details,
+
+    executionTimeMs: Date.now() - startedAt,
+
+    paidAPIUsed: false,
+    requiresReview: true,
+    eligibleForAutomaticPenalty: false,
+    affectsOriginalScore: false,
+  });
+
+  // Validate correction input.
+
+  if (
+    typeof text !== "string" ||
+    typeof original !== "string" ||
+    typeof correction !== "string" ||
+    !original.trim() ||
+    !correction.trim() ||
+    original === correction ||
+    text.length > 10000 ||
+    !Number.isInteger(offset) ||
+    offset < 0 ||
+    text.slice(offset, offset + original.length) !== original
+  ) {
+    return buildResult("uncertain", "Invalid correction input.");
+  }
+
+  // Restrict V1 to single-word replacements.
+
+  const wordPattern = /^\p{L}+$/u;
+
+  if (!wordPattern.test(original) || !wordPattern.test(correction)) {
+    return buildResult("uncertain", "Complex replacement requires review.");
+  }
+
+  const correctedText =
+    text.slice(0, offset) + correction + text.slice(offset + original.length);
+
+  // Convert JavaScript UTF-16 offset
+  // to Python Unicode character offset.
+
+  const pythonOffset = Array.from(text.slice(0, offset)).length;
+
+  try {
+    const [before, after] = await Promise.all([
+      evaluateWithSyntax({
+        text,
+      }),
+
+      evaluateWithSyntax({
+        text: correctedText,
+      }),
+    ]);
+
+    if (!before.success || !after.success) {
+      return buildResult("uncertain", "Syntax verification unavailable.", {
+        success: false,
+        serviceUnavailable: true,
+      });
+    }
+
+    // Find the exact grammatical relationship
+    // affected by the proposed correction.
+
+    const originalMatches = before.results.filter(
+      (item) =>
+        item.ruleId === "PTE_SVA_001" &&
+        item.verbOffset === pythonOffset &&
+        item.verb === original,
+    );
+
+    const correctedMatches = after.results.filter(
+      (item) =>
+        item.ruleId === "PTE_SVA_001" &&
+        item.verbOffset === pythonOffset &&
+        item.verb === correction,
+    );
+
+    const originalRule = originalMatches[0];
+    const correctedRule = correctedMatches[0];
+
+    const evidence = {
+      originalText: text,
+      correctedText,
+
+      originalRule: originalRule ?? null,
+      correctedRule: correctedRule ?? null,
+
+      originalPossibleErrors: before.totalPossibleErrors,
+
+      correctedPossibleErrors: after.totalPossibleErrors,
+    };
+
+    // Avoid ambiguous or unrelated matches.
+
+    if (
+      originalMatches.length !== 1 ||
+      correctedMatches.length !== 1 ||
+      originalRule.subject !== correctedRule.subject
+    ) {
+      return buildResult(
+        "uncertain",
+        "No matching subject-verb evidence.",
+        evidence,
+      );
+    }
+
+    // Ensure this is a verb inflection change,
+    // not a replacement with a different verb.
+    // This preliminary check handles regular forms.
+
+    const isRegularInflection = (base, form) => {
+      base = base.toLowerCase();
+      form = form.toLowerCase();
+
+      if (/[^aeiou]y$/.test(base)) {
+        return form === base.slice(0, -1) + "ies";
+      }
+
+      if (/(s|sh|ch|x|z|o)$/.test(base)) {
+        return form === base + "es";
+      }
+
+      return form === base + "s";
+    };
+
+    if (
+      !isRegularInflection(original, correction) &&
+      !isRegularInflection(correction, original)
+    ) {
+      return buildResult(
+        "uncertain",
+        "Verb replacement requires meaning verification.",
+        evidence,
+      );
+    }
+
+    // Original has an agreement error,
+    // corrected version has agreement.
+
+    if (
+      originalRule.decision === "possible_error" &&
+      correctedRule.decision === "agreement" &&
+      after.totalPossibleErrors < before.totalPossibleErrors
+    ) {
+      return buildResult(
+        "supported",
+        "The proposed verb form resolves a subject-verb agreement issue.",
+        {
+          ...evidence,
+          grammarCategory: "subject_verb_agreement",
+        },
+      );
+    }
+
+    // Original has agreement,
+    // correction introduces an error.
+
+    if (
+      originalRule.decision === "agreement" &&
+      correctedRule.decision === "possible_error"
+    ) {
+      return buildResult(
+        "rejected",
+        "The proposed correction introduces a subject-verb agreement issue.",
+        {
+          ...evidence,
+          grammarCategory: "subject_verb_agreement",
+        },
+      );
+    }
+
+    return buildResult(
+      "uncertain",
+      "Additional contextual evidence is required.",
+      evidence,
+    );
+  } catch {
+    return buildResult(
+      "uncertain",
+      "Syntax comparison could not be completed.",
+      {
+        success: false,
+      },
+    );
+  }
+}

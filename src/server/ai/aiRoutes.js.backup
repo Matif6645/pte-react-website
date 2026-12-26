@@ -1,0 +1,264 @@
+// src/server/ai/aiRoutes.js
+
+import { timingSafeEqual } from "node:crypto";
+
+import { getAIStatus, getAIAgents, executeAITask } from "./controller.js";
+
+/* =========================================
+   AI ADMIN ACCESS PROTECTION
+
+   Temporary server-side development key.
+   Replace with verified Supabase admin
+   authentication before frontend deployment.
+========================================= */
+
+function requireAIAdmin(req, res, next) {
+  const expectedKey = process.env.AI_ADMIN_KEY;
+
+  if (!expectedKey) {
+    return res.status(503).json({
+      success: false,
+      error: "AI_ADMIN_KEY is not configured.",
+    });
+  }
+
+  const suppliedKey = req.get("x-ai-admin-key") || "";
+
+  const expected = Buffer.from(expectedKey);
+  const supplied = Buffer.from(suppliedKey);
+
+  if (
+    expected.length !== supplied.length ||
+    !timingSafeEqual(expected, supplied)
+  ) {
+    return res.status(401).json({
+      success: false,
+      error: "Unauthorised AI request.",
+    });
+  }
+
+  next();
+}
+
+/* =========================================
+   LOCAL AI CONCURRENCY PROTECTION
+========================================= */
+
+let activeGeneration = false;
+
+/* =========================================
+   STANDARD ERROR RESPONSE
+========================================= */
+
+function handleAIError(res, error) {
+  console.error("AI route error:", error);
+
+  return res.status(500).json({
+    success: false,
+    error: "AI task failed. Check server terminal.",
+  });
+}
+
+/* =========================================
+   REGISTER CENTRAL AI ROUTES
+========================================= */
+
+export function registerAIRoutes(app) {
+  // Protect all central AI endpoints
+
+  app.use("/api/ai", requireAIAdmin);
+
+  /* =====================================
+     GET AI SYSTEM STATUS
+     GET /api/ai/status
+  ===================================== */
+
+  app.get("/api/ai/status", async (req, res) => {
+    try {
+      const result = await getAIStatus();
+
+      return res.json(result);
+    } catch (error) {
+      return handleAIError(res, error);
+    }
+  });
+
+  /* =====================================
+     GET AVAILABLE AI AGENTS
+     GET /api/ai/agents
+  ===================================== */
+
+  app.get("/api/ai/agents", (req, res) => {
+    return res.json({
+      success: true,
+      agents: getAIAgents(),
+    });
+  });
+
+  /* =====================================
+     GET ICON COLLECTIONS
+     GET /api/ai/icons/collections
+  ===================================== */
+
+  app.get("/api/ai/icons/collections", async (req, res) => {
+    try {
+      const result = await executeAITask({
+        agent: "design",
+        task: "get-collections",
+      });
+
+      return res.json(result);
+    } catch (error) {
+      return handleAIError(res, error);
+    }
+  });
+
+  /* =====================================
+     SEARCH REAL ICONS
+     POST /api/ai/icons/search
+  ===================================== */
+
+  app.post("/api/ai/icons/search", async (req, res) => {
+    try {
+      const { query, limit = 32, collections } = req.body || {};
+
+      if (typeof query !== "string" || !query.trim() || query.length > 100) {
+        return res.status(400).json({
+          success: false,
+          error: "A valid search query is required.",
+        });
+      }
+
+      if (collections !== undefined && !Array.isArray(collections)) {
+        return res.status(400).json({
+          success: false,
+          error: "Collections must be an array.",
+        });
+      }
+
+      const result = await executeAITask({
+        agent: "design",
+        task: "search-icons",
+        payload: {
+          query,
+          limit,
+          collections,
+        },
+      });
+
+      return res.json(result);
+    } catch (error) {
+      return handleAIError(res, error);
+    }
+  });
+
+  /* =====================================
+     VERIFY ICON
+     POST /api/ai/icons/verify
+  ===================================== */
+
+  app.post("/api/ai/icons/verify", async (req, res) => {
+    try {
+      const { iconName } = req.body || {};
+
+      if (
+        typeof iconName !== "string" ||
+        !iconName.trim() ||
+        iconName.length > 150
+      ) {
+        return res.status(400).json({
+          success: false,
+          error: "A valid icon name is required.",
+        });
+      }
+
+      const result = await executeAITask({
+        agent: "design",
+        task: "verify-icon",
+        payload: {
+          iconName,
+        },
+      });
+
+      return res.json(result);
+    } catch (error) {
+      return handleAIError(res, error);
+    }
+  });
+
+  /* =====================================
+     AI ICON RECOMMENDATIONS
+     POST /api/ai/icons/recommend
+  ===================================== */
+
+  app.post("/api/ai/icons/recommend", async (req, res) => {
+    const {
+      purpose,
+      style = "professional",
+      count = 4,
+      collections,
+    } = req.body || {};
+
+    if (
+      typeof purpose !== "string" ||
+      !purpose.trim() ||
+      purpose.length > 500
+    ) {
+      return res.status(400).json({
+        success: false,
+        error: "A valid icon purpose is required.",
+      });
+    }
+
+    if (typeof style !== "string" || style.length > 100) {
+      return res.status(400).json({
+        success: false,
+        error: "Invalid icon style.",
+      });
+    }
+
+    if (!Number.isInteger(count) || count < 1 || count > 10) {
+      return res.status(400).json({
+        success: false,
+        error: "Count must be between 1 and 10.",
+      });
+    }
+
+    if (collections !== undefined && !Array.isArray(collections)) {
+      return res.status(400).json({
+        success: false,
+        error: "Collections must be an array.",
+      });
+    }
+
+    if (activeGeneration) {
+      return res.status(429).json({
+        success: false,
+        error: "Local AI is busy. Please try again.",
+      });
+    }
+
+    activeGeneration = true;
+
+    try {
+      const result = await executeAITask({
+        agent: "design",
+        task: "recommend-icons",
+        payload: {
+          purpose,
+          style,
+          count,
+          collections,
+        },
+      });
+
+      return res.json(result);
+    } catch (error) {
+      return handleAIError(res, error);
+    } finally {
+      activeGeneration = false;
+    }
+  });
+
+  console.log("Central AI routes registered.");
+}

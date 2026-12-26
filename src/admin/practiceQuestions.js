@@ -153,7 +153,7 @@ function buildDropdownQuestion(adminQ, base) {
     return null;
   }
 
-  // wordBank can contain a common list of
+  // Word bank can contain a common list of
   // dropdown choices for every blank.
 
   const wordBank = splitComma(adminQ.wordBank);
@@ -204,9 +204,9 @@ function mapToPractice(adminQ, typeId) {
   // All eight Listening question types are
   // handled by listeningQuestions.js.
   //
-  // WFD includes:
+  // Includes:
   // - Original transcript
-  // - Correct sentence
+  // - Correct answers
   // - Private Supabase audio path
   // - Original source question ID
   // - Category and difficulty
@@ -457,15 +457,13 @@ function mapToPractice(adminQ, typeId) {
 //
 // 1. Listening MCMA
 // 2. Write from Dictation (WFD)
+// 3. Highlight Correct Summary (HCS)
 //
 // These question types use:
 // - Database questions only.
 // - No hardcoded questions.
 // - No sample question fallback.
 // - Database errors passed to the component.
-//
-// WFD supports all 1,377 imported questions
-// through questionStore.js pagination.
 //
 // Other question types:
 // - Preserve existing behaviour.
@@ -475,11 +473,15 @@ export async function getMergedQuestions(typeId, defaultQuestions = []) {
   // ==========================================
   // DATABASE-ONLY QUESTION TYPES
   //
-  // Add other question types here when their
-  // complete database banks are ready.
+  // HCS added after successful import
+  // of all eight questions.
   // ==========================================
 
-  const databaseOnlyTypes = ["listening-mcq-multiple", "listening-wfd"];
+  const databaseOnlyTypes = [
+    "listening-mcq-multiple",
+    "listening-wfd",
+    "listening-hcs",
+  ];
 
   const databaseOnly = databaseOnlyTypes.includes(typeId);
 
@@ -510,13 +512,10 @@ export async function getMergedQuestions(typeId, defaultQuestions = []) {
     // DATABASE-ONLY MODE
     //
     // Do not include hardcoded questions.
-    // MCMA and WFD use Supabase only.
+    // MCMA, WFD and HCS use Supabase only.
     // ========================================
 
     if (databaseOnly) {
-      // Display loading information in the
-      // browser developer console.
-
       console.info(`[${typeId}] Database questions: ${adminList.length}`);
 
       console.info(
@@ -553,8 +552,8 @@ export async function getMergedQuestions(typeId, defaultQuestions = []) {
     // Allow the practice component to display
     // the actual database loading error.
     //
-    // Do not show sample questions if the
-    // WFD or MCMA database request fails.
+    // Do not show sample questions if
+    // the database request fails.
     // ========================================
 
     if (databaseOnly) {

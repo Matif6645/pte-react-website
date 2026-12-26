@@ -1,0 +1,61 @@
+/* HCS-only additions. Shared MCQ Single styles supply the audio player. */
+.listening_hcs_content .hcs_audio_error,
+.hcs_status {
+  padding: 16px;
+  border: 1px solid #e5def8;
+  border-radius: 12px;
+  background: #faf8ff;
+  color: #292638;
+  margin: 12px 0;
+}
+.listening_hcs_content .hcs_audio_error button,
+.hcs_status button {
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 14px;
+  margin-right: 8px;
+  background: #7653e3;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+}
+.listening_hcs_content .hcs_explanation {
+  padding: 14px;
+  background: #f7f3ff;
+  border-radius: 10px;
+  color: #514665;
+  line-height: 1.6;
+}
+.listening_hcs_content .listening_audio_player {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.listening_hcs_content .listening_audio_track {
+  flex: 1;
+  min-width: 0;
+}
+.listening_hcs_content .listening_audio_track input {
+  width: 100%;
+  accent-color: #7653e3;
+}
+.listening_hcs_content .listening_audio_time {
+  display: flex;
+  justify-content: space-between;
+}
+.listening_hcs_content .listening_play_btn {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+  background: #7653e3;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.listening_hcs_content .listening_play_btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -5,6 +5,8 @@ import { supabase } from "../../admin/supabaseClient";
 import { CATEGORIES } from "../../admin/questionStore";
 
 import PracticeShared from "../PracticeShared.jsx";
+import AnswerAnalysis from "../answerAnalysis/AnswerAnalysis.jsx";
+import { analyzeQuestion } from "../../utils/answerAnalysis/answerAnalyzer.js";
 
 // ==========================================
 // EXISTING SHARED CSS
@@ -512,7 +514,36 @@ function WriteFromDictation({ onBack, initialCategory }) {
       if (!Array.isArray(result.results) || !Array.isArray(result.extraWords)) {
         throw new Error("Invalid evaluation response.");
       }
-      setResults((previous) => ({ ...previous, [key]: result }));
+      // ========================================
+      // UNIVERSAL EDUCATIONAL ANALYSIS
+      // The authenticated server score remains authoritative.
+      // Only analyze the reference returned after submission.
+      // A diagnostic failure must not invalidate the score.
+      // ========================================
+      let universalAnalysis = null;
+      try {
+        if (
+          typeof result.correctSentence === "string" &&
+          result.correctSentence.trim()
+        ) {
+          const analysis = await analyzeQuestion({
+            questionType: "listening-wfd",
+            studentAnswer: typed,
+            correctAnswer: result.correctSentence,
+            useLanguageTool: false,
+          });
+          if (analysis?.isValid) universalAnalysis = analysis;
+        }
+      } catch (analysisError) {
+        console.warn("WFD educational analysis unavailable:", analysisError);
+      }
+
+      // Store diagnostics with the same question result so reset
+      // and navigation continue to work independently per question.
+      setResults((previous) => ({
+        ...previous,
+        [key]: { ...result, universalAnalysis },
+      }));
       setChecked((previous) => ({ ...previous, [key]: true }));
     } catch (error) {
       setEvaluationErrors((previous) => ({
@@ -942,45 +973,62 @@ function WriteFromDictation({ onBack, initialCategory }) {
                   Score: {result.score}/{result.maxScore} words correct ·
                   Accuracy: {result.accuracy}%
                 </p>
-                <p className="wfd_result_title">Word-by-word feedback</p>
-                <div className="wfd_words">
-                  {result.results.map((word) => (
-                    <span
-                      key={word.wordNumber}
-                      className={`wfd_word ${word.status === "matched" ? "correct" : word.status === "missing" ? "missed" : "wrong"}`}
-                      title={word.feedback}
-                      style={
-                        word.status === "substituted"
-                          ? { textDecoration: "none" }
-                          : undefined
-                      }
-                    >
-                      {word.status === "substituted"
-                        ? `${word.studentWord} → ${word.correctWord}`
-                        : word.correctWord}
-                      {word.status === "missing" ? " (missing)" : ""}
-                    </span>
-                  ))}
-                </div>
-                {result.extraWords.length > 0 && (
+                {/* Enhanced feedback uses local analysis; the server score above is unchanged. */}
+                {result.universalAnalysis ? (
+                  <AnswerAnalysis
+                    key={q.id}
+                    analysis={result.universalAnalysis}
+                    score={{ correct: result.score, total: result.maxScore }}
+                    questionType="listening-wfd"
+                  />
+                ) : (
                   <>
-                    <p className="wfd_result_title">Extra words</p>
+                    <p role="status">
+                      Detailed language analysis is unavailable. Your original
+                      feedback is shown below.
+                    </p>
+                    <p className="wfd_result_title">Word-by-word feedback</p>
                     <div className="wfd_words">
-                      {result.extraWords.map((word, index) => (
-                        <span key={index} className="wfd_word wrong">
-                          {word.studentWord}
+                      {result.results.map((word) => (
+                        <span
+                          key={word.wordNumber}
+                          className={`wfd_word ${word.status === "matched" ? "correct" : word.status === "missing" ? "missed" : "wrong"}`}
+                          title={word.feedback}
+                          style={
+                            word.status === "substituted"
+                              ? { textDecoration: "none" }
+                              : undefined
+                          }
+                        >
+                          {word.status === "substituted"
+                            ? `${word.studentWord} → ${word.correctWord}`
+                            : word.correctWord}
+                          {word.status === "missing" ? " (missing)" : ""}
                         </span>
                       ))}
                     </div>
+                    {result.extraWords.length > 0 && (
+                      <>
+                        <p className="wfd_result_title">Extra words</p>
+                        <div className="wfd_words">
+                          {result.extraWords.map((word, index) => (
+                            <span key={index} className="wfd_word wrong">
+                              {word.studentWord}
+                            </span>
+                          ))}
+                        </div>
+                      </>
+                    )}
+                    <p>
+                      Correct: {result.correct} · Incorrect: {result.incorrect}{" "}
+                      · Missing: {result.missing} · Extra: {result.extra}
+                    </p>
+                    <p className="wfd_correct_answer">
+                      Correct sentence:{" "}
+                      <strong>{result.correctSentence}</strong>
+                    </p>
                   </>
                 )}
-                <p>
-                  Correct: {result.correct} · Incorrect: {result.incorrect} ·
-                  Missing: {result.missing} · Extra: {result.extra}
-                </p>
-                <p className="wfd_correct_answer">
-                  Correct sentence: <strong>{result.correctSentence}</strong>
-                </p>
               </div>
             )}
           </>

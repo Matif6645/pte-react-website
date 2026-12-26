@@ -78,3 +78,64 @@ export async function scoreReadAloud(audioBlob, passage) {
   // Send AI result back to ReadAloud.jsx
   return data;
 }
+
+// ==========================================
+// LOCAL SST TEACHER PREVIEW
+// ==========================================
+
+export async function scoreSSTPreview({
+  studentAnswer,
+  correctAnswer,
+  keyPoints = [],
+}) {
+  const controller = new AbortController();
+
+  const timer = setTimeout(
+    () => controller.abort(),
+    180000,
+  );
+
+  try {
+    const res = await fetch(
+      "http://127.0.0.1:3001/api/score-sst-preview",
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        signal: controller.signal,
+
+        body: JSON.stringify({
+          type: "listening-sst",
+          studentAnswer,
+          correctAnswer,
+          keyPoints,
+        }),
+      },
+    );
+
+    const data = await res.json().catch(() => ({}));
+
+    if (
+      !res.ok ||
+      data.success !== true ||
+      data.experimental !== true ||
+      data.mode !== "local" ||
+      data.affectsOriginalScore !== false ||
+      data.eligibleForProduction !== false ||
+      data.paidAPIRequested !== false ||
+      !Array.isArray(data.supportedCorrections)
+    ) {
+      throw new Error(
+        "Local teacher feedback is unavailable."
+      );
+    }
+
+    return data;
+
+  } finally {
+    clearTimeout(timer);
+  }
+}

@@ -1,0 +1,166 @@
+/* ==========================================
+   PTE CONTRASTIVE GRAMMAR ENGINE
+   Version: 1.0.0
+========================================== */
+
+const GRAMMAR_RULES = Object.freeze({
+  AGREEMENT_SENT_START_2: "subject_verb_agreement",
+  MD_BASEFORM: "modal_verb",
+  PRP_HAVE_VB: "auxiliary_verb",
+  EN_A_VS_AN: "article",
+  CD_NN: "noun_number",
+});
+
+/* ==========================================
+   1. CHECK GRAMMAR WITH LANGUAGETOOL
+========================================== */
+
+export async function checkGrammar(text) {
+  const endpoint =
+    process.env.LANGUAGETOOL_URL || "http://127.0.0.1:8081/v2/check";
+
+  const response = await fetch(endpoint, {
+    method: "POST",
+
+    body: new URLSearchParams({
+      text,
+      language: "en-AU",
+    }),
+
+    signal: AbortSignal.timeout(10000),
+  });
+
+  if (!response.ok) {
+    throw new Error(`LanguageTool HTTP ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  if (!Array.isArray(data.matches)) {
+    throw new Error("Invalid LanguageTool response.");
+  }
+
+  return data.matches.map((item) => ({
+    ruleId: item.rule.id,
+    message: item.message,
+    offset: item.offset,
+    length: item.length,
+
+    original: text.slice(item.offset, item.offset + item.length),
+
+    replacements: (item.replacements || []).map(
+      (replacement) => replacement.value,
+    ),
+  }));
+}
+
+/* ==========================================
+   2. COMPARE ORIGINAL AND CORRECTED TEXT
+========================================== */
+
+export async function compareGrammar({
+  text = "",
+  original = "",
+  correction = "",
+  offset,
+} = {}) {
+  const startedAt = Date.now();
+
+  const buildResult = (decision, explanation, details = {}) => ({
+    success: true,
+
+    engine: "PTE Contrastive Grammar Engine",
+    version: "1.0.0",
+
+    original,
+    correction,
+    decision,
+    explanation,
+
+    ...details,
+
+    executionTimeMs: Date.now() - startedAt,
+
+    requiresReview: true,
+    eligibleForAutomaticPenalty: false,
+    affectsOriginalScore: false,
+  });
+
+  /* Validate correction location */
+
+  if (
+    typeof text !== "string" ||
+    typeof original !== "string" ||
+    typeof correction !== "string" ||
+    !original.trim() ||
+    !correction.trim() ||
+    original === correction ||
+    !Number.isInteger(offset) ||
+    offset < 0 ||
+    text.slice(offset, offset + original.length) !== original
+  ) {
+    return buildResult("uncertain", "Invalid correction location.");
+  }
+
+  const correctedText =
+    text.slice(0, offset) + correction + text.slice(offset + original.length);
+
+  try {
+    /* Compare both versions */
+
+    const [before, after] = await Promise.all([
+      checkGrammar(text),
+      checkGrammar(correctedText),
+    ]);
+
+    /* Find exact rule evidence */
+
+    const matchingRules = before.filter(
+      (item) =>
+        item.offset === offset &&
+        item.length === original.length &&
+        item.original === original &&
+        item.replacements.includes(correction) &&
+        Object.hasOwn(GRAMMAR_RULES, item.ruleId),
+    );
+
+    const details = {
+      originalText: text,
+      correctedText,
+      originalFlags: before.length,
+      correctedFlags: after.length,
+      matchingRules,
+    };
+
+    /* Conservative support decision */
+
+    if (matchingRules.length > 0 && after.length === 0) {
+      return buildResult(
+        "supported",
+        "A recognised grammar rule recommends this correction, and no issues were reported in the corrected text.",
+        {
+          ...details,
+          grammarCategory: GRAMMAR_RULES[matchingRules[0].ruleId],
+        },
+      );
+    }
+
+    /* Missing evidence does not mean
+       the original sentence is correct. */
+
+    return buildResult(
+      "uncertain",
+      "Additional contextual evidence is required.",
+      details,
+    );
+  } catch {
+    return buildResult(
+      "uncertain",
+      "LanguageTool verification is unavailable.",
+      {
+        success: false,
+        serviceUnavailable: true,
+      },
+    );
+  }
+}

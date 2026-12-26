@@ -142,11 +142,6 @@ function ReadingHome({ onStartPractice }) {
       {/* ==========================================
           READING HOME HERO SECTION — LISTENING STYLE
       ========================================== */}
-      <nav className="reading_bank_breadcrumb" aria-label="Breadcrumb">
-        <span>Practice Tests</span>
-        <i className="fa-solid fa-angle-right" aria-hidden="true" />
-        <span>Reading</span>
-      </nav>
       <header className="reading_bank_hero">
         <div className="reading_bank_hero_badge" aria-hidden="true">
           <i className="fa-regular fa-file-lines" />

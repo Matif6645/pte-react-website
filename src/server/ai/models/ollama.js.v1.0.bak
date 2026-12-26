@@ -1,0 +1,123 @@
+// src/server/ai/models/ollama.js
+
+/* =========================================
+   OLLAMA LOCAL AI CONNECTION
+   Default model: Qwen 2.5 7B
+========================================= */
+
+const getBaseUrl = () =>
+  (process.env.OLLAMA_BASE_URL || "http://127.0.0.1:11434").replace(/\/+$/, "");
+
+const getModel = () => process.env.OLLAMA_MODEL || "qwen2.5:7b";
+
+/* =========================================
+   INTERNAL API REQUEST
+========================================= */
+
+async function ollamaRequest(endpoint, options = {}) {
+  const response = await fetch(`${getBaseUrl()}${endpoint}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+    signal: AbortSignal.timeout(120000),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Ollama request failed: ${response.status}`);
+  }
+
+  return response.json();
+}
+
+/* =========================================
+   CHECK OLLAMA STATUS
+========================================= */
+
+export async function checkOllamaStatus() {
+  try {
+    const data = await ollamaRequest("/api/tags");
+
+    const models = (data.models || []).map((item) => item.name);
+
+    return {
+      online: true,
+      provider: "ollama",
+      selectedModel: getModel(),
+      modelAvailable: models.includes(getModel()),
+      availableModels: models,
+    };
+  } catch (error) {
+    return {
+      online: false,
+      provider: "ollama",
+      selectedModel: getModel(),
+      error: error.message,
+    };
+  }
+}
+
+/* =========================================
+   GENERATE AI RESPONSE
+========================================= */
+
+export async function generateWithOllama({
+  prompt,
+  system = "",
+  json = false,
+  temperature = 0.2,
+}) {
+  if (typeof prompt !== "string" || !prompt.trim()) {
+    throw new Error("A valid AI prompt is required.");
+  }
+
+  const body = {
+    model: getModel(),
+    prompt: prompt.trim(),
+    system,
+    stream: false,
+    options: {
+      temperature,
+      num_ctx: 4096,
+      num_predict: 1024,
+    },
+  };
+
+  if (json) {
+    body.format = "json";
+  }
+
+  const result = await ollamaRequest("/api/generate", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+
+  const content = result.response?.trim();
+
+  if (!content) {
+    throw new Error("Ollama returned an empty response.");
+  }
+
+  let data = content;
+
+  if (json) {
+    try {
+      data = JSON.parse(content);
+    } catch {
+      throw new Error("Ollama returned invalid JSON.");
+    }
+  }
+
+  return {
+    provider: "ollama",
+    model: getModel(),
+    data,
+    usage: {
+      inputTokens: result.prompt_eval_count || 0,
+      outputTokens: result.eval_count || 0,
+      totalTokens: (result.prompt_eval_count || 0) + (result.eval_count || 0),
+    },
+    durationMs: Math.round((result.total_duration || 0) / 1000000),
+  };
+}

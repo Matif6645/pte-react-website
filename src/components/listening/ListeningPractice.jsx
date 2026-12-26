@@ -1,104 +1,405 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { supabase } from "../../admin/supabaseClient";
+import CategorySelect from "../shared/CategorySelect";
+import "../PracticeShared.css";
 import "./ListeningPractice.css";
 
-// ==========================================
-// LISTENING QUESTION TYPES AND ICON COLOURS
-// Keys are UI identifiers, not assumed database values.
-// ==========================================
+// UI identifiers are preserved for the existing navigation callback.
 const TYPES = [
-  ["sst", "Summarize Spoken Text", "SST", "#7653e3", "#eee7ff"],
-  ["mcma", "Multiple Choice, Multiple Answers", "MCMA", "#2563eb", "#e2efff"],
-  ["fib", "Fill in the Blanks", "FIB", "#059669", "#dff6eb"],
-  ["hcs", "Highlight Correct Summary", "HCS", "#c66b00", "#fff0d5"],
-  ["mcsa", "Multiple Choice, Single Answer", "MCSA", "#c21878", "#fce4f3"],
-  ["smw", "Select Missing Word", "SMW", "#087fa5", "#e0f5fc"],
-  ["hiw", "Highlight Incorrect Words", "HIW", "#dc354e", "#ffe6e9"],
-  ["wfd", "Write From Dictation", "WFD", "#6940cf", "#eee7ff"],
+  [
+    "sst",
+    "listening-sst",
+    "Summarize Spoken Text",
+    "SST",
+    "fa-file-lines",
+    "#7653e3",
+    "#eee7ff",
+  ],
+  [
+    "mcma",
+    "listening-mcq-multiple",
+    "Multiple Choice, Multiple Answers",
+    "MCMA",
+    "fa-list-check",
+    "#2563eb",
+    "#e2efff",
+  ],
+  [
+    "fib",
+    "listening-fib",
+    "Fill in the Blanks",
+    "FIB",
+    "fa-spell-check",
+    "#059669",
+    "#dff6eb",
+  ],
+  [
+    "hcs",
+    "listening-hcs",
+    "Highlight Correct Summary",
+    "HCS",
+    "fa-file-circle-check",
+    "#c66b00",
+    "#fff0d5",
+  ],
+  [
+    "mcsa",
+    "listening-mcq-single",
+    "Multiple Choice, Single Answer",
+    "MCSA",
+    "fa-list-ul",
+    "#c21878",
+    "#fce4f3",
+  ],
+  [
+    "smw",
+    "listening-smw",
+    "Select Missing Word",
+    "SMW",
+    "fa-wave-square",
+    "#087fa5",
+    "#e0f5fc",
+  ],
+  [
+    "hiw",
+    "listening-hiw",
+    "Highlight Incorrect Words",
+    "HIW",
+    "fa-text-slash",
+    "#dc354e",
+    "#ffe6e9",
+  ],
+  [
+    "wfd",
+    "listening-wfd",
+    "Write From Dictation",
+    "WFD",
+    "fa-keyboard",
+    "#6940cf",
+    "#eee7ff",
+  ],
 ];
-
-// ==========================================
-// CUSTOM SVG ICONS — no extra package required
-// ==========================================
-function Icon({ name, className }) {
-  const paths = {
-    sst: <><rect x="3" y="2" width="15" height="20" rx="2"/><path d="M7 7h7M7 11h5M7 15h3M15 14v4m3-7v10m3-7v4"/></>,
-    mcma: <>{[4,11,18].map(y=><g key={y}><rect x="2" y={y-2} width="5" height="5" rx="1"/><path d={`M3 ${y}l1 1 2-2M11 ${y}h10`}/></g>)}</>,
-    fib: <><path d="M2 9l3-7 3 7M3 7h4M16 2v7h4a2 2 0 0 0 0-4h-4M11 9h3M2 16h6m8 0h6M2 21h20"/><rect x="9" y="13" width="6" height="6" rx="1" strokeDasharray="2 2"/></>,
-    hcs: <><rect x="3" y="2" width="15" height="20" rx="2"/><path d="M6 6h9M6 10h9M6 14h5"/><circle cx="18" cy="18" r="5" fill="white"/><path d="m15.5 18 1.5 1.5 3-3"/></>,
-    mcsa: <>{[4,12,20].map(y=><g key={y}><circle cx="5" cy={y} r="3"/><path d={`M11 ${y}h10`}/></g>)}<circle cx="5" cy="12" r="1.2" fill="currentColor"/></>,
-    smw: <><path d="M2 7v2m4-5v8m4-10v12m4-10v8m4-5v2m4-1v1"/><rect x="3" y="17" width="18" height="5" rx="1" strokeDasharray="2 2"/></>,
-    hiw: <><path d="M3 4h18M3 9h18M3 14h9M3 19h9m4-5 6 6m0-6-6 6"/></>,
-    wfd: <><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M6 11h1m4 0h1m4 0h2M6 15h1m4 0h1m4 0h2M7 19h10M9 3v1m3-2v3m3-2v1"/></>,
-    headphones: <><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></>,
-    repeat: <><path d="M20 7H7a4 4 0 0 0-4 4m13-8 4 4-4 4M4 17h13a4 4 0 0 0 4-4m-13 8-4-4 4-4"/></>,
-    layers: <><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></>,
-    chart: <><path d="M4 21V12m8 9V7m8 14V2" strokeWidth="4"/></>,
-    arrow: <><path d="M3 12h17m-6-6 6 6-6 6"/></>,
-    clock: <><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></>,
-    star: <path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>,
-  };
-  return <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
+const LEVELS = ["Easy", "Medium", "Hard"];
+const format = (n) => (Number.isFinite(n) ? n.toLocaleString() : "—");
+function Icon({ name }) {
+  return <i className={`fa-solid ${name}`} aria-hidden="true" />;
 }
 
-// ==========================================
-// LISTENING HOME PAGE
-// statsByType: { sst: { total, real, completed, recent, repeated, favourites }, ... }
-// onSelect(typeKey, filter): connect to your existing question navigation.
-// Missing statistics remain unknown rather than displaying invented counts.
-// ==========================================
-export default function ListeningPractice({ statsByType = {}, onSelect }) {
+export default function ListeningPractice({
+  statsByType = {},
+  onSelect,
+  onStartPractice,
+}) {
+  const [statistics, setStatistics] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [reload, setReload] = useState(0);
+  const [selectedCategories, setSelectedCategories] = useState({});
   const [filter, setFilter] = useState("all");
   const [notice, setNotice] = useState("");
-  const tabs = [["all", "All Questions (8)", "layers"], ["recent", "Recently Added", "clock"], ["repeated", "Most Repeated", "repeat"], ["favourites", "Favourites", "star"]];
-  const sum = field => TYPES.every(([id]) => Number.isFinite(statsByType[id]?.[field])) ? TYPES.reduce((n,[id]) => n + statsByType[id][field], 0) : null;
-  const total = sum("total"), real = sum("real"), completed = sum("completed");
-  const progress = (done, count) => Number.isFinite(done) && Number.isFinite(count) ? (count > 0 ? Math.max(0, Math.min(100, Math.round(done / count * 100))) : 0) : null;
-  const format = n => Number.isFinite(n) ? n.toLocaleString() : "—";
-  const visible = filter === "all" ? TYPES : TYPES.filter(([id]) => statsByType[id]?.[filter] > 0).sort((a,b) => statsByType[b[0]][filter] - statsByType[a[0]][filter]);
-  const overall = progress(completed, total);
-  const start = id => {
-    if (onSelect) onSelect(id, filter);
-    else setNotice("Connect the onSelect callback to your existing listening question navigation.");
-  };
+
+  // One metadata-only RPC, matching Reading's approach. No answer payloads.
+  useEffect(() => {
+    let cancelled = false;
+    async function load() {
+      setLoading(true);
+      setError("");
+      try {
+        const { data, error: rpcError } = await supabase.rpc(
+          "listening_category_statistics",
+        );
+        if (rpcError) throw rpcError;
+        if (!Array.isArray(data))
+          throw new Error("Invalid statistics response.");
+        if (!cancelled) setStatistics(data);
+      } catch (e) {
+        if (!cancelled) {
+          setStatistics([]);
+          setError(e.message || "Unable to load listening statistics.");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [reload]);
+
+  // Preserve actual database category values and aggregate counts independently.
+  const cards = useMemo(
+    () =>
+      TYPES.map(([id, type, title, short, icon, accent, tint]) => {
+        const counts = new Map();
+        let total = 0;
+        for (const row of statistics) {
+          if (row.question_type !== type) continue;
+          const count = Number(row.question_count);
+          if (!Number.isSafeInteger(count) || count < 0) continue;
+          total += count;
+          if (
+            typeof row.category === "string" &&
+            row.category.trim() &&
+            row.category.toLowerCase() !== "all"
+          ) {
+            counts.set(row.category, (counts.get(row.category) || 0) + count);
+          }
+        }
+        const categories = [...counts]
+          .map(([value, count]) => ({ value, label: value, count }))
+          .sort((a, b) => a.label.localeCompare(b.label));
+        return {
+          id,
+          type,
+          title,
+          short,
+          icon,
+          accent,
+          tint,
+          total: loading || error ? null : total,
+          categories,
+          ready: !loading && !error && total > 0,
+        };
+      }),
+    [statistics, loading, error],
+  );
+
+  const sum = (field) =>
+    TYPES.every(([id]) => Number.isFinite(statsByType[id]?.[field]))
+      ? TYPES.reduce((n, [id]) => n + statsByType[id][field], 0)
+      : null;
+  const total =
+    loading || error ? null : cards.reduce((n, c) => n + c.total, 0);
+  const real = sum("real"),
+    completed = sum("completed");
+  const overall =
+    total > 0 && completed !== null
+      ? `${Math.max(0, Math.min(100, Math.round((completed / total) * 100)))}%`
+      : null;
+  const tabs = [
+    ["all", "All Questions (8)", "fa-layer-group"],
+    ["recent", "Recently Added", "fa-clock"],
+    ["repeated", "Most Repeated", "fa-repeat"],
+    ["favourites", "Favourites", "fa-star"],
+  ];
+  const visible =
+    filter === "all"
+      ? cards
+      : cards
+          .filter((c) => statsByType[c.id]?.[filter] > 0)
+          .sort(
+            (a, b) => statsByType[b.id][filter] - statsByType[a.id][filter],
+          );
+
+  function start(card, category) {
+    // New callback follows Reading's signature. Legacy callback keeps its
+    // original first two arguments and receives category as a third argument.
+    if (onStartPractice) onStartPractice(card.type, category);
+    else if (onSelect) onSelect(card.id, filter, category);
+    else setNotice("Listening navigation is not connected yet.");
+  }
 
   return (
     <section className="lp-page">
-      {/* Page header — existing dashboard header and sidebar stay outside */}
-      <div className="lp-breadcrumb">Practice Tests <span>›</span> Listening</div>
       <header className="lp-hero">
-        <div className="lp-brand-icon"><Icon name="hcs"/><span><Icon name="repeat"/></span></div>
-        <div className="lp-hero-copy"><h1>Real Exam Questions Bank</h1><h2><Icon name="headphones"/> Listening Practice</h2><p>Practise frequently reported PTE exam questions and build your confidence.</p></div>
-        <div className="lp-hero-art" aria-hidden="true"><Icon name="headphones"/><div className="lp-art-paper"><Icon name="hcs"/><span><Icon name="repeat"/></span></div></div>
+        <div className="lp-brand-icon">
+          <Icon name="fa-file-lines" />
+          <span>
+            <Icon name="fa-repeat" />
+          </span>
+        </div>
+        <div className="lp-hero-copy">
+          <h1>Real Exam Questions Bank</h1>
+          <h2>
+            <Icon name="fa-headphones" /> Listening Practice
+          </h2>
+          <p>Practise PTE listening questions and build your confidence.</p>
+        </div>
+        <div className="lp-hero-art" aria-hidden="true">
+          <Icon name="fa-headphones" />
+          <div className="lp-art-paper">
+            <Icon name="fa-file-lines" />
+            <span>
+              <Icon name="fa-repeat" />
+            </span>
+          </div>
+        </div>
       </header>
-
-      {/* Summary statistics — supplied by the parent */}
+      <section className="lp-features" aria-label="Listening practice features">
+        {[
+          [
+            "fa-headphones",
+            "Practise All Listening Question Types",
+            "Explore question categories and build confidence.",
+          ],
+          [
+            "fa-gauge-high",
+            "Improve Speed & Accuracy",
+            "Practise listening and answer recognition.",
+          ],
+          [
+            "fa-lightbulb",
+            "Smart Learning Tips",
+            "Review grammar, spelling and vocabulary feedback.",
+          ],
+          [
+            "fa-volume-high",
+            "Audio Practice",
+            "Listen to recordings and practise comprehension.",
+          ],
+        ].map(([icon, title, description]) => (
+          <article key={title}>
+            <Icon name={icon} />
+            <div>
+              <h4>{title}</h4>
+              <p>{description}</p>
+            </div>
+          </article>
+        ))}
+      </section>
       <div className="lp-stats">
-        {[["layers",8,"Question Types"],["sst",total,"Total Questions"],["repeat",real,"Real Exam Questions"],["chart",overall === null ? null : `${overall}%`,"Your Progress"]].map(([icon,value,label])=>(
-          <div className="lp-stat" key={label}><Icon name={icon}/><div><strong>{typeof value === "string" ? value : format(value)}</strong><span>{label}</span></div></div>
+        {[
+          ["fa-layer-group", 8, "Question Types"],
+          ["fa-file-lines", total, "Total Questions"],
+          ["fa-repeat", real, "Real Exam Questions"],
+          ["fa-chart-simple", overall, "Your Progress"],
+        ].map(([icon, value, label]) => (
+          <div className="lp-stat" key={label}>
+            <Icon name={icon} />
+            <div>
+              <strong>
+                {typeof value === "string" ? value : format(value)}
+              </strong>
+              <span>{label}</span>
+            </div>
+          </div>
         ))}
       </div>
-
-      {/* Question filters — no mock counts */}
       <nav className="lp-tabs" aria-label="Listening question filters">
-        {tabs.map(([id,label,icon])=><button type="button" key={id} aria-pressed={filter === id} className={filter === id ? "lp-active" : ""} onClick={()=>{setFilter(id);setNotice("");}}><Icon name={icon}/>{label}</button>)}
+        {tabs.map(([id, label, icon]) => (
+          <button
+            type="button"
+            key={id}
+            disabled={
+              id !== "all" &&
+              !TYPES.every(([key]) => Number.isFinite(statsByType[key]?.[id]))
+            }
+            aria-pressed={filter === id}
+            className={filter === id ? "lp-active" : ""}
+            onClick={() => {
+              setFilter(id);
+              setNotice("");
+            }}
+          >
+            <Icon name={icon} />
+            {label}
+          </button>
+        ))}
       </nav>
-      {notice && <p className="lp-notice" role="status">{notice}</p>}
-
-      {/* Eight responsive question cards */}
+      {loading && (
+        <p className="lp-notice" role="status">
+          Loading question sets...
+        </p>
+      )}
+      {error && (
+        <div className="lp-notice" role="alert">
+          Unable to load question sets: {error}{" "}
+          <button type="button" onClick={() => setReload((n) => n + 1)}>
+            Retry
+          </button>
+        </div>
+      )}
+      {notice && (
+        <p className="lp-notice" role="status">
+          {notice}
+        </p>
+      )}
       <div className="lp-grid">
-        {visible.map(([id,title,short,accent,tint])=>{
-          const data = statsByType[id] || {};
-          const percent = progress(data.completed,data.total);
-          return <article className="lp-card" key={id} style={{"--lp-accent":accent,"--lp-tint":tint}}>
-            <div className="lp-card-top"><div className="lp-question-icon"><Icon name={id}/></div><div><h3>{title}</h3><span className="lp-short">{short}</span>{data.real > 0 && <span className="lp-real">Real Exam</span>}</div></div>
-            <div className="lp-count"><Icon name="sst"/><strong>{format(data.total)}</strong> Questions</div>
-            <div className="lp-count"><Icon name="repeat"/><strong>{format(data.real)}</strong> Real Exam</div>
-            <div className="lp-progress"><div className="lp-track" role="progressbar" aria-label={`${title} completion`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent ?? undefined}><div style={{width:`${percent ?? 0}%`}}/></div><strong>{percent === null ? "—" : `${percent}%`}</strong></div>
-            <button className="lp-practice" type="button" onClick={()=>start(id)}>Practice Now <Icon name="arrow"/></button>
-          </article>;
+        {visible.map((card) => {
+          const options = [
+            {
+              value: "all",
+              label: "All Categories",
+              count: card.total ?? 0,
+              icon: "fa-solid fa-layer-group",
+            },
+            ...card.categories,
+          ];
+          const category = options.some(
+            (o) => o.value === selectedCategories[card.id],
+          )
+            ? selectedCategories[card.id]
+            : "all";
+          return (
+            <article
+              className="lp-card"
+              key={card.id}
+              style={{ "--lp-accent": card.accent, "--lp-tint": card.tint }}
+            >
+              <div className="lp-card-top">
+                <div className="lp-question-icon">
+                  <Icon name={card.icon} />
+                </div>
+                <div>
+                  <h3>{card.title}</h3>
+                  <span className="lp-short">{card.short}</span>
+                </div>
+              </div>
+              <div className="lp-difficulties" aria-label="Difficulty levels">
+                {LEVELS.map((level) => (
+                  <span
+                    key={level}
+                    className={`lp-difficulty ${level.toLowerCase()}`}
+                  >
+                    <Icon name="fa-signal" />
+                    {level}
+                  </span>
+                ))}
+              </div>
+              <div className="lp-count">
+                <Icon name="fa-layer-group" />
+                <strong>{format(card.total)}</strong> Total Questions
+              </div>
+              <div className="lp-count">
+                <Icon name="fa-folder" />
+                <strong>
+                  {format(card.total === null ? null : card.categories.length)}
+                </strong>{" "}
+                Categories
+              </div>
+              <div className="lp-card-actions">
+                <div className="card_dropdown_wrap">
+                  <CategorySelect
+                    value={category}
+                    onChange={(value) =>
+                      setSelectedCategories((prev) => ({
+                        ...prev,
+                        [card.id]: value,
+                      }))
+                    }
+                    categories={options}
+                    placeholder="All Categories"
+                    ariaLabel={`Select a category for ${card.title}`}
+                    disabled={!card.ready}
+                  />
+                </div>
+                <button
+                  className="lp-practice"
+                  type="button"
+                  disabled={!card.ready}
+                  onClick={() => start(card, category)}
+                >
+                  Practice Now <Icon name="fa-arrow-right" />
+                </button>
+              </div>
+            </article>
+          );
         })}
       </div>
-      {!visible.length && <p className="lp-notice">{Object.keys(statsByType).length ? "No matching question types." : "Question statistics are not connected yet."}</p>}
+      {!visible.length && (
+        <p className="lp-notice">No matching question types.</p>
+      )}
     </section>
   );
 }
