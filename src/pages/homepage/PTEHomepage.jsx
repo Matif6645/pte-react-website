@@ -6,6 +6,7 @@ import SharedHeader from "../../components/Header.jsx";
 import AcademyFooter from "../../components/Footer.jsx";
 import portrait from "./assets/atif-homepage.png";
 import "./PTEHomepage.css";
+import { useHomepageEnhancements } from "./useHomepageEnhancements.js";
 
 // All assessment links use the existing public routes from App.jsx.
 // Login and signup reuse the existing authentication pages.
@@ -228,7 +229,7 @@ function Pricing({ onAction }) {
             <p className="pte-v3__plan-description">{plan.description}</p>
             <div className="pte-v3__price"><span className="pte-v3__currency">$</span><strong>{plan.price}</strong>{plan.price > 0 && <span className="pte-v3__price-period">/month</span>}</div>
             <ul>{plan.features.map((feature) => <li key={feature}><Icon name="check" />{feature}</li>)}</ul>
-            <button type="button" className={`pte-v3__button ${plan.id === "premium" ? "pte-v3__button--gold" : "pte-v3__button--outline"}`} onClick={() => onAction(plan.id)} aria-label={`View proposed ${plan.title} plan`}>Start practising</button>
+            <button type="button" className={`pte-v3__button ${plan.id === "premium" ? "pte-v3__button--gold" : "pte-v3__button--outline"}`} onClick={() => onAction(plan.id)} aria-haspopup="dialog" aria-label={`View proposed ${plan.title} plan`}>Start practising</button>
           </article>
         ))}
       </div>
@@ -270,6 +271,8 @@ function PreviewDialog({ preview, onClose, onAction }) {
 }
 
 export default function PTEHomepage() {
+  const homepageRef = useRef(null);
+  useHomepageEnhancements(homepageRef);
   const navigate = useNavigate();
   const [preview, setPreview] = useState(null);
 
@@ -293,7 +296,7 @@ export default function PTEHomepage() {
   }
 
   return (
-    <div className="pte-v3 pte-dashboard-home">
+    <div className="pte-v3 pte-dashboard-home" ref={homepageRef}>
       <SharedHeader onLoginClick={() => handleAction("login")} onSignupClick={() => handleAction("signup")} />
       <main>
         <Hero />
