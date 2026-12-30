@@ -88,10 +88,10 @@ function Hero() {
       <div className="pte-v3__container pte-v3__hero-grid">
         <div className="pte-v3__hero-copy">
           <h1 id="pte-v3-hero-title">Learn smarter.<br />Achieve your <span>PTE goals.</span></h1>
-          <p>Get exam-style practice and AI feedback to build the skills and confidence you need for your PTE exam.</p>
+          <p>Practise exam-style questions and get AI feedback that shows you where to improve.</p>
           <div className="pte-v3__hero-actions">
-            <a className="pte-v3__button" href="#practice">Start practising <Icon name="arrow-right" /></a>
-            <a className="pte-v3__button pte-v3__button--outline" href="#courses">Explore courses</a>
+            <a className="pte-v3__button" href="#practice">Start practising</a>
+            <a className="pte-v3__button pte-v3__button--outline" href="#courses">How it works</a>
           </div>
         </div>
         <div className="pte-v3__hero-visual">
@@ -298,6 +298,7 @@ export default function PTEHomepage() {
   return (
     <div className="pte-v3 pte-dashboard-home" ref={homepageRef}>
       <SharedHeader onLoginClick={() => handleAction("login")} onSignupClick={() => handleAction("signup")} />
+      <svg width="0" height="0" style={{position:"absolute"}} aria-hidden="true"><defs><filter id="pteHeaderInk" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0.89 -0.68 0 0 0 0 0.1 0 0 0 0 -0.47 0.88 0 0 0 0 0 1 0"/></filter></defs></svg>
       <main>
         <Hero />
         <Benefits />
