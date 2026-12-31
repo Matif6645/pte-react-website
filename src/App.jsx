@@ -12,64 +12,64 @@ import { supabase } from "./admin/supabaseClient";
 import "./App.css";
 
 // Each practice page downloads only when the student opens it.
-import Header from "./components/Header";
+import Header from "./components/layout/Header";
 const StudentSignup = lazy(() => import("./student/StudentSignup"));
 const AdminLogin = lazy(() => import("./admin/AdminLogin"));
 const AdminDashboard = lazy(() => import("./admin/AdminDashboard"));
 const StudentDashboard = lazy(() => import("./student/StudentDashboard"));
 const ResetPassword = lazy(() => import("./student/ResetPassword"));
 
-const ReadingHome = lazy(() => import("./components/Reading/ReadingHome"));
+const ReadingHome = lazy(() => import("./practice/reading/ReadingHome"));
 const FillInTheBlanksDropdown = lazy(
-  () => import("./components/Reading/FillInTheBlanksDropdown"),
+  () => import("./practice/reading/FillInTheBlanksDropdown"),
 );
 const ReorderParagraphs = lazy(
-  () => import("./components/Reading/ReorderParagraphs"),
+  () => import("./practice/reading/ReorderParagraphs"),
 );
 const MultipleChoiceMultipleAnswer = lazy(
-  () => import("./components/Reading/MultipleChoiceMultipleAnswer"),
+  () => import("./practice/reading/MultipleChoiceMultipleAnswer"),
 );
 const FillInTheBlankDragDrop = lazy(
-  () => import("./components/Reading/FillInTheBlankDragDrop"),
+  () => import("./practice/reading/FillInTheBlankDragDrop"),
 );
 const MultipleChoiceSingleAnswer = lazy(
-  () => import("./components/Reading/MultipleChoiceSingleAnswer"),
+  () => import("./practice/reading/MultipleChoiceSingleAnswer"),
 );
 
 const ListeningPractice = lazy(
-  () => import("./components/listening/ListeningPractice"),
+  () => import("./practice/listening/ListeningPractice"),
 );
 
 const SummarizeSpokenText = lazy(
-  () => import("./components/listening/SummarizeSpokenText"),
+  () => import("./practice/listening/SummarizeSpokenText"),
 );
 const ListeningMcqMultiple = lazy(
-  () => import("./components/listening/ListeningMcqMultiple"),
+  () => import("./practice/listening/ListeningMcqMultiple"),
 );
 const ListeningFillBlanks = lazy(
-  () => import("./components/listening/ListeningFillBlanks"),
+  () => import("./practice/listening/ListeningFillBlanks"),
 );
 const HighlightCorrectSummary = lazy(
-  () => import("./components/listening/HighlightCorrectSummary"),
+  () => import("./practice/listening/HighlightCorrectSummary"),
 );
 const ListeningMcqSingle = lazy(
-  () => import("./components/listening/ListeningMcqSingle"),
+  () => import("./practice/listening/ListeningMcqSingle"),
 );
 const SelectMissingWord = lazy(
-  () => import("./components/listening/SelectMissingWord"),
+  () => import("./practice/listening/SelectMissingWord"),
 );
 const HighlightIncorrectWords = lazy(
-  () => import("./components/listening/HighlightIncorrectWords"),
+  () => import("./practice/listening/HighlightIncorrectWords"),
 );
 const WriteFromDictation = lazy(
-  () => import("./components/listening/WriteFromDictation"),
+  () => import("./practice/listening/WriteFromDictation"),
 );
 
-const WriteEssay = lazy(() => import("./components/writing/Essay.jsx"));
+const WriteEssay = lazy(() => import("./practice/writing/Essay.jsx"));
 const SummarizeWrittenText = lazy(
-  () => import("./components/writing/SummarizeWrittenText"),
+  () => import("./practice/writing/SummarizeWrittenText"),
 );
-const ReadAloud = lazy(() => import("./components/Speaking/ReadAloud"));
+const ReadAloud = lazy(() => import("./practice/speaking/ReadAloud"));
 
 const READING_IDS = {
   "fill-blanks-dropdown": "fill-blanks-dropdown",

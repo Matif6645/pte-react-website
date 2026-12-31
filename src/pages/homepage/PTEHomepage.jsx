@@ -2,7 +2,7 @@ import PTEVisaRequirements from "./PTEVisaRequirements.jsx";
 import PTEModuleCarousel from "./PTEModuleCarousel.jsx";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import AcademyFooter from "../../components/Footer.jsx";
+import AcademyFooter from "../../components/layout/Footer.jsx";
 import demo from "./assets/PTE-Hero-Preview.mp4";
 import poster from "./assets/hero-poster.webp";
 import portrait from "./assets/atif-homepage.png";

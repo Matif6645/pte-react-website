@@ -26,3 +26,9 @@ dist-ssr
 .env
 .env.local
 .env.*.local
+
+# Local snapshots and build logs (tracked history is in archive/)
+*.bak
+*.backup
+*-backup
+/build-error.txt

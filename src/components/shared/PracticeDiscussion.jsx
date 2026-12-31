@@ -1,5 +1,5 @@
 
-import ReadingDiscussion from "../Reading/ReadingDiscussion.jsx";
+import ReadingDiscussion from "../../practice/reading/ReadingDiscussion.jsx";
 import "./PracticeDiscussion.css";
 
 // ==========================================
