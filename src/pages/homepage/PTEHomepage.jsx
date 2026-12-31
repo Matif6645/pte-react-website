@@ -3,6 +3,8 @@ import PTEModuleCarousel from "./PTEModuleCarousel.jsx";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AcademyFooter from "../../components/Footer.jsx";
+import demo from "./assets/PTE-Hero-Preview.mp4";
+import poster from "./assets/hero-poster.webp";
 import portrait from "./assets/atif-homepage.png";
 import "./PTEHomepage.css";
 import { useHomepageEnhancements } from "./useHomepageEnhancements.js";
@@ -81,6 +83,60 @@ function Icon({ name, className = "" }) {
   return <i className={`fa-solid fa-${name} ${className}`} aria-hidden="true" />;
 }
 
+function HeroDemo() {
+  const video = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    const player = video.current;
+    if (!player) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const respectMotion = () => {
+      if (motion.matches) player.pause();
+    };
+    if (!motion.matches) player.play().catch(() => setPlaying(false));
+    motion.addEventListener("change", respectMotion);
+    return () => motion.removeEventListener("change", respectMotion);
+  }, [failed]);
+
+  function togglePlayback() {
+    const player = video.current;
+    if (player.paused) player.play().catch(() => setFailed(true));
+    else player.pause();
+  }
+
+  if (failed) return (
+    <div className="pte-v3__hero-visual">
+      <figure className="pte-v3__portrait-card">
+        {/* Approved full-resolution portrait. */}
+        <img className="pte-v3__portrait" src={portrait} alt="Muhammad Atif, PTE Academy" width={1023} height={1538} fetchPriority="high" />
+        <figcaption><strong>Muhammad Atif</strong><span aria-hidden="true"> · </span>PTE Academy</figcaption>
+      </figure>
+      <aside className="pte-v3__ai-card" aria-label="Illustrative AI feedback example">
+        <h2>Sample AI feedback</h2>
+        <ul>{["Grammar", "Vocabulary", "Spelling"].map((label) => <li key={label}><Icon name="circle-check" />{label}</li>)}</ul>
+      </aside>
+    </div>
+  );
+
+  const label = playing ? "Pause writing demo" : "Play writing demo";
+  return (
+    <div className="pte-v3__demo">
+      <video ref={video} src={demo} poster={poster} muted loop playsInline
+        preload="metadata" width="860" height="692"
+        aria-label="PTE Academy writing demo with Muhammad Atif. The results shows improvement is corrected to The results show improvement because results is plural."
+        onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
+        onError={() => setFailed(true)} />
+      <button type="button" onClick={togglePlayback} aria-label={label} title={label}>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d={playing ? "M4 3h4v14H4zM12 3h4v14h-4z" : "M5 2v16l13-8z"} />
+        </svg>
+      </button>
+    </div>
+  );
+}
+
 function Hero() {
   return (
     <section className="pte-v3__hero" aria-labelledby="pte-v3-hero-title">
@@ -93,17 +149,7 @@ function Hero() {
             <a className="pte-v3__button pte-v3__button--outline" href="#courses">How it works</a>
           </div>
         </div>
-        <div className="pte-v3__hero-visual">
-          <figure className="pte-v3__portrait-card">
-            {/* Approved full-resolution portrait. */}
-            <img className="pte-v3__portrait" src={portrait} alt="Muhammad Atif, PTE Academy" width={1023} height={1538} fetchPriority="high" />
-            <figcaption><strong>Muhammad Atif</strong><span aria-hidden="true"> · </span>PTE Academy</figcaption>
-          </figure>
-          <aside className="pte-v3__ai-card" aria-label="Illustrative AI feedback example">
-            <h2>Sample AI feedback</h2>
-            <ul>{["Grammar", "Vocabulary", "Spelling"].map((label) => <li key={label}><Icon name="circle-check" />{label}</li>)}</ul>
-          </aside>
-        </div>
+        <HeroDemo />
       </div>
     </section>
   );
