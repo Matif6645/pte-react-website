@@ -47,11 +47,8 @@ function setupPointer(root){
 }
 function setupPage(root){
  const all=q=>Array.from(root.querySelectorAll(q));
- const nav=root.querySelector('.header_nav');
- nav?.setAttribute('aria-label','Main navigation');
- nav?.querySelector('a')?.setAttribute('aria-current','page');
  const limits=matchMedia('(prefers-reduced-motion: reduce)');
- const logos=all('.header_grid .logo img,.academy-footer__logo img');
+ const logos=all('.academy-footer__logo img');
  function freeze(){
   for(const img of logos){
    const link=img.closest('a');

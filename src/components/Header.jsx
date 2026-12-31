@@ -1,7 +1,23 @@
+import { Link, useLocation } from "react-router-dom";
 import "./Header.css";
 import logo from "../assets/PTE logo.gif";
 
-function Header({ onLoginClick, onSignupClick }) {
+function Header({ role = null, signedIn = false, authLoading = false, onLogout }) {
+  const location = useLocation();
+  const current = (url) =>
+    location.pathname + location.hash === url ? "page" : undefined;
+  const homeLink = (
+    <Link to="/" aria-current={current("/")}
+      onClick={() => window.scrollTo({top: 0, behavior: "instant"})}>Home</Link>
+  );
+  const isStudent = signedIn && role === "student";
+  const isAdmin = signedIn && role === "admin";
+  const dashboardPage = location.pathname.startsWith("/student/practice")
+    ? "practice" : location.state?.studentPage || "dashboard";
+  const studentNav = [
+    ["Dashboard", "dashboard"], ["Practice Tests", "practice"],
+    ["Mock Exams", "mock"], ["Online Classes", "classes"],
+  ];
   return (
     <header className="header_grid">
       {/* Decorative waves */}
@@ -31,31 +47,44 @@ function Header({ onLoginClick, onSignupClick }) {
       <div className="header_container">
         {/* Logo */}
         <div className="logo">
-          <a href="/">
+          <Link to="/" aria-label="PTE Academy home">
             <img src={logo} alt="PTE Academy Logo" />
-          </a>
+          </Link>
         </div>
 
         {/* Navigation */}
-        <nav className="header_nav">
-          <a href="/">Home</a>
-          <a href="#practice">Practice</a>
-          <a href="#pricing">Pricing</a>
-          <a href="#contact">Contact</a>
+        <nav className="header_nav" aria-label="Main navigation">
+          {isStudent ? studentNav.map(([label, page]) => (
+            <Link key={page} to="/student/dashboard" state={{ studentPage: page }}
+              aria-current={location.pathname.startsWith("/student/") && dashboardPage === page ? "page" : undefined}>
+              {label}
+            </Link>
+          )) : isAdmin ? (
+            <>{homeLink}<Link to="/admin/dashboard" aria-current={current("/admin/dashboard")}>Admin Dashboard</Link></>
+          ) : (
+            <>
+              {homeLink}
+              {["Practice", "Pricing", "Contact"].map(label => {
+                const url = "/#" + label.toLowerCase();
+                return <Link key={url} to={url} aria-current={current(url)}>{label}</Link>;
+              })}
+            </>
+          )}
         </nav>
-
-        {/* Login and Signup */}
         <div className="header_buttons">
-          <button type="button" className="login_btn" onClick={onLoginClick}>
-            Login
-          </button>
-
-          <button type="button" className="signup_btn" onClick={onSignupClick}>
-            Sign Up
-          </button>
+          {authLoading ? <span role="status" className="header_account">Checking account...</span> :
+            signedIn ? (
+              <>
+                <span className="header_account">{isAdmin ? "Admin" : isStudent ? "Student" : "Account"}</span>
+                <button type="button" className="signup_btn" onClick={onLogout}>Logout</button>
+              </>
+            ) : (
+              <>
+                <Link className="login_btn" to="/login" aria-current={current("/login")}>Login</Link>
+                <Link className="signup_btn" to="/signup" aria-current={current("/signup")}>Sign Up</Link>
+              </>
+            )}
         </div>
-
-        {/* Mobile Menu */}
       </div>
     </header>
   );

@@ -96,9 +96,7 @@ export default function Footer({
     ? { studentPage: "practice" }
     : undefined;
 
-  const practicePrefix = isStudent
-    ? "/student/practice"
-    : "/practice";
+  const practicePrefix = "/student/practice";
 
   // Scroll to homepage sections after navigation.
 

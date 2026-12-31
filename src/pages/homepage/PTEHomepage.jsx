@@ -2,7 +2,6 @@ import PTEVisaRequirements from "./PTEVisaRequirements.jsx";
 import PTEModuleCarousel from "./PTEModuleCarousel.jsx";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import SharedHeader from "../../components/Header.jsx";
 import AcademyFooter from "../../components/Footer.jsx";
 import portrait from "./assets/atif-homepage.png";
 import "./PTEHomepage.css";
@@ -11,10 +10,10 @@ import { useHomepageEnhancements } from "./useHomepageEnhancements.js";
 // All assessment links use the existing public routes from App.jsx.
 // Login and signup reuse the existing authentication pages.
 const PRACTICE_ROUTES = {
-  speaking: "/practice/speaking",
-  writing: "/practice/writing",
-  reading: "/practice/reading",
-  listening: "/practice/listening",
+  speaking: "/student/practice/speaking",
+  writing: "/student/practice/writing",
+  reading: "/student/practice/reading",
+  listening: "/student/practice/listening",
 };
 
 const BENEFITS = [
@@ -270,7 +269,7 @@ function PreviewDialog({ preview, onClose, onAction }) {
   );
 }
 
-export default function PTEHomepage() {
+export default function PTEHomepage({ role = null }) {
   const homepageRef = useRef(null);
   useHomepageEnhancements(homepageRef);
   const navigate = useNavigate();
@@ -297,8 +296,6 @@ export default function PTEHomepage() {
 
   return (
     <div className="pte-v3 pte-dashboard-home" ref={homepageRef}>
-      <SharedHeader onLoginClick={() => handleAction("login")} onSignupClick={() => handleAction("signup")} />
-      <svg width="0" height="0" style={{position:"absolute"}} aria-hidden="true"><defs><filter id="pteHeaderInk" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0.89 -0.68 0 0 0 0 0.1 0 0 0 0 -0.47 0.88 0 0 0 0 0 1 0"/></filter></defs></svg>
       <main>
         <Hero />
         <Benefits />
@@ -307,7 +304,7 @@ export default function PTEHomepage() {
         <VisaGuide />
         <Pricing onAction={handleAction} />
       </main>
-      <div id="contact"><AcademyFooter /></div>
+      <div id="contact"><AcademyFooter role={role} /></div>
       <PreviewDialog preview={preview} onClose={() => setPreview(null)} onAction={handleAction} />
     </div>
   );

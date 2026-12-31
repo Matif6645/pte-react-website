@@ -284,19 +284,8 @@
 .pte-dashboard-home .pte-v3__plan--premium li { color: #fff; }
 .pte-dashboard-home .pte-v3__plan--premium .pte-v3__button { background: #ffd119; color: #28113f; }
 .pte-dashboard-home .pte-v3__button--outline { background: #fff; color: #5e36c3; border-color: #7653e3; }
-/* Shared Header component remains exactly as installed. Its original mobile
-   media query hides links, so restore them in a compact two-row homepage-only layout. */
+
 @media (max-width: 800px) {
-  .pte-dashboard-home .header_grid { height: auto; min-height: 64px; }
-  .pte-dashboard-home .header_container { flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 10px 16px 12px; }
-  .pte-dashboard-home .header_nav {
-    order: 3; flex: 1 0 100%; display: flex; flex-wrap: wrap;
-    justify-content: center; gap: 8px 20px;
-  }
-  .pte-dashboard-home .header_nav a { font-size: 14px; padding: 4px 0; }
-  .pte-dashboard-home .header_buttons { display: flex; gap: 12px; }
-  .pte-dashboard-home .header_buttons .signup_btn { padding-inline: 15px; }
-  .pte-dashboard-home .header_menu { display: none; }
   .pte-dashboard-home .pte-v3__hero-grid { padding-block: 34px; gap: 24px; }
   .pte-dashboard-home .pte-v3__hero-copy h1 { font-size: clamp(2.05rem,5.15vw,3.25rem); }
   .pte-dashboard-home .pte-v3__hero-visual { padding-right: 16px; padding-bottom: 38px; }
@@ -315,10 +304,6 @@
   .pte-dashboard-home .pte-v3__ai-card li { font-size: .84rem; }
 }
 @media(max-width:360px){
-  .pte-dashboard-home .header_container { padding-inline: 12px; }
-  .pte-dashboard-home .header_nav { gap: 8px 13px; }
-  .pte-dashboard-home .header_buttons { gap: 8px; }
-  .pte-dashboard-home .header_buttons .signup_btn { padding-inline: 12px; }
 }
 
 /* PTE_LEARNING_PATH_START */
@@ -721,33 +706,11 @@
 }
 
 /* PTE homepage preview. Unslop by Damir Sokolovsky, CC BY 4.0. */
-.pte-dashboard-home :is(.header_grid,.pte-v3__benefits,#practice,#courses,#visa,#pricing,#contact,.pte-v3__dialog){
+.pte-dashboard-home :is(.pte-v3__benefits,#practice,#courses,#visa,#pricing,#contact,.pte-v3__dialog){
  --accent:#6038cc;--ink:#192744;--muted:#4b536d;--rule:#e4e0ef;--wash:#f2eeff;
  --ease:cubic-bezier(.2,.7,.22,1);--lift:0 12px 28px -16px #20173029,0 2px 5px #20173006;
  --section:clamp(44px,5.3vw,76px);
 }
-.pte-dashboard-home .header_grid{
- background:linear-gradient(108deg,#482492,#5932b6 62%,#6741d1);border-radius:0;box-shadow:none;color:#fff;
-}
-.pte-dashboard-home .header_grid::before,.pte-dashboard-home .header_grid::after{opacity:.28}
-.pte-dashboard-home .header_grid .header_waves{opacity:.4;bottom:-30px}
-.pte-dashboard-home .header_grid .header_container{width:min(1200px,calc(100% - 64px));padding-inline:0}
-.pte-dashboard-home .header_grid .logo img{width:156px}
-.pte-dashboard-home .header_grid .header_nav{gap:36px}
-.pte-dashboard-home .header_grid :is(.header_nav a,button){
- display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:white;
- font-family:Urbanist,sans-serif;font-size:16px;font-weight:600;position:relative;
-}
-.pte-dashboard-home .header_grid .header_nav a::after{
- content:"";position:absolute;bottom:3px;left:0;right:0;height:2px;background:#e1d5ff;
- transform:scaleX(0);transition:transform .2s var(--ease);
-}
-.pte-dashboard-home .header_grid .header_nav a:is(:hover,:focus-visible,[aria-current])::after{transform:scaleX(1)}
-.pte-dashboard-home .header_grid .login_btn:hover{text-decoration:underline;text-underline-offset:5px}
-.pte-dashboard-home .header_grid .header_buttons .signup_btn{
- background:#fff;color:#4c279e;border-radius:10px;padding:8px 24px;transition:background .2s var(--ease),transform .2s var(--ease);
-}
-.pte-dashboard-home .header_grid .header_buttons .signup_btn:hover{background:#f2efff;transform:translateY(-2px)}
 .pte-dashboard-home .pte-v3__benefits{
  background:#fff;border-top:1px solid #eee8f5;border-bottom:1px solid var(--rule);box-shadow:none;
 }
@@ -924,10 +887,10 @@
 .pte-dashboard-home #contact .academy-footer__cta i{color:inherit}
 .pte-dashboard-home #contact .academy-footer__bottom{margin-top:36px;padding-top:20px;gap:16px}
 .pte-dashboard-home #contact .academy-footer__bottom :is(p,.academy-footer__link){font-size:14px;font-weight:500}
-.pte-dashboard-home :is(.header_grid,#practice,#pricing,#visa,#contact,.pte-v3__dialog) :is(button,a,select):focus-visible{
+.pte-dashboard-home :is(#practice,#pricing,#visa,#contact,.pte-v3__dialog) :is(button,a,select):focus-visible{
  outline:3px solid #5127a8;outline-offset:3px;box-shadow:0 0 0 3px #fff
 }
-.pte-dashboard-home :is(.header_grid,#contact,.pte-v3__plan--premium) :is(a,button):focus-visible{outline:3px solid #ffdf79;outline-offset:3px;box-shadow:0 0 0 3px #351878}
+.pte-dashboard-home :is(#contact,.pte-v3__plan--premium) :is(a,button):focus-visible{outline:3px solid #ffdf79;outline-offset:3px;box-shadow:0 0 0 3px #351878}
 @media(hover:hover) and (pointer:fine){
  .pte-dashboard-home #visa :is(.pte-vr__exam-button,.pte-vr__main-tab):not(.is-active):hover{background:#f8f6ff;border-color:var(--accent)}
  .pte-dashboard-home :is(#pricing,.pte-v3__dialog) .pte-v3__button--outline:hover{background:#f1edff}
@@ -950,8 +913,6 @@
  .pte-dashboard-home #contact .academy-footer__grid{gap:32px}
 }
 @media(max-width:960px){
- .pte-dashboard-home .header_grid .header_nav{gap:20px}
- .pte-dashboard-home .header_grid .logo img{width:132px}
  .pte-dashboard-home #practice .pte-mc__tabs{margin-inline:0;gap:8px}
  .pte-dashboard-home #practice .pte-mc__tab{font-size:16px}
  .pte-dashboard-home #practice .pte-mc__card{padding:16px}
@@ -982,14 +943,6 @@
  .pte-dashboard-home #courses .pte-lp__example{grid-column:1/-1;margin-top:20px}
 }
 @media(max-width:800px){
- .pte-dashboard-home .header_grid .header_container{width:92%;padding:8px 0 4px;gap:4px}
- .pte-dashboard-home .header_grid .header_nav{gap:8px;justify-content:space-between;border-top:1px solid #ffffff30}
- .pte-dashboard-home .header_grid .header_nav a{font-size:15px;padding:0 8px}
- .pte-dashboard-home .header_grid .header_nav a::after{bottom:4px;left:8px;right:8px}
- .pte-dashboard-home .header_grid .header_buttons{gap:8px}
- .pte-dashboard-home .header_grid .header_buttons .signup_btn{padding:8px 16px}
- .pte-dashboard-home .header_grid .header_buttons .login_btn{padding:0 8px}
- .pte-dashboard-home .header_grid .header_buttons button{font-size:15px}
  .pte-dashboard-home #pricing .pte-v3__plan-grid{grid-template-columns:minmax(0,1fr);max-width:540px;margin:auto;gap:20px}
  .pte-dashboard-home #pricing .pte-v3__plan{padding:24px}
  .pte-dashboard-home #pricing .pte-v3__plan-description{min-height:auto}
@@ -1046,8 +999,6 @@
  .pte-dashboard-home #visa .pte-vr__desktop thead th{padding:12px 2px;font-size:13px}
 }
 @media(max-width:420px){
- .pte-dashboard-home .header_grid .logo img{width:116px}
- .pte-dashboard-home .header_grid .header_nav a{padding:0 4px}
  .pte-dashboard-home #visa .pte-vr__main-tabs{grid-template-columns:1fr}
  .pte-dashboard-home #visa .pte-vr__main-tab{flex-direction:row;gap:8px;min-height:44px;font-size:15px}
  .pte-dashboard-home #practice .pte-mc__card{padding:8px}
@@ -1057,7 +1008,6 @@
  .pte-dashboard-home .pte-v3__dialog-actions .pte-v3__button{flex:1;padding-inline:12px}
 }
 @media(max-width:360px){
- .pte-dashboard-home .header_grid .header_nav a{font-size:14px}
  .pte-dashboard-home #practice .pte-mc__count{width:100%;text-align:left}
  .pte-dashboard-home #practice th:nth-child(2){width:26%}
  .pte-dashboard-home #practice th:first-child{width:37%}
@@ -1069,9 +1019,8 @@
  .pte-dashboard-home .page-arrive:focus-within{opacity:1!important;translate:none!important}
 }
 @media(prefers-reduced-motion:reduce){
- .pte-dashboard-home :is(.header_grid,.pte-v3__benefits,#practice,#courses,#visa,#pricing,#contact,.pte-v3__dialog) :is(*,*::before,*::after){animation:none!important;transition:none!important}
- .pte-dashboard-home :is(.header_grid,.pte-v3__benefits,#practice,#courses,#visa,#pricing,#contact,.pte-v3__dialog) :is(a,button,.pte-v3__benefit-icon,.pte-lp__card,.pte-v3__plan):hover{transform:none!important}
- .pte-dashboard-home .header_grid .header_nav a::after{transition:none}
+ .pte-dashboard-home :is(.pte-v3__benefits,#practice,#courses,#visa,#pricing,#contact,.pte-v3__dialog) :is(*,*::before,*::after){animation:none!important;transition:none!important}
+ .pte-dashboard-home :is(.pte-v3__benefits,#practice,#courses,#visa,#pricing,#contact,.pte-v3__dialog) :is(a,button,.pte-v3__benefit-icon,.pte-lp__card,.pte-v3__plan):hover{transform:none!important}
 }
 
 /* LEARNING_PATH_GRADIENT_START */
@@ -1093,14 +1042,7 @@
 /* LEARNING_PATH_GRADIENT_END */
 
 /* PTE approved lavender header and portrait */
-.pte-dashboard-home .header_grid{background:linear-gradient(104deg,#41218b,#5831b2 55%,#7045d8);border-radius:0}
-.pte-dashboard-home .header_grid .header_buttons .signup_btn{border-radius:12px;box-shadow:0 4px 14px #27166929;font-weight:700}
-.pte-dashboard-home .header_grid .header_nav a:after{border-radius:3px;bottom:1px}
-.pte-dashboard-home .header_grid .header_nav a:focus-visible,.pte-dashboard-home .header_grid button:focus-visible{outline:2px solid white;outline-offset:2px}
 @media(min-width:961px){
-.pte-dashboard-home .header_grid{height:80px}
-.pte-dashboard-home .header_grid .logo img{width:192px;max-height:72px;margin-left:-10px}
-.pte-dashboard-home .header_grid .header_nav{gap:40px}
 .pte-dashboard-home .pte-v3__hero .pte-v3__hero-grid{padding-block:clamp(48px,4.5vw,68px)}
 }
 .pte-dashboard-home .pte-v3__hero{background:radial-gradient(ellipse at 78% 54%,#d3bfff 0,transparent 50%),linear-gradient(112deg,#f5f1ff,#fbfaff 40%,#e7dcff)}
@@ -1114,16 +1056,6 @@
 @media(max-width:960px){.pte-dashboard-home .pte-v3__hero .pte-v3__hero-actions .pte-v3__button{padding-inline:13px;font-size:15px}}
 @media(max-width:600px){.pte-dashboard-home .pte-v3__hero .pte-v3__ai-card h2 i{display:none}.pte-dashboard-home .pte-v3__hero .pte-v3__hero-copy h1{font-size:clamp(30px,9.15vw,48px)}}
 .pte-dashboard-home .pte-v3__hero .pte-v3__ai-card h2{font-weight:700;letter-spacing:-.015em;color:#44268c}
-.pte-dashboard-home .header_grid{background:linear-gradient(108deg,#faf9ff 0%,#eeeaff 26%,#dcd2ff 59%,#bba4fa 100%);box-shadow:inset 0 -1px #5422a61f}
-.pte-dashboard-home .header_grid .header_nav a,.pte-dashboard-home .header_grid .header_buttons .login_btn{color:#2e195c;font-weight:700}
-.pte-dashboard-home .header_grid .header_nav a::after{background:#6a30c9}
-.pte-dashboard-home .header_grid .header_buttons .signup_btn{background:#5424ad;color:white}
-.pte-dashboard-home .header_grid .header_buttons .signup_btn:hover{background:#401985}
-.pte-dashboard-home .header_grid .header_nav{border-color:#6235b831}
-.pte-dashboard-home .header_grid .logo img{width:218px;max-height:76px}
-@media(max-width:960px){.pte-dashboard-home .header_grid .logo img{width:clamp(140px,44vw,195px)}}
-@media(max-width:365px){.pte-dashboard-home .header_grid .header_buttons .signup_btn{padding-inline:10px}.pte-dashboard-home .header_grid .header_buttons{gap:2px}}
-.pte-dashboard-home .header_grid .logo :is(img,canvas){filter:url(#pteHeaderInk)!important}
 .pte-dashboard-home .pte-v3__hero-visual{isolation:isolate}
 .pte-dashboard-home .pte-v3__hero-visual::before,.pte-dashboard-home .pte-v3__hero-visual::after{content:"";position:absolute;z-index:-1;pointer-events:none;inset:-2% 7% -2% -2%;border-radius:22% 16% 24% 14%;transform:rotate(-9deg);background:linear-gradient(125deg,#e5d8ff,#b398f7 55%,#8860e6);border:1.5px solid white}
 .pte-dashboard-home .pte-v3__hero-visual::after{inset:-4% 5% -4% -4%;transform:rotate(-13deg);background:transparent;border-color:#a387ea99;box-shadow:0 0 0 9px #ffffff42,0 0 0 10px #ffffffdb}

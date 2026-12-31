@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import Header from "../components/Header";
 import StudentSidebar from "./layout/StudentSidebar";
 import StudentHome from "./home/StudentHome";
 import MockExamHome from "./mock/MockExamHome";
@@ -150,9 +149,7 @@ function StudentDashboard({
   function handleNavigate(page) {
     setActivePage(page);
 
-    if (isPracticeRoute || location.state?.studentPage) {
-      navigate("/student/dashboard", { state: { studentPage: page } });
-    }
+    navigate("/student/dashboard", { state: { studentPage: page } });
   }
 
   // ========================================
@@ -266,13 +263,7 @@ function StudentDashboard({
 
   return (
     <div className="student-dashboard-wrapper">
-      {/* FULL WIDTH WEBSITE HEADER */}
-
-      <header className="student-top-header">
-        <Header />
-      </header>
-
-      {/* SIDEBAR AND MAIN CONTENT BELOW HEADER */}
+{/* SIDEBAR AND MAIN CONTENT BELOW HEADER */}
 
       <div className="student-layout">
         <StudentSidebar

@@ -231,3 +231,104 @@
     padding: 0 16px;
   }
 }
+
+/* PTE UNIVERSAL HEADER v1 */
+.header_grid { height: auto; min-height: 72px; }
+.header_grid .header_container { min-width: 0; padding-block: 5px; }
+.header_grid .logo img { width: 170px; max-width: 100%; height: auto; filter: none; }
+.header_grid .header_nav { gap: clamp(12px, 2.3vw, 30px); }
+.header_grid .header_nav a { font-weight: 600; white-space: nowrap; color: #302044; }
+.header_grid .header_nav a[aria-current="page"] { color: #421987; background: #ffffff61; }
+.header_grid .header_buttons { gap: 16px; }
+.header_grid .header_buttons a { display: inline-flex; align-items: center; text-decoration: none; }
+.header_grid .header_buttons .login_btn, .header_grid .header_account { color: #261741; font-weight: 600; }
+.header_grid .header_account { font: 600 15px "Urbanist", sans-serif; white-space: nowrap; }
+.header_grid .signup_btn { white-space: nowrap; }
+.header_grid :is(a, button):focus-visible { outline: 3px solid #421987; outline-offset: 2px; }
+@media(max-width: 1000px) {
+  .header_grid .header_container { flex-wrap: wrap; justify-content: space-between; gap: 5px 12px; padding: 8px 16px; }
+  .header_grid .logo img { width: 150px; }
+  .header_grid .header_buttons { display: flex; margin-left: auto; gap: 10px; }
+  .header_grid .header_nav { order: 3; display: flex; flex: 1 0 100%; flex-wrap: wrap; justify-content: center; gap: 4px 20px; padding-top: 5px; border-top: 1px solid #6741db30; }
+  .header_grid .header_nav a { padding: 7px 0; font-size: 14px; }
+}
+@media(max-width: 420px) {
+  .header_grid .header_container { padding-inline: 10px; gap: 4px 8px; }
+  .header_grid .logo img { width: 125px; }
+  .header_grid .header_buttons { gap: 8px; }
+  .header_grid .signup_btn { padding-inline: 12px; }
+  .header_grid .header_nav { column-gap: 14px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .header_grid :is(a,button) { transition: none; }
+  .header_grid .signup_btn:hover { transform: none; }
+}
+
+/* Shared navigation: keyboard, touch and mouse states. */
+.header_grid .header_nav { gap: clamp(4px, 1vw, 16px); }
+.header_grid :is(.header_nav a, .login_btn, .signup_btn) {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  border-radius: 11px;
+  transition: background-color .18s, color .18s, transform .16s, box-shadow .2s;
+  touch-action: manipulation;
+}
+.header_grid :is(.header_nav a, .login_btn) { padding: 8px 14px; }
+.header_grid .header_nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 14px 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: #5724aa;
+  transform: scaleX(0);
+  transition: transform .2s ease;
+}
+.header_grid .header_nav a:is([aria-current],:focus-visible)::after { transform: scaleX(1); }
+.header_grid .login_btn { background: #ffffff50; }
+.header_grid .login_btn[aria-current] { background: #ffffffab; }
+.header_grid .signup_btn {
+  background: linear-gradient(110deg,#5622b4,#7146df,#50229f);
+  background-size: 190% 100%;
+  box-shadow: 0 3px 9px #33147333;
+  transition: transform .16s, background-position .32s, box-shadow .18s;
+}
+.header_grid .signup_btn[aria-current] { box-shadow: inset 0 0 0 2px #ffffffb0; }
+@media (hover:hover) {
+  .header_grid :is(.header_nav a,.login_btn):hover {
+    background-color: #ffffff8c;
+    transform: translateY(-2px);
+  }
+  .header_grid .header_nav a:hover::after { transform: scaleX(1); }
+  .header_grid .signup_btn:hover {
+    background-position: 100% 50%;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px #35127c42;
+  }
+}
+.header_grid :is(.header_nav a,.login_btn,.signup_btn):active {
+  transform: scale(.96);
+  box-shadow: inset 0 2px 5px #34166430;
+}
+.header_grid :is(a,button):focus-visible {
+  outline: 3px solid #321564;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px white;
+}
+@media(max-width: 1000px) {
+  .header_grid :is(.header_nav a,.login_btn) { padding-inline: 9px; }
+  .header_grid .header_nav { gap: 4px; }
+}
+@media(max-width: 420px) {
+  .header_grid :is(.header_nav a,.login_btn) { padding-inline: 6px; }
+  .header_grid .header_nav a::after { inset-inline: 6px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .header_grid :is(.header_nav a,.login_btn,.signup_btn),
+  .header_grid .header_nav a::after { transition: none; }
+  .header_grid :is(.header_nav a,.login_btn,.signup_btn):is(:hover,:active) { transform: none; }
+}

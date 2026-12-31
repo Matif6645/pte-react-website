@@ -12,8 +12,7 @@ import { supabase } from "./admin/supabaseClient";
 import "./App.css";
 
 // Each practice page downloads only when the student opens it.
-const Header = lazy(() => import("./components/Header"));
-const Sidebar = lazy(() => import("./components/Sidebar"));
+import Header from "./components/Header";
 const StudentSignup = lazy(() => import("./student/StudentSignup"));
 const AdminLogin = lazy(() => import("./admin/AdminLogin"));
 const AdminDashboard = lazy(() => import("./admin/AdminDashboard"));
@@ -128,10 +127,8 @@ function App() {
   const [initialCategory, setInitialCategory] = useState(
     "SCIENCE & TECHNOLOGY",
   );
-  const [activeItem, setActiveItem] = useState("");
 
-  const studentPractice = location.pathname.startsWith("/student/practice/");
-  const practicePrefix = studentPractice ? "/student/practice" : "/practice";
+  const practicePrefix = "/student/practice";
 
   useEffect(() => {
     let alive = true;
@@ -197,37 +194,11 @@ function App() {
     navigate(`/student/practice/${skill}`);
   }
 
-  function openReadingHome() {
-    setActiveItem("");
-    navigate(`${practicePrefix}/reading`);
-  }
-
   function startPractice(practiceId, category) {
     if (category) setInitialCategory(category);
     if (READING_IDS[practiceId]) {
       navigate(`${practicePrefix}/reading/${READING_IDS[practiceId]}`);
     }
-  }
-
-  function handleSidebarItem(item) {
-    setActiveItem(item);
-    const view = ITEM_VIEWS[item];
-    if (view) {
-      navigate(`${practicePrefix}/${VIEW_SKILLS[view]}/${view}`);
-      return;
-    }
-    const skill = String(item).toLowerCase();
-    if (["reading", "listening", "speaking", "writing"].includes(skill)) {
-      navigate(`${practicePrefix}/${skill}`);
-    } else {
-      openReadingHome();
-    }
-  }
-
-  function openAdminLogin() {
-    if (authUser && userRole === "admin") navigate("/admin/dashboard");
-    else if (authUser && userRole === "student") navigate("/student/dashboard");
-    else navigate("/login");
   }
 
   async function handleAdminLoginSuccess() {
@@ -325,47 +296,12 @@ function App() {
     }
   }
 
-  function PracticePage({ view = "reading-home" }) {
-    return (
-      <div className="desktop_grid">
-        <Header
-          onLoginClick={openAdminLogin}
-          onSignupClick={() => navigate("/signup")}
-        />
-        <main className="practice_section_grid">
-          <Sidebar
-            activeItem={activeItem}
-            onSelectItem={handleSidebarItem}
-            onOpenReadingHome={openReadingHome}
-          />
-          {renderPractice(view)}
-        </main>
-      </div>
-    );
-  }
-
   function Protected({ role, children }) {
     if (authLoading)
       return <PageLoader title="Checking your account" message="Securely verifying your session..." />;
     if (!authUser || userRole !== role) return <Navigate to="/login" replace />;
     return children;
   }
-
-  // Preserve public practice pages while providing separate student-only URLs.
-  const practiceRoutes = (prefix) => (
-    <Route
-      path={`${prefix}/*`}
-      element={
-        prefix.startsWith("/student") ? (
-          <Protected role="student">
-            <PracticeRoute />
-          </Protected>
-        ) : (
-          <PracticeRoute />
-        )
-      }
-    />
-  );
 
   function PracticeRoute() {
     // Read from the current URL, so browser Back and refresh work.
@@ -384,27 +320,25 @@ function App() {
       return <Navigate to={`${practicePrefix}/${skill}`} replace />;
     }
     const selectedView = view === "reading-home" ? defaults[skill] : view;
-    if (studentPractice) {
-      return (
-        <StudentDashboard
-          onLogout={handleAdminLogout}
-          onStartPractice={openStudentPractice}
-          practiceContent={renderPractice(selectedView)}
-          practiceQuestionName={
-            Object.keys(ITEM_VIEWS).find(
-              (name) => ITEM_VIEWS[name] === selectedView
-            ) || ""
-          }
-        />
-      );
-    }
-    return <PracticePage view={selectedView} />;
+    return (
+      <StudentDashboard
+        onLogout={handleAdminLogout}
+        onStartPractice={openStudentPractice}
+        practiceContent={renderPractice(selectedView)}
+        practiceQuestionName={
+          Object.keys(ITEM_VIEWS).find((name) => ITEM_VIEWS[name] === selectedView) || ""
+        }
+      />
+    );
   }
 
   return (
+    <div className={location.pathname.startsWith("/student/") ? "pte-app-shell pte-app-shell--student" : "pte-app-shell"}>
+      <Header signedIn={Boolean(authUser)} role={authUser ? userRole : null} authLoading={authLoading} onLogout={handleAdminLogout} />
+      <div className="pte-app-content">
     <Suspense fallback={<PageLoader />}>
       <Routes>
-        <Route path="/" element={<PTEHomepage />} />
+        <Route path="/" element={<PTEHomepage role={authUser ? userRole : null} />} />
         <Route
           path="/signup"
           element={
@@ -449,11 +383,20 @@ function App() {
             </Protected>
           }
         />
-        {practiceRoutes("/practice")}
-        {practiceRoutes("/student/practice")}
+        {/* Old public URLs are redirects only. No public practice layout remains. */}
+        <Route path="/practice/*" element={<Navigate replace to={{
+          pathname: location.pathname.replace(/^\/practice(?=\/|$)/i, "/student/practice"),
+          search: location.search,
+          hash: location.hash
+        }} />} />
+        <Route path="/student/practice/*" element={
+          <Protected role="student"><PracticeRoute /></Protected>
+        } />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>
+      </div>
+    </div>
   );
 }
 
